@@ -1,0 +1,21 @@
+# Deterministische Simulation
+
+REQ-SIM-001–006, REQ-TEST-002. Invariante: gleiche Simulationsversion, effective Rules, relevante Mods (inkl. Reihenfolge/Version), initialer State/Seed und geordnete Commands → identischer autoritativer State auf demselben Tick. Nicht behauptet für beliebige Versionen, Plattformen oder untrusted Mods.
+
+## Tick und Zahlen
+
+Vorgeschlagen 30 TPS, jedes Step(Tick, Batch) hat feste simulierte Dauer. Rendering beliebige FPS mit Interpolation aus zwei Zuständen; Pause/Speed durch Zahl der Ticks pro realer Zeit. Kein variabler float deltaTime aus Godot. System-Order explizit, u.a. Eingangsvalidierung/Commands, Spawn/Navigation/Bewegung, Target/Combat, Effects/Produktion/Wirtschaft/Statistiken/Endbedingungen. Diese Reihenfolge nicht final; präzise Tick-Semantik bei Implementation definieren (z. B. gleichzeitige Treffer, Commands vor Wave-Transitions).
+
+Integer/Fixed-Point als Kandidat (Beispiel 1/1000 Welteinheit; nicht gewählte Skalierung). Zentrale numerische Typen inkl. Division, Rundung, Sättigung/Overflow-Verhalten, Distanzvergleich ohne unnötige Wurzeln, lineare Bewegung, Rechenreste bei Fluss/Zeiten. Bereichsgrenzen und sichere Zwischenwerte mit Worst-Case-Koordinaten/Raten prüfen. Floats im Renderer erlaubt. Eigener oder bestehender deterministischer RNG mit festem Algorithmus/Version, serialisierbarem Zustand und getrennten Streams (z. B. Spawns/Combat; keine globale UI-RNG-Kopplung).
+
+## Kontrollierte Ordnung
+
+Stabile Entity IDs, sortierte oder anderweitig definierte Query-Resultate für ordnungsabhängige Mutationen, eindeutige Tie-Breaks bei Targeting/Pathing/Events/Produktion. Nicht auf Hash-, Dictionary- oder Thread-Ausführungsreihenfolge vertrauen. Deferred Mutations/Command Buffers mit kanonischer Commit-Reihenfolge prüfen. Parallelisierung erst nach Profiling, reine Abfragen parallel und Side Effects deterministisch zusammenführen. Keine Wandzeit, System.Random ohne spezifizierten Algorithmus, unkontrollierten Tasks oder GPU-Simulation im Gameplay.
+
+## State Hash und Diagnose
+
+Kanonischer Hash über alle für künftige Simulation relevanten Felder (Tick, Rules-/Mod-Identität, EntityAllocator, Komponenten nach ID/Type, RNG, pending Jobs/Commands/Events/Timers und ggf. Automatisierungszustand). Kein Hash über rohe Speicherbytes/Padding, Renderzustand, lokale Selection, Netzwerktransport oder rein analytische Logs; Hash-Format versionieren. Ableitbare Caches entweder korrekt rebuilden oder persistieren, sofern sie zukünftiges Verhalten beeinflussen. Bei Hashdifferenz gleichen Tick vergleichen, systematisch Entity/Komponente/Feld/Subsystem lokalisieren. Snapshot/Command Log als Fehlerfixture exportieren.
+
+## Tests
+
+Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleichen. Variationen: Entity-Erzeugungs-/Serialisierungsreihenfolge, Save/Load in Tick N, Replay, unterschiedliche FPS/Threading, Paketverzug (gleiche Batches), RNG-Isolation, Build/Navigation. In Windows x64 nachweisen; Plattformübergreifende Garantie nicht voraussetzen. Mod-Determinismus separat prüfen.

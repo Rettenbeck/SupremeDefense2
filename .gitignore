@@ -1,0 +1,20 @@
+# .NET / Godot (für spätere Phasen)
+**/bin/
+**/obj/
+.godot/
+.mono/
+TestResults/
+BenchmarkDotNet.Artifacts/
+artifacts/
+dist/
+*.user
+*.suo
+*.log
+*.tmp
+# Lokale Einstellungen / Secrets
+.env
+.env.*
+!.env.example
+*.local.json
+.DS_Store
+Thumbs.db

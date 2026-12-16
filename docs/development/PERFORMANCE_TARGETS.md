@@ -1,0 +1,23 @@
+# Vorläufige Performanceziele
+
+REQ-PERF-001–002, REQ-SIM-002. Nutzer hat ausdrücklich als Diskussionsgrundlage gewählt: 4096 × 4096 Navigationsfelder, 10.000 gleichzeitig aktive Gegner, 8 menschliche Teilnehmer (Player-Anzahl kann kleiner sein). 30 TPS vorgeschlagen. Keine garantierten oder hart programmierten Limits, keine Messungen in v0.0.0.
+
+## Kartenbudget (rechnerisch)
+
+16.777.216 Felder. Bei 1 Bit/Feld 2 MiB; 1/2/4/8/16 Byte/Feld → 16/32/64/128/256 MiB. Flow-Field-Beispiel bei 5 Byte/Feld 80 MiB pro Ziel-/Profilkombination, acht vollständige Felder 640 MiB. Kein gemessener tatsächlicher Verbrauch. 64 × 64 Chunk als Kandidat → 64 × 64 = 4096 Chunks; 32, 128, 256 Varianten testen. Weltmaßstab/Bewegungsprofile und Speicherbudgets offen.
+
+30 TPS → ca. 33,33 ms pro simuliertem Tick im Echtzeitbetrieb; sinnvollen Headroom für Session und Renderer einplanen, konkrete Grenzwerte erst nach Baseline auf Nutzerhardware. Nicht 10.000 Total-Entities: zusätzlicher State für Gebäude, Waffen, Geschosse, Buffs, Waves etc. Skalierung über räumliche Indexe, kompakte Terrainarrays, geteilte Flow Fields, inkrementelle/hierarchische Pfade, Culling/LOD und geringe Allokation. Simulation aller Chunks auch außerhalb Sicht. Keine O(Waffen × Gegner)-Vollsuche als Standard.
+
+## Geplante reproduzierbare Benchmarkmatrix
+
+| Fall | Eingaben/Variation | Metriken |
+|---|---|---|
+| ECS/State | 1k/10k Gegner plus realistische Komponenten, Spawn/Despawn/Queries | Tickzeit p50/p95/p99, allocs, GC, RAM, Hash, IDs/Stabilität |
+| Navigation | kleine/4096² Karte, Ziele/MovementProfiles, Mazing-Bau und Verkauf, Engstellen | Full/inkrementelle Computezeit, Cache-Speicher, Bauvalidator p95, Korrektheit |
+| Combat | viele Waffen/Projektile/Auren, statische und mobile | Tickzeit, Query-Kandidaten, Treffer-/Eventverarbeitung |
+| Snapshot/Replay | State+Rules, viele Commands, Save/Load | Bytes, Lade-/Schreibzeit, Reconstruct/Hash-Verifikation |
+| Multiplayer | bis 8 Participants, shared controller, variable RTT/Loss (simuliert) | Batchgrößen, Stall, Command-to-apply, Desync, Reconnect |
+| Frontend | Nah-/Gesamtkarte, 10k sichtbare Gegner, Zoom/Selection | FPS/Framezeit, Draw Calls, CPU/GPU, RAM/VRAM |
+| Automation | zahlreiche Regeln/Queries (später) | Instruktions-/Query-Budget, Tickzeit, deterministic errors |
+
+Baseline Hardware: OS, CPU, RAM, GPU, Treiber/.NET/Godot-/Engine-Version, Build-Konfiguration, Testdauer, Warm-up, Seed und Datensatz notieren. Benchmark-Tickzeit ohne Render getrennt von FPS, Debug/Release getrennt. Korrektheit vor Durchsatz. Nutzerhardware noch erfragen, wenn Tests anstehen.

@@ -1,0 +1,24 @@
+# Teststrategie und Verifikation
+
+REQ-TEST-001–002. In v0.0.0 gibt es keine Spielengine und keine Runtime-Tests. Nur Dokumentation und Archivprüfung möglich. Testframework (z. B. xUnit/NUnit) und Benchmarktool noch auswählen. Automatisierte Tests Headless; Nutzer testet reale Windows-Version und Gameplay.
+
+## Geplante Akzeptanzfälle
+
+| Zuordnung | Prüfabsicht |
+|---|---|
+| REQ-ECS-002–003 | Parent-Zyklen ablehnen, Turm-Löschung entfernt Waffen, fliegendes Geschoss bleibt, Owner-Transfer behält Child-Beziehung |
+| REQ-SIM-001–006 | gleicher Seed/Rules/Batch über N Ticks ergibt gleiche Hashes, Save-Load an mehreren Ticks und Replay identisch; FPS/Thread-Reihenfolge ohne Sim-Einfluss |
+| REQ-CMD-001–004 | unberechtigte/falsch parametrierte Commands keine Writes; gleichzeitige Ausgaben deterministisch, gegnerische/teamweite Ability nach Permission |
+| REQ-RULE-001–004 | eingebaute Rules ohne externe Datei, Export/Import gleich, ordered patch/array/remove, ungültige Referenz klarer Fehler, gleiche Semantik gleicher Hash |
+| REQ-NAV-001–003 | Mazing reroute, illegale Blockade auch aktiver Gegner ablehnen, Fixed Route unversperrbar, überlappende Gegner bewegen sich |
+| REQ-WAVE-001–006 | Zielankunft Schaden+Despawn ohne Reward, vier Wave-Modi inkl. Overflow/Ready, feste Runden/Endbedingung |
+| REQ-BUILD-001–009 | Raster/Footprint, Bauzonen/Phase, Queue seriell, volles Lager, ungültige Placement kein Verbrauch |
+| REQ-COMBAT-001–005 | mehrere Waffen, freischaltbare Prios, Projectile blockiert, kein Friendly Fire, Resistenz/Schild-Reihenfolge |
+| REQ-ECO-001–006 | Kill-Belohnung Last Hit/Team Split, Capacity/Flow/Rundungsrest, Vollkosten, Unterversorgung gemäß späterem Beschluss |
+| REQ-NET-001–004 | offline und mehrere Clients mit gleichen Batches/Hashes, gemeinsam gesteuerter Player, Pause, Save-Neubesetzung |
+| REQ-SAVE-001–005 | vollständig persistieren, Rules extrahieren, Replay abspielen, version/Mod-Mismatch klar ablehnen |
+| REQ-UI-001–004 | praktischer Zoom bis Map, Auswahl/Multiselect, stabile Slots bei Availability, Tooltip gleiche Werte wie Core |
+| REQ-SEM-001–003 | technische Inkompatibilität blockiert, ungetestete Balance warnt, Tags erteilen keine Capability |
+| REQ-AUTO-001–004 | Auto-Commands mit normalen Berechtigungen/Kosten; deterministisches Budget bei Zyklen, Snapshot/Replay bei laufendem Programm |
+
+Prüfungen werden erst mit den entsprechenden Features aktiviert; offene Details nicht unbemerkt als verbindliche Testannahmen festlegen. Jede Implementierungsiteration enthält passende Unit-/Integrationstests, deterministische Fixtures/Hashes, Regressionen und ggf. Benchmarks. Nutzer erhält einfache, reproduzierbare Testschritte mit erwartetem Ergebnis, bekannte Einschränkungen und genaue Testumgebung. Fehlgeschlagene oder nicht ausführbare Tests klar dokumentieren. CI für Build/Test/Package nach Evaluierung. Kein positiver Windows-Laufzeitnachweis, wenn nur Linux/Headless getestet wurde.

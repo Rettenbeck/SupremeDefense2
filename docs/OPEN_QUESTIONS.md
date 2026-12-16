@@ -1,0 +1,38 @@
+# Offene Fragen und bewusst vertagte Entscheidungen
+
+Keine dieser Fragen ist durch den Konzeptstand bereits entschieden. Zeitpunkt bezeichnet geplanten Klärungspunkt, nicht harte Phase. Q-IDs stabil halten.
+
+| ID | Frage | Klärung |
+|---|---|---|
+| Q01 | .NET-LTS, Godot-Version/-Renderer, ECS-Bibliothek, Integration/Export, Abhängigkeiten | T01/T02 |
+| Q02 | Repräsentation IDs, Component Type Registry, Stable Order, Lifecycle, Position/Ownership-Inheritance | T02/T03 |
+| Q03 | Fixed-Point-Skalierung/Overflow/Rundung/Division, RNG, deterministische System-/Event-/Command-Reihenfolge, Hashformat | T03 |
+| Q04 | Weltmaßstab, Navigation-Feldgröße, Placement-Origin/Rundung/Rotation, Chunks, Profile/Clearance, Spatial Index und Worst-Case-Budgets | T04 |
+| Q05 | Regeln für Patches/Arrays/Null/Löschungen/Referenzen, Canonicalization, JSON-Schema und Formatversionen | T05 |
+| Q06 | Serialisierungsstrategie Mod-Komponenten, Mod-API/Isolation, Harmony-Kompatibilität/Load Order, visuelle vs. Sim-Mods | T05 |
+| Q07 | Netzwerktransport, LAN/Internet/NAT/Relay, Security, Delay/Loss/Timeout, Host Authority/Abbruch, Reconnect/Resync | T06 |
+| Q08 | Wer darf global pausieren/fortsetzen, Commands während Pause, Speed-Change, Ready im Multiplayer | Session/Waves |
+| Q09 | Verhalten unbesetzter Player beim Laden/Laufen (Auto-Verteidigung, anderer Controller, Sperre), Live Join später; zusätzliche Player-Entities nach Lade-Lobby? | Multiplayer |
+| Q10 | Sieg-/Goal-Loss-Regeln pro Player/Team, mehrere Goals, HQ-Prüfzeitpunkt, Niederlagenfolge für Ressourcen, neutrale Restobjekte und Teilnehmer | Gameplay |
+| Q11 | Wave complete bei Leak/Despawn, erste/letzte Wave, Ready-Kreis inkl. Abbruch, Überlappungsphase und Sequenz-Scope | Waves |
+| Q12 | Kill-Reward Default (Last Hit vs. Team Split), anteilig/Rundung, Support-Boni und Belohnungen bei Besitzerwechsel; Wave Bonus/passives Gold | Economy |
+| Q13 | Ressourcenmangel, Speicherüberlauf/Kapazitätsverlust/Prio, Flow-Rundungsrest und negative Mengen | Economy |
+| Q14 | Queue-Länge, Kostenzeitpunkt (Vorschlag bei Auftrag), Stornierung/Refund, volles Lager, Zerstörung/Transfer von Producer und fertigen Produkten | Production |
+| Q15 | Bauzone/Radius genaue Semantik (Anker vs. gesamter Footprint, Providerzugriff, bestehende Gebäude bei Wegfall); Bau auf Fixed Route/über aktiven Gegnern | Construction |
+| Q16 | Juggling/Verkaufsexploits, Abbruch/Verkaufsbasis, Verschenken des letzten HQ/Regeln | praktische Mazing-Tests |
+| Q17 | Schild/Rüstung/Resistenz-/Schadensreihenfolge, Schadensarten/Crits, Quelle/Owner bei Projektilen, eigene Mauer vs. eigene Projektile, Zielprioritäten/Tie-Break | Combat |
+| Q18 | Modifier Stacking/Refresh/Order/Clamp/Aura-Lifetime, Scope und Trigger-Zyklen, granting/revocation | Buff/Tech |
+| Q19 | Konkrete Fraktionen, Mechaniken, Balancing, Karten/QoL, Kombinationen prüfen und Empfehlungen | Content |
+| Q20 | Teams/Diplomatie dynamisch ja/nein; Handelsbedingungen (Güter, Kosten, Zustimmung, Kapazität, Fristen, Ownership-/Tech-Folgen) | Trade/Multiplayer |
+| Q21 | Auswahlgruppen/Prio, gemischte Selection, Slot-Konflikte, Hotkeys, semantisch gemeinsame Parameter/Batch-Commands | UI |
+| Q22 | Statistikdefinitionen, Overkill, Attribution über Besitzwechsel, Analyse-Sampling und Budget, History nach Zerstörung | Stats |
+| Q23 | Automation: Kontrollmodell, Programme je Player/Entity, Sensoren, Regionen, Budgets, Signalzeit, Zyklen, Logikform/DSL, Import/Export und Berechtigungen | später/experimentell |
+| Q24 | Save-Migrationen und Replay-Historie, Kompression/Checkpoints/Seek, Snapshot-Atomicity, Formatrevision | Persistence |
+| Q25 | Open-Source-Lizenz (MIT/Apache vs. Copyleft), Assets separat, Third-party-Compliance, öffentliche Remote/Distribution | T09 / Nutzer |
+| Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 |
+| Q27 | Steam-Features/Provider, Publishing, Workshop-Abhängigkeiten; welche offizielle Mod-Stabilität | später |
+| Q28 | GPU-Fluid skalierbar/Qualitätsfallback, 3D-Umstellung, Art Direction | spätes Grafikexperiment |
+
+## Nicht dringende Chancen
+
+Endless, Observer/Join in Progress, Replay Takeover, Szenario-/Rules-Editor, Balance-Lab, physische oder visuelle Logik, Blueprints, mobile Goals, Team-Allianzen, Ressourcen-/Fähigkeitsverträge, zusätzliche Navigationsmodi. Nicht über die Roadmap hinaus als feste Zusagen behandeln.

@@ -1,0 +1,17 @@
+# Iterative Entwicklung und Releases
+
+REQ-PROJ-002, REQ-TEST-001. Nutzer entscheidet Vision/Gameplay und testet Windows praktisch; KI konzipiert, implementiert, testet, dokumentiert, paketiert. Chat als Diskussionsmedium, Repository als Single Source of Truth. Nach jeder Phase vollständiger lauffähiger Stand entsprechend Implementierungsumfang; v0.0.0 ist vereinbarte Ausnahme (Dokumentationsbasis). Später idealerweise zusätzlich startbares Windows-Binary.
+
+## Jede Iteration
+
+1. Genaues Repo/Version einlesen, offene Fragen und letzten Teststand prüfen; Feedback reproduzieren.
+2. Scope und Akzeptanzkriterien festhalten, Nichtziele und wichtige neue Entscheidungen mit Nutzer klären.
+3. Implementieren (oder dokumentieren/evaluieren), Tests nah an Requirements, Regressionen.
+4. Überprüfen: Build, Test, Setup, Benchmark je Scope, Einschränkungen/Umgebung notieren. Keine ungeprüfte Funktion behaupten.
+5. Requirements/Implementierungsstatus, Decision Log, ggf. ADRs, Context, Roadmap, Known Issues, Changelog und Version konsistent aktualisieren.
+6. Git-Commit/Tag und vollständiges verifiziertes ZIP; keine Secrets, unnötigen Caches, ungeklärte Assets. Nutzer kann in VS Code entpacken/öffnen.
+7. Nutzer-Praxistest und Feedback; neue Runde.
+
+Versionierung v0.0.x für frühe Iterationen (konkrete Regeln bei Implementierungsstart festlegen), nachvollziehbare Tags und klare Änderungen. Keine öffentliche Veröffentlichung ohne Absprache. Dokumente Deutsch, Code/File Names Englisch. Änderungen von Requirements nicht löschen, sondern Status/Entscheidung nachvollziehbar aktualisieren. Open Questions sind bewusst aufgeschobene Entscheidungen.
+
+Zukünftig Skripte passend zu Windows/VS Code: setup.ps1, build.ps1, test.ps1, run-client.ps1, run-server.ps1, package.ps1 (noch nicht vorhanden); gepinnte SDK-/Package-Versionen, reproduzierbarer Build, klare Anweisungen. Lizenz und Abhängigkeitslizenzen vor öffentlichem Repo/Distribution klären. Wenn Steam später gewünscht, optionale Layer für Lobby/Relay/Cloud/Workshop/Achievements; Spielstart ohne Steam muss möglich bleiben. Keine Zeitversprechen ohne Evidenz.

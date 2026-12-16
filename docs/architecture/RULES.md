@@ -1,0 +1,29 @@
+# Rules, Definitionen und Formate
+
+REQ-RULE-001–005, REQ-SEM-001–002, REQ-SAVE-003. Standard-Rules sollen jederzeit funktionieren/exportierbar sein, ohne externe Datei. Nutzer meinte Absicherung gegen verlorene Datei, nicht zwingend C#-Literalcode. Bevorzugt Standard-JSON in den Quellcode-Ressourcen, beim Build eingebettet; Registry kann aus JSON oder registrierenden Mods befüllt werden. Originalstandard unverändert; alternative Rules bewusst auswählbar. Kein stiller Fallback bei defekten Custom Rules.
+
+Stabile unveränderliche Definitionen pro Match vs. Runtime-Komponenten. Definitionen enthalten Entities/Children/Komponenten, Ressourcen/Schadensarten, Karten, Waves, Fraktionen, Technologien, Abilities, Conditions/Effects, Presentation/Kompatibilität etc. Runtime referenziert Definition-ID und enthält HP, Cooldowns etc. Namespaced IDs als Vorschlag (z. B. core:cannon). Schema-/Engine-Versionen und JSON Schema für VS Code. Parser/Registry validieren Typen, Referenzen, erlaubte Werte, Parent-/Definition-Zyklen, erforderliche Mechanismen/Mods und Karten-/Fraktionsvoraussetzungen.
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "core:standard",
+  "entities": {
+    "core:tower": {
+      "components": {"health": {"maximum": 500}, "footprint": {"width": 2, "height": 2}},
+      "children": [{"definition": "core:weapon_cannon"}]
+    },
+    "core:weapon_cannon": {
+      "components": {"weapon": {"range": 12, "cooldownTicks": 30, "projectile": "core:shell"}}
+    },
+    "core:shell": {"components": {"projectile": {"speed": 20, "damage": 50}}}
+  }
+}
+```
+Beispiel illustriert Beziehungen, Werte/Namen keine verbindliche Schnittstelle.
+
+## Patches
+
+Vollständige Basis + geordnete Teilpatches (z. B. nur Reichweite eines Waffentyps) → Merge → Validierung + Normalisierung → Effective Rules. Effektive Rules und Hash werden in Match/Lobby/Snapshot/Replay verwendet, nicht ausschließlich Patchpfade. Reihenfolge explizit (spätere Änderung priorisiert nach definierten Regeln); eindeutige Semantik für Arrays, Add/Replace/Remove, Null, Konflikte und fehlende Referenzen. Naiver rekursiver Merge allein ungeeignet; konkretes Patchformat (Merge Patch, JSON Patch, eigenes ID-basiertes Format) noch evaluieren. Fehlermeldungen mit Definition/Patchpfad. Reproduzierbare kanonische Darstellung unabhängig von whitespace und JSON property order.
+
+Export vollständiger Standard-/effective Rules, Import optionaler Teilpatches; aus Save/Replay Rules extrahieren, ohne Runtime zu laden soweit möglich. Runtime darf statische Rules nicht verändern. Hot Reload während laufendem Match nicht beschlossen. Langfristig Rules Editor mit Schema/Validator, Rules-Diff, Szenario/Karteneditor. Kompatibilitäts- und UI-Metadaten siehe Nachbardokumente.

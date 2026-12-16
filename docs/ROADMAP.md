@@ -1,0 +1,35 @@
+# Roadmap
+
+Meilensteine, nicht starrer Wasserfall; Reihenfolge und Teilumfänge bei Iterationsstart abstimmen. Versionsnummer nach v0.0.0 noch nicht verbindlich. Architektur früh auf spätere Ziele vorbereiten, Features erst bei konkretem Bedarf bauen.
+
+| Phase | Ergebnis | Status |
+|---|---|---|
+| 00.1 | Vision, Grundarchitektur | konzeptionell abgestimmt |
+| 00.2 | Gameplay-Anforderungen und Domänenmodell, Tags/Automation ergänzt | konzeptionell abgestimmt |
+| 00.2.1 / v0.0.0 | initiales Dokumentations-Repo | aktuelles Release |
+| 00.3 | technische Evaluierung T01–T09 mit Spikes/Benchmarks und Quellen | nächster Schritt |
+| 00.4 | technische Spezifikation und ADRs, priorisierte Akzeptanzkriterien | geplant |
+| 01 | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | geplant |
+| 02 | Rules, Commands, Persistence, Replay, State Hash | geplant |
+| 03 | einfacher grafischer Prototyp, Karte, Kamera/Zoom, Auswahl/Inspector | geplant |
+| 04 | Tower Defense Vertical Slice mit beiden Pfadmodi, Waves, Kampf, Ökonomie/Bauen, Sieg/Niederlage | geplant |
+| 05 | Netzwerk: LAN/Internet, Shared Player, Saved Game Lobby, Reconnect-Basis | geplant |
+| 06 | zweite fundamental andere Fraktion, Technologien, mobile Verteidiger, Transfers/Tower War, Auto-Cast/Stats | geplant |
+| 07 | Mod API, Tools, Rules/Karteneditor, Kompatibilitätsprofile, Handel | geplant |
+| 08 | Skalierung und Grafikexperimente, GPU-Fluids, ggf. 3D; fortgeschrittene Automation iterativ | geplant/experimentell |
+| 09 | optionale Steam-/Workshop-Integration und Distribution | langfristig |
+
+Determinismus-/Mehrinstanz-Tests bereits vor Netzwerkphase; Navigation/Performance-Spikes in 00.3. First Playable nicht bis zur gesamten Roadmap aufschieben. Evaluierungsumfang je technischem Risiko.
+
+## First Playable – vorgeschlagene Referenz
+
+Eine einfache Fraktion, zwei kleine Karten (Mazing + Fixed Route), ein HQ und separates Goal, 3 Turmtypen (Kanone, schnell schießend, Verlangsamung), 3 Gegnertypen (normal, schnell, robust), Mauern und blockierbare Geschosse, Gold/Energie, einfache Produktion/Queue/Lager, waves + verschiedene start options möglichst stufenweise, auswählbare Prioritäten, Sieg/Niederlage. Basis-Inspector/Statistiken, Strategic Zoom, Command Panel mit stabilen Slots, Auswahl, Rules Export/Patch, Save/Load/Replay. Kein endgültig definiertes Content/Balancing. Umfang auf sukzessive testbare Teil-Meilensteine aufteilen. Nachweis durch spielbare vertikale Schleife und deterministische Tests, nicht durch große Demos.
+
+Nicht First Playable: mehrere ausgereifte Fraktionen, komplexes PvP, vollständige Mod API, Handelssystem, volle Auto-Programmierbarkeit, 3D/Fluids, Steam. Netzwerkgrundfähigkeit im Core von Anfang an testen, komplette Net-UI nach erster spielbarer Version. Konkrete Implementierung mobiler Einheiten nach Basis.
+
+## Priorisierung
+
+- Fundament: ECS, IDs, Determinismus, Rules, Command-Validation/Permissions, Persistenz/Hash, Semantik und Navigation/Spatial.
+- Gameplay: Ziele/Wellen, Placement/Produktion, Wirtschaft/Kampf/Buffs, dynamische UI/Inspector/Stats.
+- Erweiterung: Multiplayer, zweite Fraktion, hybride Ownership, Tower War, mobile Einheiten, Auto-Cast und umfangreichere Technologien.
+- Langfristig: Ingame-Regellogik/Blueprints, Szenario-/Rules-Editor, Balance-Lab, Trade-Verträge, Replay Takeover, Live Join in Progress, Grafikexperimente, Steam.
