@@ -41,4 +41,4 @@ Simulation als class library, keine using Godot / Godot.Vector* / Node / Godot-P
 
 NuGet-Paket- und SDK-Versionen pinnen, Release-Export mit passenden Templates und Third-Party-Notices; separate Windows-Startanleitung. Erst tatsächlicher Windows x64 Run inkl. Godot-Export/Packaging kann Gate schließen. Desktop mit normalem JIT/dynamischem Assembly Loading bevorzugen; NativeAOT/trimming nicht vor Modding-Spike erzwingen. Steam optionaler Transport/Distribution-Layer, kein Core-Verweis.
 
-Status: Empfehlung durch Headless-Linux-Spike belegt; Windows-/Renderer-Verifikation bleibt offen. Siehe [ADR 0001](../../adr/0001-language-and-runtime.md).
+Status: Empfehlung durch Headless-Linux-Spike belegt und in v0.0.2 vom Nutzer bestätigt; Windows-/Renderer-Verifikation bleibt offen. Siehe [ADR 0001](../../adr/0001-language-and-runtime.md).

@@ -1,6 +1,6 @@
-# Technische Experimente – Phase 00.3.1
+# Technische Experimente – Phase 00.3.1 und 00.3.2
 
-Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 und T02, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
+Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 bis T04, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
 
 ## Voraussetzungen
 - Windows x64 (primäre Zielplattform) oder Linux x64; .NET 10 SDK 10.0.405 oder kompatibler späterer Patch derselben Featureband, gemäß global.json.
@@ -44,3 +44,21 @@ Ergebnisse und Einschränkungen:
 - [T01-Evaluierung](../docs/development/evaluation/T01_RUNTIME_AND_GODOT.md)
 - [T02-Evaluierung](../docs/development/evaluation/T02_ECS.md)
 - [Messprotokolle](results/)
+
+## Phase 00.3.2: T03 / T04
+
+```powershell
+dotnet restore experiments/T03.Determinism/T03.Determinism.csproj --locked-mode
+dotnet run -c Release --project experiments/T03.Determinism/T03.Determinism.csproj -- artifacts/T03
+dotnet run -c Release --no-build --project experiments/T03.Determinism/T03.Determinism.csproj -- --replay artifacts/T03/replay.json
+dotnet restore experiments/T04.Navigation/T04.Navigation.csproj --locked-mode
+dotnet run -c Release --project experiments/T04.Navigation/T04.Navigation.csproj --no-restore
+# oder zusammen:
+.\scripts\test-phase-0032.ps1
+```
+
+T03 erzeugt snapshot.json und replay.json in angegebenem Ordner (Vorsicht: vorhandene gleichnamige Dateien darin werden überschrieben). Erwartet NUMERIC_PASS, COMMAND_PASS, SIM_PASS, REPLAY_PASS, DESYNC_PASS und finalen Replayhash ED7C6E6E3BDD2DFFE61466876B51AC22C7C8333527EBF5C8C347AF46A71426CD. Der zweite Prozess liest und prüft das Replay rückwärts erzeugt. [Beispieldateien](fixtures/T03/) sind bereits im Repository vorhanden.
+T04 prüft unabhängige BFS-Oracle und A*, rechtmäßige/ungültige Bauten, Rollback/Verkauf, Fixed Route, kontinuierliche Bewegung, große 4096²-Map und Spatial-Queries (inkl. nearest-Ties); endet NAVIGATION_PASS. Der größte Validator hält 208 MiB reine Karten-/Field-/Queue-Arrays plus zusätzliche Daten; der gesamte Prozess benötigt mehr RAM. Keine Performance-Assertion gegen fremde Hardware. Insg. wenige bis einige Dutzend Sekunden je nach Hardware. Kein Godot nötig.
+- [T03](../docs/development/evaluation/T03_DETERMINISM.md)
+- [T04](../docs/development/evaluation/T04_NAVIGATION.md)
+- [Rohprotokolle](results/).

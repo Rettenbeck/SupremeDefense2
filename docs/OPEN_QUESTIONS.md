@@ -1,13 +1,13 @@
 # Offene Fragen und bewusst vertagte Entscheidungen
 
-Keine dieser Fragen ist durch den Konzeptstand bereits entschieden. Zeitpunkt bezeichnet geplanten Klärungspunkt, nicht harte Phase. Q-IDs stabil halten.
+Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfragen bleiben offen. Zeitpunkt bezeichnet geplanten Klärungspunkt, nicht harte Phase. Q-IDs stabil halten.
 
 | ID | Frage | Klärung |
 |---|---|---|
-| Q01 | T01/T02-Vorschlag: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Nutzerfreigabe, Windows-Run/Export, Renderer und weitere Abhängigkeiten offen | 00.4/T07 |
+| Q01 | T01/T02-Basis vom Nutzer bestätigt: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Windows-Run/Export, Renderer/weitere Abhängigkeiten offen | 00.4/T07 |
 | Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; konkrete Repräsentation, Component Type Registry, Stable Order, Lifecycle, Position/Ownership-Inheritance noch offen | T03/T05 |
-| Q03 | Fixed-Point-Skalierung/Overflow/Rundung/Division, RNG, deterministische System-/Event-/Command-Reihenfolge, Hashformat | T03 |
-| Q04 | Weltmaßstab, Navigation-Feldgröße, Placement-Origin/Rundung/Rotation, Chunks, Profile/Clearance, Spatial Index und Worst-Case-Budgets | T04 |
+| Q03 | T03-Vorschlag 10⁶/int64/Int128, PCG32, Rechenreste, stabile Sequenzen, SHA-256. Grenzwerte, Stream-ID, Tick-/Hashschema, Error Handling, Windows/Threads/Mod-Tests noch offen | T05/00.4/T08 |
+| Q04 | T04-Vorschlag Grid/Flow Fields/A*/Spatial Grid, große Rebuilds und Cluster gemessen. Weltmaßstab, Feldgröße, tolerant/inkrementell/hierarchisch, Placement/Rotation, Profile/Clearance/Weights, deterministische Budgets offen | 00.4/Navigation/T08 |
 | Q05 | Regeln für Patches/Arrays/Null/Löschungen/Referenzen, Canonicalization, JSON-Schema und Formatversionen | T05 |
 | Q06 | Serialisierungsstrategie Mod-Komponenten, Mod-API/Isolation, Harmony-Kompatibilität/Load Order, visuelle vs. Sim-Mods | T05 |
 | Q07 | Netzwerktransport, LAN/Internet/NAT/Relay, Security, Delay/Loss/Timeout, Host Authority/Abbruch, Reconnect/Resync | T06 |

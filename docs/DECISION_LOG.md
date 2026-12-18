@@ -5,7 +5,7 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | Entscheidung | Status | Begründung / Konsequenz | Anforderungen |
 |---|---|---|---|
 | D001: Neustart in C#, Windows x64, Open Source | A | Produktivität, Serialisierung, Modding; alter C++-Code nur Referenz. Lizenz ausstehend. | REQ-PROJ-001, 003, 004 |
-| D002: Eigenständiger Simulationskern, Godot in Prüfung | A/V | Headless Tests, austauschbare Darstellung, 2D→3D ohne vollständigen Sim-Neubau. Frontendversion offen. | REQ-SIM-005, REQ-PROJ-005 |
+| D002: Eigenständiger Simulationskern, Godot (T01 bestätigt) | A | Headless Tests, austauschbare Darstellung, 2D→3D ohne vollständigen Sim-Neubau. Frontendversion siehe D031; Windows offen. | REQ-SIM-005, REQ-PROJ-005 |
 | D003: Parent strukturell, nicht Ownership | A | Korrigiert frühere Skizze Welt→Team→Spieler→Turm. Spieler/Team/Besitz nicht durch Parent; eine Waffe kann an Turm gebunden sein, Geschoss lebt unabhängig. | REQ-ECS-001–004 |
 | D004: kompakte Terrain-/Navigationsdaten | A/V | 16,78 Mio. Felder nicht als einzelne Entities; Chunk-Layout noch prüfen. | REQ-ECS-004, REQ-PERF-002 |
 | D005: deterministische Simulation und Commands | A | Grundvoraussetzung für Replays und Lockstep; später schwer nachrüstbar. Fixed-Point, fester 30-TPS-Tick, RNG-Streams und Hash Kandidaten. | REQ-SIM-001–006, REQ-CMD-001 |
@@ -34,8 +34,10 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D028: Dokumentation vor Evaluierung | A | Nutzer möchte Kontextverlust vorbeugen; Phase 00.2.1 vor 00.3, vollständiges ZIP und fortlaufende Doku. | REQ-PROJ-002 |
 | D029: Regelbasierter Handel | V | Ressourcen und Ownership Transfers zuerst; Angebote atomar und später dauerhafte Verträge, konkrete Bedingungen offen. | REQ-TRADE-001–003 |
 | D030: Keine Versionsgarantie in Frühentwicklung | V | Replay hängt von exakter Sim-Version ab; spätere Migrationen möglich, historische Releases behalten. | REQ-SAVE-005 |
-| D031: Runtime-T01-Vorschlag C# 14/.NET 10/Godot 4.8 .NET | V | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Windows-/Export Gate offen. | REQ-PROJ-005, REQ-SIM-005 |
-| D032: Arch 3.2.0 empfohlen | V | Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
+| D031: Runtime C# 14/.NET 10/Godot 4.8 .NET | A | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Nutzer bestätigt am 18.12.2026; Windows-/Export Gate offen. | REQ-PROJ-005, REQ-SIM-005 |
+| D032: Arch 3.2.0 als Basis | A | Nutzer bestätigt 18.12.2026; Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
+| D033: Fixed Tick, dezimales int64/Int128, PCG32, kanonischer Hash | V | T03 600-Tick-Hashkette, Replay/Restore, Rechenrest und RNG-Vektor; Wertebereiche, T05 und Windows offen. | REQ-SIM-002–006, REQ-SAVE-001/002 |
+| D034: Grid/Flow Fields, Fixed Route, A* und Spatial Buckets | V | T04 korrekt; globale Rebuilds und Cluster teuer. Regional nur bei gültiger Domain, deterministische Arbeitsbudgets/Hierarchie noch nicht implementiert. | REQ-NAV-001–005, REQ-PERF-002 |
 
 ## Verbindlichkeit
 

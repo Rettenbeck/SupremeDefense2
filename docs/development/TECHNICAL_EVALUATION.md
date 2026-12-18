@@ -1,6 +1,6 @@
 # Phase 00.3 – Technischer Evaluierungsplan
 
-Status: **00.3.1 durchgeführt (v0.0.1)**. T01 und T02 recherchiert und mit Headless-/ECS-Spikes auf Linux x64 überprüft. Empfehlung: .NET 10/C# 14, Godot 4.8 .NET, Arch 3.2.0. Windows-Run/Export und vollständige Spiel-/Modlast nicht nachgewiesen; ADRs vorgeschlagen, nicht final. [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md). T03/T04 als nächste Teiliteration, T05–T09 ausstehend. Keine Quellen-/Versionsangaben erfinden; offizielle Docs, Release Notes, Lizenztexte und konkrete Smoke Tests mit Datum/Version/Umgebung prüfen. Ergebnisse unter `docs/development/evaluation/` und in ADRs dokumentieren.
+Status: **00.3.2 durchgeführt (v0.0.2)**. T01/T02-Basis (.NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0) vom Nutzer akzeptiert, Windows-Gates offen. T03/T04 als konkrete Spikes/ADRs untersucht, Vorschläge (kein finaler produktiver Commit). [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md), [T03](evaluation/T03_DETERMINISM.md), [T04](evaluation/T04_NAVIGATION.md). T05/T06 nächster Teil, T07–T09 ausstehend. Quellen, Versionen, Prüfungen, Einschränkungen dokumentieren; keine Implementierungs- oder Performancegarantie.
 
 | Paket | Kandidaten / Frage | Nachweis bzw. Entscheidungskriterium |
 |---|---|---|
@@ -17,8 +17,10 @@ Status: **00.3.1 durchgeführt (v0.0.1)**. T01 und T02 recherchiert und mit Head
 ## Aktueller Evidenzstatus
 
 - T01: SDK+Godot .NET 4.8+Arch Core-Integration tatsächlich bestanden, identischer Hash im .NET CLI/Godot headless; Windows CLI Cross-Publish ja, Windows Run und Godot Export offen.
-- T02: vier Kandidaten kompiliert/ausgeführt, 3 Messläufe, gleiche Snapshot-/Fortsetzungshashes, Mod-DLL-Tests; tatsächliche Komplettspiel- und Speicherlast sowie Architekturfreigabe offen.
-- T03–T09: keine Implementierung oder Recherche als abgeschlossen ausgeben. Die folgenden Aufgaben gelten unverändert, auch die Wiederholbarkeit auf Nutzerhardware.
+- T02: vier Kandidaten kompiliert/ausgeführt, 3 Messläufe, gleiche Snapshot-/Fortsetzungshashes, Mod-DLL-Tests; tatsächliche Komplettspiel- und Speicherlast offen; Basis akzeptiert.
+- T03: PCG-/FixedPoint-/Reste-Tests, 600-Tick-Hashkette, gespeichertes JSON und separater Replayprozess. Windows, komplexe Rules/Mods, Threads und vollständige Integration offen.
+- T04: 768 BFS-/88 A*-Oraclefälle, Build/Active/FixedRoute/Spatial; 4096² und 10k Agenten, globale Rebuilds und dichte Range-Abfragen überschreiten Tickbudget. Isolierte Regionen günstig, keine allgemeine Hierarchie oder Clearance.
+- T05–T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
 
 ## Jede Evaluation
 

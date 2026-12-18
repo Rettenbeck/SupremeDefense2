@@ -1,14 +1,14 @@
 # Risiken
 
-Konzeptionelle Einschätzung, ohne Messwerte. Risiko = technische/Design-Unsicherheit, kein Nachweis bestehender Defekte.
+Konzeptionelle Einschätzung, ergänzt durch T03/T04-Messungen. Risiko = technische/Design-Unsicherheit; konkrete gemessene Engpässe separat ausgewiesen.
 
 | Risiko | Einschätzung | Minderung / Nachweis |
 |---|---|---|
-| Determinismus (Zahlen, Order, Mods, Parallelität) | sehr hoch | früh Fixed-Point/RNG/Hash-Spikes, Replay/Save-Load Differentialtests |
-| Dynamische Navigation bei 4096² | sehr hoch | Shared Flow Fields, Chunks/Profiles, realistische Bau-Szenarien, korrekte Erreichbarkeitsprüfung |
+| Determinismus (Zahlen, Order, Mods, Parallelität) | sehr hoch | T03 Fixed-Point/RNG/600-Tick-Hashkette bestanden; Windows/Mods/Parallelität/Vollsimulation offen |
+| Dynamische Navigation bei 4096² | sehr hoch | T04: 230 ms globaler Rebuild und ca. 208 MiB Arrays; regionale isolierte Felder günstig. Deterministische Budgetierung/Hierarchie/Profiles weiter evaluieren |
 | ECS und dynamische Mod-Typen | hoch | gezielte T02/T05 Evaluierung, Lifecycle/ID/Serialization-Tests statt Library-Versprechen |
 | Multiplayer Lockstep/Desync, hoher RTT, Hostverlust | hoch | geordnete Batches, Hash/Diagnose, Snapshot/Session-Schicht, Netzwerktests |
-| Combat/Spatial/Events bei tausenden Gegnern | hoch | echte Last, spatial index, budgets und Profiling, keine all-pairs queries |
+| Combat/Spatial/Events bei tausenden Gegnern | hoch | T04: Query-Index korrekt, Cluster-Range > 33ms, Nearest ohne Sort günstiger. Echte Kampf-/Aura-/Eventlast, Cadence, Budgets, Profiling |
 | Save/Replay-Versionen und Mod-Abhängigkeiten | hoch | Format-/Engine-Version, Hashes/Manifest, eindeutige Ablehnung, Migration erst gezielt |
 | Beliebiger Code aus Mods | hoch | kein automatisches Ausführen, explizite Vertrauensentscheidung, sichere Dateneingabe; keine Sandbox-Garantie für DLL |
 | Scope Creep/vorzeitige Generalisierung | hoch | First Playable, wenige Systeme pro Phase, Mechanismen an konkreten Features beweisen |

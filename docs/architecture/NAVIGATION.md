@@ -2,6 +2,10 @@
 
 REQ-NAV-001–005, REQ-MAP-001–003, REQ-BUILD-001–003, REQ-PERF-002. Eine flache, zusammenhängende Karte. Terrain kompakt, z. B. Flags für Bewegungs-/Bau-/Projektilmaske; Räume/Regionsdefinitionen logisch. Placement Grid, Footprint, Navigation Grid getrennt. Weltkoordinaten kontinuierlich im Sinne feiner Fixed-Point-Werte; Navigationsgrid diskret. Größe eines Felds nicht festgelegt. Keine Gegner-Gegner-Kollisionsauflösung.
 
+## T04 Nachweis und Engpässe (v0.0.2)
+
+[ADR 0004](../adr/0004-navigation-and-spatial-index.md), [Messungen](../development/evaluation/T04_NAVIGATION.md): Reverse-BFS und A* gegen Oracle, axis-aligned Fixed Route, segmentweise kontinuierliche Bewegung; Build-Transaction inkl. aktivem Zwischenziel, unabhängig von Owner. 4096² global gültiger Rebuild median ca. 230 ms, 208 MiB Arrays, isolierte 512² Domain ca. 1,64 ms (andere Topologie). Kein freier Chunk-Trick; große verbundene Felder benötigen budgetierte/hierarchische/inkrementelle Rebuilds (nicht implementiert). Uniforme Buckets für Range- und Single-Best-Queries; dicht gedrängte Gegner kosten deutlich mehr. Build-/Fallback-/Multi-Profile-Strategie vor Produktionsnavigation spezifizieren.
+
 ## Modi
 
 - Mazing: dynamische Hindernisse, deterministische Pfadfindung. Gegner haben Ziel. Viele gleiche Ziele → Reverse BFS (gleiche Kosten) / Dijkstra (verschiedene Kosten) als Kandidat für Distanz-/Flow Fields. Eindeutige Nachbarn/Distanz-Tie-Breaks. Flow Field teilen pro Ziel/Bewegungsprofil; effiziente Invalidierung nach Änderungen. Pfadglättung nur bei kollisionsfreiem Verlauf (kein Abschneiden von blockierenden Ecken).

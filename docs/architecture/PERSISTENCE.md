@@ -13,6 +13,8 @@ REQ-SAVE-001–006. „Screenshot“ im frühen Vorschlag als Snapshot des Spiel
 | Command Log | – | optional | ja |
 | Analytics | – | optional separat | optional separat |
 
+T03 hat einen einfachen versionierten, menschenlesbaren Snapshot und Replay mit Rules, leerem Modmanifest, Initialstate, Commands, PCG-Streams und Hashkette tatsächlich erzeugt (siehe [Beispieldateien](../../experiments/fixtures/T03/) und [T03](../development/evaluation/T03_DETERMINISM.md)). Kein produktives Schema, kein allgemeines Laden fremder Mods. T05 muss insbesondere 64-bit-Verlustfreiheit externer JSON-Werkzeuge und autoritative Rules-/Mod-Typen klären.
+
 Snapshot: konsistent an definierter Tick-Grenze. Enthält alles, was weitere Simulation beeinflusst (auch Buffs, Wave-Spawns, Scheduler, Automationsvariablen, Ressourcenkonten/Bruchteile, RNG-Streams und ggf. Caches sofern nicht kanonisch rekonstruierbar). Nicht zwingend Kamera/UI/Transport; Neubesetzung über Lobby. Save/Load roundtrip muss Hash erhalten. Fehlende/inkompatible Mod oder Komponente führt zu erklärbarer Ablehnung (nicht still ignorieren). Modmanifest enthält Identität nicht automatisch DLL-Bytes; passende Mods müssen vorhanden/vertraut sein.
 
 Replay: initialer State oder ausreichend definierte Setup+Seed+Engine-Version, geordnete tickgebundene autoritative Inputs. Optional Checkpoints für Seek; Playback muss denselben Verlauf rekonstruieren. Replay Takeover/Branching später (beliebigen Tick als Snapshot speichern, neue Timeline). Replays/Save auch als Debug-/Testszenarien. Replay aus geladenem Save braucht exakten Start-State.

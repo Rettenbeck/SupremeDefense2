@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.0.1 · Phase 00.3.1 · 18.12.2026**
+**Supreme Defense 2 · v0.0.2 · Phase 00.3.2 · 18.12.2026**
 
 ## Auftrag
 
@@ -13,7 +13,7 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 ## Wichtige abgestimmte Eckpunkte
 
 - ECS für spielmechanische Entities: Spieler, Teams, Gebäude, Waffen, Geschosse, Buffs, Ziele, Wellen, etc. Parent = strukturelle Abhängigkeit; Besitz unabhängig. Geschosse existieren eigenständig; Waffen sind Bestandteile eines Turms. Terrain/Navigation als kompakte Massendaten statt Entity pro Feld.
-- Determinismus mit initialem Seed und aufgezeichneten Commands. Standalone-C#-Simulation, headless; Godot als austauschbare Darstellung vorgesehen. Fixed Tick, Fixed-Point, Hashing, serverkoordinierter Lockstep sind konzeptionelle technische Kandidaten, zu evaluieren.
+- Determinismus mit initialem Seed und aufgezeichneten Commands. Standalone-C#-Simulation, headless; Godot als austauschbare Darstellung vorgesehen. Fixed Tick, Fixed-Point, Hashing sind mit T03 untersucht (Vorschläge, nicht eingefroren), serverkoordinierter Lockstep in T06 zu evaluieren.
 - Eine flache Karte, keine parallelen Worlds, keine Krater oder Terrainneuschaffung. Mazing und unblockierbare Fixed Routes; Baustopp bei vollständiger Blockade sowohl von Spawn als auch aktiven Gegnern. Überlappende Gegner. Individuelles Placement Grid je Gebäude, Footprint und Navigation getrennt. Bauflächen, HQ-Radius und erweiterbare Bauzonen als mögliche Rules-Constraints.
 - Hauptgebäude als Existenzgrundlage: ohne gültiges HQ verliert Spieler; eigener oder gemeinsamer dedizierter Gegnerziel-Entity getrennt vom HQ. Gegner am Ziel verursachen individuellen Schaden und despawnen; keine Kill-Belohnung für entkommene Gegner. Feste Zahl Waves zuerst, Endless später optional. Vier konfigurierbare Wave-Startmodi (vollständig erledigt, zeitbasiert auch überlappend, Pause nach Ende, alle bereit).
 - Bauen während Waves grundsätzlich erlaubt; Phase als Ability/Build-Condition. Ein aktiver Produktionsauftrag pro Anlage, Queue und Lagerkapazität fertiger Gebäude. Sofortige und zeitbasierte Vorproduktion, Karteneinheit erscheint erst bei Platzierung; zunächst keine RTS-Baustellen.
@@ -28,13 +28,15 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 ## Ziele (vorläufig, keine Obergrenzen)
 
-4096 × 4096 Navigationsfelder (16.777.216), 10.000 gleichzeitig aktive Gegner, 8 menschliche Teilnehmer; 30 TPS vorgeschlagen. Zusätzliche Entities und Lastprofile beachten. Hardware-/Latenz-/Speicherbudgets und konkrete Bibliotheken nicht festgelegt. Siehe [Performance](docs/development/PERFORMANCE_TARGETS.md).
+4096 × 4096 Navigationsfelder (16.777.216), 10.000 gleichzeitig aktive Gegner, 8 menschliche Teilnehmer; 30 TPS vorgeschlagen. Zusätzliche Entities und Lastprofile beachten. Hardware-/Latenz-/Speicherbudgets noch nicht festgelegt; Runtime-/ECS-Basis bestätigt (T01/T02). Siehe [Performance](docs/development/PERFORMANCE_TARGETS.md).
 
-## Nächster Schritt
+## Aktueller Stand und nächster Schritt
 
-Phase 00.3.1 (T01/T02) untersucht, Empfehlung noch keine endgültige Produktionsentscheidung: .NET 10 LTS/C# 14, SDK 10.0.405, Godot 4.8 .NET, Arch 3.2.0. Linux-Headless-CLI und Godot teilen unabhängige Library samt Arch und eingebettetem JSON; gleicher Hash. 4 ECS-Kandidaten mit 17.509 Entities, Save-DTO-Roundtrip und gleicher kanonischer Hash geprüft; rohe Query-Reihenfolge bei unterschiedlichem Insert unterschiedlich. Arch und Flecs können neue DLL-Komponente vor/nach World-Initialisierung aufnehmen; Friflo nur vorher im Test. Stabile Spiel-IDs, SD2-Typ-ID/Codec-Registry und deterministische Side-Effect-Commits unabhängig vom ECS. Keine Hot-Reload-Pflicht, Modset zu Matchstart fixieren. Ergebnisse und offene Gates: [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
+**Vom Nutzer am 18.12.2026 nach v0.0.1 bestätigt**: .NET 10 LTS/C# 14, SDK 10.0.405, Godot 4.8 .NET, Arch 3.2.0 als Basis; Windows-Run/Export und weitere Gates offen. Linux-Headless-CLI und Godot teilen unabhängige Library samt Arch und eingebettetem JSON; gleicher Hash. 4 ECS-Kandidaten mit 17.509 Entities, Save-DTO-Roundtrip und gleicher kanonischer Hash; rohe Query-Reihenfolge bei unterschiedlichem Insert unterschiedlich. Arch und Flecs können neue DLL-Komponente vor/nach World-Initialisierung aufnehmen; Friflo nur vorher im Test. Stabile Spiel-IDs, SD2-Typ-ID/Codec-Registry und deterministische Side-Effect-Commits unabhängig vom ECS. Keine Hot-Reload-Pflicht, Modset zu Matchstart fixieren. [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
 
-Nächste Teiliteration T03 (deterministische Mathematik/State Hash/Scheduling) und T04 (Navigation/Spatial Index), T05–T09 danach; Nutzerfeedback zu Runtime/ECS, Windows-Validierung und konkrete Produktentscheidungen ausstehend. Kein Produktionsspielcode, nur ausführbare Experimente. [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
+**Phase 00.3.2 / v0.0.2**: T03 (Fixed Tick 30 TPS Kandidat, int64 Dezimalskala 10⁶ / Int128, Rechenreste, PCG32, Hostsequenz und ID-sortierte Side Effects, kanonischer Hash). 600 Tickhashes in zwei Arch-Instanzen, Snapshot 217, vollständiges und Snapshot-Replay, zusätzlicher Prozess; gezielter Desync-Pfad. T04: Reverse BFS shared Field, orthogonale kontinuierliche Bewegung, A* Einzelziele, Fixed Route-Reservierung, Build-Transaktionen mit Spawn/aktiven Segmentendpunkten und Grid-Spatial-Queries. 4096² erzeugt und validiert, 10.000 bewegte Agents, 230 ms globaler gültiger Rebuild, 208 MiB explizite Arrays; isolierte 512² Domain ca. 1,64 ms, keine allgemeine Chunk-Lösung. Dichte Range-Abfragen ebenfalls teuer. Deterministische, budgetierte Rebuilds/dynamische oder hierarchische Wege und Combat-Profile offen, keine integrierte Produktion. Zwei ADRs als Vorschläge: [T03](docs/development/evaluation/T03_DETERMINISM.md), [T04](docs/development/evaluation/T04_NAVIGATION.md).
+
+**Nächste Teiliteration 00.3.3**: T05 Rules/Serialisierung/Mods (eingebettete Defaults, Patches, kanonische Typ-Registry, JSON 64-bit/Fixed-Point-Kodierung, Modmanifest, Snapshot/Replay-Rules-Extraktion); T06 Netzwerk (Lockstep-Probe echte separate Prozesse, Transport/LAN, shared Controller, Pause/Snapshot/Lobby, Delay/Loss, Sicherheits-/Vertrauensgrenzen). Scope je Risiko, noch keine Produktionsengine. T07–T09 danach. Nutzerfeedback zu T03/T04 einholen; Lizenz bleibt offen. [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
 
 ## Orientierung im Repository
 
@@ -48,4 +50,4 @@ Nächste Teiliteration T03 (deterministische Mathematik/State Hash/Scheduling) u
 
 ## Verlässlichkeit
 
-Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. Ursprüngliches C++-ZIP nicht erneut geprüft. In v0.0.1 wurden T01/T02 anhand offizieller Dokumentation und ausgeführter Spikes untersucht; Ergebnisse gelten nur für geprüfte Konfiguration und begrenzte Last. Windows-Run/Export, vollständiger Determinismus und reale Spiel-/Kartenlast nicht nachgewiesen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.
+Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. Ursprüngliches C++-ZIP nicht erneut geprüft. In v0.0.1–0.0.2 wurden T01–T04 mit Quellen und ausgeführten Spikes untersucht; Ergebnisse gelten nur für geprüfte Konfiguration und begrenzte Last. Windows-Run/Export, vollständiger oder plattformübergreifender Determinismus und integrierte Spiel-/Kartenlast nicht nachgewiesen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.

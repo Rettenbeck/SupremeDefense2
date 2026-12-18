@@ -1,0 +1,6 @@
+NUMERIC_PASS diagonalRawSquared=33554432000000000000 pcgReference=6 flowTests=5
+COMMAND_PASS conflict=1 acceptedSpawn=1 rejectedSpawn=1 rejectedForeignBoost=1
+SIM_PASS ticks=600 checkpoint=217 initialAgents=2048 finalAgents=178 commands=1128 rejected=646 elapsedMs=1021.8 hash=ED7C6E6E3BDD2DFFE61466876B51AC22C7C8333527EBF5C8C347AF46A71426CD
+REPLAY_PASS fullTicks=600 fromSaveTicks=383 hash=ED7C6E6E3BDD2DFFE61466876B51AC22C7C8333527EBF5C8C347AF46A71426CD
+DESYNC_PASS firstDifference=Entity[2097].Vital.Hp
+{"test":"10k-arch-step","samples":300,"initialAgents":10000,"finalAgents":8681,"medianMs":0.1887,"p95Ms":0.3108,"managedBytesPerTick":314,"hashAfter":"C46712D6D6599837DA3F5DD12E76B63270D983B64B0B6F90A3AB9D70C0D81A8E"}

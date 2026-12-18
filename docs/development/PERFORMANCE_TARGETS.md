@@ -1,6 +1,6 @@
 # Vorläufige Performanceziele
 
-REQ-PERF-001–002, REQ-SIM-002. Nutzer hat ausdrücklich als Diskussionsgrundlage gewählt: 4096 × 4096 Navigationsfelder, 10.000 gleichzeitig aktive Gegner, 8 menschliche Teilnehmer (Player-Anzahl kann kleiner sein). 30 TPS vorgeschlagen. Keine garantierten oder hart programmierten Limits. T02 v0.0.1 misst eine isolierte ECS-Last mit 17.509 Entities, 10.000 Gegnern und 5.000 Projektilen; siehe [T02](evaluation/T02_ECS.md). Keine reale Spiel-/Kartenlast, kein Nachweis 30 TPS im fertigen Spiel.
+REQ-PERF-001–002, REQ-SIM-002. Nutzer hat ausdrücklich als Diskussionsgrundlage gewählt: 4096 × 4096 Navigationsfelder, 10.000 gleichzeitig aktive Gegner, 8 menschliche Teilnehmer (Player-Anzahl kann kleiner sein). 30 TPS vorgeschlagen. Keine garantierten oder hart programmierten Limits. T02 v0.0.1 misst eine isolierte ECS-Last mit 17.509 Entities, 10.000 Gegnern und 5.000 Projektilen; siehe [T02](evaluation/T02_ECS.md). T03/T04: [Determinismus](evaluation/T03_DETERMINISM.md) und [Navigation](evaluation/T04_NAVIGATION.md), 4096² vollständig erzeugt, globale valide Build-Prüfung ca. 230 ms, 208 MiB Core-Arrays, isolierte 512² Region ca. 1,64 ms; dichte Spatial Range-Abfragen ebenfalls > Tickbudget. Keine integrierte Spiellast, kein Nachweis 30 TPS im fertigen Spiel.
 
 ## Kartenbudget (rechnerisch)
 
