@@ -4,8 +4,8 @@ Keine dieser Fragen ist durch den Konzeptstand bereits entschieden. Zeitpunkt be
 
 | ID | Frage | Klärung |
 |---|---|---|
-| Q01 | .NET-LTS, Godot-Version/-Renderer, ECS-Bibliothek, Integration/Export, Abhängigkeiten | T01/T02 |
-| Q02 | Repräsentation IDs, Component Type Registry, Stable Order, Lifecycle, Position/Ownership-Inheritance | T02/T03 |
+| Q01 | T01/T02-Vorschlag: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Nutzerfreigabe, Windows-Run/Export, Renderer und weitere Abhängigkeiten offen | 00.4/T07 |
+| Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; konkrete Repräsentation, Component Type Registry, Stable Order, Lifecycle, Position/Ownership-Inheritance noch offen | T03/T05 |
 | Q03 | Fixed-Point-Skalierung/Overflow/Rundung/Division, RNG, deterministische System-/Event-/Command-Reihenfolge, Hashformat | T03 |
 | Q04 | Weltmaßstab, Navigation-Feldgröße, Placement-Origin/Rundung/Rotation, Chunks, Profile/Clearance, Spatial Index und Worst-Case-Budgets | T04 |
 | Q05 | Regeln für Patches/Arrays/Null/Löschungen/Referenzen, Canonicalization, JSON-Schema und Formatversionen | T05 |

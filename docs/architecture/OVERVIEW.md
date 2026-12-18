@@ -1,6 +1,6 @@
 # Architekturübersicht
 
-Konzeptstand, keine Implementierung. Ziel: deterministische, headless-fähige C#-Simulation mit einem austauschbaren Grafik-Frontend. Godot .NET als bevorzugter Prüfpfad; .NET-/Godot-Versionen und Bibliotheken offen. Godot-Nodes nicht als Simulations-Entities benutzen. Alle Modi (Singleplayer, Server-Host, Replay, Tests) nutzen dieselbe Simulation.
+Konzeptstand, keine Implementierung. Ziel: deterministische, headless-fähige C#-Simulation mit einem austauschbaren Grafik-Frontend. T01/T02-Empfehlung: C# 14/.NET 10, Godot 4.8 .NET, Arch 3.2.0, praktisch in Linux-Headless-Spikes geprüft; Windows-/Export- und Architekturfreigabe offen. Siehe [T01](../development/evaluation/T01_RUNTIME_AND_GODOT.md) und [T02](../development/evaluation/T02_ECS.md). Godot-Nodes nicht als Simulations-Entities benutzen. Alle Modi (Singleplayer, Server-Host, Replay, Tests) nutzen dieselbe Simulation.
 
 ```mermaid
 flowchart TD

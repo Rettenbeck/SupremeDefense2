@@ -1,0 +1,8 @@
+{"candidate":"Arch","order":"before","success":true}
+{"candidate":"Arch","order":"after","success":true}
+Assemblies loaded: 66, duration: 6 ms, engine-dependants: [Friflo.Engine.ECS (9),  T02.Ecs (4),  T02.Mod (1)]
+{"candidate":"Friflo","order":"before","success":true}
+Assemblies loaded: 66, duration: 10 ms, engine-dependants: [Friflo.Engine.ECS (9),  T02.Ecs (4)]
+{"candidate":"Friflo","order":"after","success":false,"error":"IComponent type not found: SD2.Experiments.Mod.ModCounter"}
+{"candidate":"Flecs.NET","order":"before","success":true}
+{"candidate":"Flecs.NET","order":"after","success":true}

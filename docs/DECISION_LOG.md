@@ -34,6 +34,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D028: Dokumentation vor Evaluierung | A | Nutzer möchte Kontextverlust vorbeugen; Phase 00.2.1 vor 00.3, vollständiges ZIP und fortlaufende Doku. | REQ-PROJ-002 |
 | D029: Regelbasierter Handel | V | Ressourcen und Ownership Transfers zuerst; Angebote atomar und später dauerhafte Verträge, konkrete Bedingungen offen. | REQ-TRADE-001–003 |
 | D030: Keine Versionsgarantie in Frühentwicklung | V | Replay hängt von exakter Sim-Version ab; spätere Migrationen möglich, historische Releases behalten. | REQ-SAVE-005 |
+| D031: Runtime-T01-Vorschlag C# 14/.NET 10/Godot 4.8 .NET | V | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Windows-/Export Gate offen. | REQ-PROJ-005, REQ-SIM-005 |
+| D032: Arch 3.2.0 empfohlen | V | Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
 
 ## Verbindlichkeit
 

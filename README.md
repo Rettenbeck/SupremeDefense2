@@ -1,14 +1,14 @@
 # Supreme Defense 2
 
-**Version:** 0.0.0 · **Meilenstein:** 00.2.1 – Dokumentationsbasis · **Stand:** 16.12.2026
+**Version:** 0.0.1 · **Meilenstein:** 00.3.1 – Runtime- und ECS-Evaluierung · **Stand:** 18.12.2026
 
 Supreme Defense 2 (SD2) ist das Konzept eines offenen, datengetriebenen, deterministischen Tower Defense mit RTS-artigen technischen Möglichkeiten, asymmetrischen Fraktionen, kooperativem Multiplayer und perspektivisch programmierbaren Verteidigungssystemen.
 
 ## Status und Nutzung
 
-Dieses erste Release enthält bewusst ausschließlich die Projektdokumentation. Es gibt noch keinen Spielquellcode, keine ausführbare Anwendung, keine installierbaren Abhängigkeiten und keine ausgeführten Engine-Tests. Die technische Evaluierung (Phase 00.3) beginnt auf dieser Grundlage. Vorgesehene Zielplattform: Windows x64; Entwicklung mit VS Code; C# und ein eigenständiger Simulationskern, Godot .NET als Frontend in Prüfung.
+Dieses Release enthält die vollständige Projektdokumentation und **ausführbare technische Experimente** unter [experiments/](experiments/README.md), noch keine spielbare Engine. T01/T02 wurden recherchiert und praktisch auf Linux x64 untersucht. Empfehlung: C# 14 / .NET 10 LTS (SDK 10.0.405), Godot 4.8 .NET, Arch 3.2.0. Windows x64/VS Code als Ziel; echter Windows-Run und Godot-Export offen. Mehr Details: [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
 
-ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv enthält das initiale lokale Git-Repository mit Commit und Tag `v0.0.0`. Es ist kein Remote konfiguriert. Für eine spätere Fortsetzung in einem anderen Chat das aktuelle vollständige Archiv bereitstellen und mit `PROJECT_CONTEXT.md` beginnen.
+ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv enthält das lokale Git-Repository mit Historie und Tag `v0.0.1`. Es ist kein Remote konfiguriert. Für eine spätere Fortsetzung in einem anderen Chat das aktuelle vollständige Archiv bereitstellen und mit `PROJECT_CONTEXT.md` beginnen.
 
 ## Einstieg
 
@@ -25,6 +25,10 @@ ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv en
 - [Risiken](docs/RISKS.md)
 - [Bekannte Einschränkungen](docs/KNOWN_ISSUES.md)
 - [Änderungshistorie](CHANGELOG.md)
+
+## Technische Tests
+
+Installiere das [.NET 10 x64 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) und optional [Godot 4.8 .NET](https://godotengine.org/download/archive/4.8-stable/). Im Repository-Ordner: `dotnet run -c Release --project experiments/T02.Ecs/T02.Ecs.csproj`. Weitere Befehle und erwartete Ergebnisse in der [Experimentanleitung](experiments/README.md), einschließlich PowerShell-Skript. Dies sind Tests, kein Spiel.
 
 ## Lizenz
 

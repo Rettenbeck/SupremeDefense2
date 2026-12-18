@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.0.0 · Phase 00.2.1 · 16.12.2026**
+**Supreme Defense 2 · v0.0.1 · Phase 00.3.1 · 18.12.2026**
 
 ## Auftrag
 
@@ -32,7 +32,9 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 ## Nächster Schritt
 
-Phase 00.3 – technische Evaluierung (T01 Runtime/Godot, T02 ECS, dann weitere Pakete). Aktuelle offizielle Dokumentation, Lizenzen und Kompatibilität verifizieren, kleine Prototypen/Benchmarks für riskante Entscheidungen, anschließend ADRs und verbindliche Spezifikation (00.4). Kein Produktionsspielcode in v0.0.0. Siehe [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
+Phase 00.3.1 (T01/T02) untersucht, Empfehlung noch keine endgültige Produktionsentscheidung: .NET 10 LTS/C# 14, SDK 10.0.405, Godot 4.8 .NET, Arch 3.2.0. Linux-Headless-CLI und Godot teilen unabhängige Library samt Arch und eingebettetem JSON; gleicher Hash. 4 ECS-Kandidaten mit 17.509 Entities, Save-DTO-Roundtrip und gleicher kanonischer Hash geprüft; rohe Query-Reihenfolge bei unterschiedlichem Insert unterschiedlich. Arch und Flecs können neue DLL-Komponente vor/nach World-Initialisierung aufnehmen; Friflo nur vorher im Test. Stabile Spiel-IDs, SD2-Typ-ID/Codec-Registry und deterministische Side-Effect-Commits unabhängig vom ECS. Keine Hot-Reload-Pflicht, Modset zu Matchstart fixieren. Ergebnisse und offene Gates: [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
+
+Nächste Teiliteration T03 (deterministische Mathematik/State Hash/Scheduling) und T04 (Navigation/Spatial Index), T05–T09 danach; Nutzerfeedback zu Runtime/ECS, Windows-Validierung und konkrete Produktentscheidungen ausstehend. Kein Produktionsspielcode, nur ausführbare Experimente. [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
 
 ## Orientierung im Repository
 
@@ -46,4 +48,4 @@ Phase 00.3 – technische Evaluierung (T01 Runtime/Godot, T02 ECS, dann weitere 
 
 ## Verlässlichkeit
 
-Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. In dieser Iteration keine erneute Prüfung des alten ZIP, keine Bibliotheksrecherche und keine Laufzeitmessungen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.
+Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. Ursprüngliches C++-ZIP nicht erneut geprüft. In v0.0.1 wurden T01/T02 anhand offizieller Dokumentation und ausgeführter Spikes untersucht; Ergebnisse gelten nur für geprüfte Konfiguration und begrenzte Last. Windows-Run/Export, vollständiger Determinismus und reale Spiel-/Kartenlast nicht nachgewiesen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.

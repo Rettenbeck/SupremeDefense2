@@ -1,6 +1,6 @@
 # Teststrategie und Verifikation
 
-REQ-TEST-001–002. In v0.0.0 gibt es keine Spielengine und keine Runtime-Tests. Nur Dokumentation und Archivprüfung möglich. Testframework (z. B. xUnit/NUnit) und Benchmarktool noch auswählen. Automatisierte Tests Headless; Nutzer testet reale Windows-Version und Gameplay.
+REQ-TEST-001–002. In v0.0.1 gibt es keine Produktionsspielengine. Technische T01/T02-Tests laufen: [Anleitung](../../experiments/README.md); .NET/Godot-Arch-Integration, DTO-Snapshot/Fortsetzungs-/Query-/Mod-Probes ausgeführt. Windows Run/Export und Produktions-Gameplay nicht geprüft. Testframework (z. B. xUnit/NUnit) und Benchmarktool noch auswählen. Automatisierte Tests Headless; Nutzer testet reale Windows-Version und Gameplay.
 
 ## Geplante Akzeptanzfälle
 

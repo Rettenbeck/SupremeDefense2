@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="SD2 Runtime Proof"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+[display]
+window/size/viewport_width=800
+window/size/viewport_height=450
+[dotnet]
+project/assembly_name="ProbeGodot"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

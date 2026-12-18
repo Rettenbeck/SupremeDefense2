@@ -1,6 +1,6 @@
 # Anforderungskatalog
 
-Stand v0.0.0. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht implementiert (dieses Release ist reine Dokumentation). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
+Stand v0.0.1. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.1 enthält technische T01/T02-Experimente, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
 
 ## Projekt und Spielkern
 
@@ -10,7 +10,7 @@ Stand v0.0.0. Jede ID identifiziert eine Anforderung oder eine explizit dokument
 | REQ-PROJ-002 | A | F | KI implementiert, Nutzer testet; iterative vollständige Repository-Releases, Git, Dokumentation als Projektgedächtnis. |
 | REQ-PROJ-003 | A | F | C# bevorzugt; Windows x64 als erste/offizielle Zielplattform ausreichend; VS Code beim Nutzer. |
 | REQ-PROJ-004 | A | F | Open Source angestrebt, konkrete Lizenz offen; keine fremden Inhalte ungeklärt übernehmen. |
-| REQ-PROJ-005 | V | F | Aktuelle passende .NET-LTS und Godot .NET als austauschbare Grafik-/UI-Schicht evaluieren. |
+| REQ-PROJ-005 | V | F | Runtime-/Frontend-Empfehlung nach T01: .NET 10 LTS, C# 14, SDK 10.0.405, Godot 4.8 .NET; Windows-Export offen. |
 | REQ-PROJ-006 | A | L | Steam-Fähigkeit interessant/optional; Offline und LAN nicht von Steam abhängig machen. |
 | REQ-GAME-001 | A | P | PvE Tower Defense im Zentrum, individuell oder kooperativ mit gemeinsamen Zielbereichen. |
 | REQ-GAME-002 | A | E | Tower War: Gegner an andere Spieler senden, z. B. Ability eines Sendebauwerks; kein allgemeines RTS-PvP nötig. |
@@ -100,7 +100,7 @@ Siehe [Combat](gameplay/COMBAT.md), [Economy](gameplay/ECONOMY.md), [Factions](g
 | REQ-ECS-002 | A | F | Parent optional und strukturell (Waffe ohne Turm i.d.R. sinnlos); Ownership, Team und Quellen getrennt. |
 | REQ-ECS-003 | V | F | Stabile IDs, eindeutige Referenzen/Löschregeln, ggf. abgeleiteter effektiver Owner; keine Zyklen in Parent. |
 | REQ-ECS-004 | A | F | Terrainfelder/Grafikpartikel und andere Massendaten nicht zwingend einzelne ECS-Entities; kompakte Daten. |
-| REQ-ECS-005 | V | F | ECS-Bibliothek vs. eigenes ECS gezielt prüfen: Arch, Friflo, Flecs C# und schlanke Eigenlösung. |
+| REQ-ECS-005 | V | F | T02 vergleicht Arch 3.2.0, Friflo 3.6.0, Flecs.NET 4.0.3 und einfache Eigenlösung; Arch ist bevorzugter Vorschlag, Freigabe und Folgeprüfungen offen. |
 | REQ-SIM-001 | A | F | Deterministische Simulation mit initialem Seed: gleicher Ausgangszustand, gleiche Regeln/Mods/Commands/Engine ergibt gleichen State. |
 | REQ-SIM-002 | V | F | Feste Schrittweite, 30 TPS als Startkandidat; zentral definierte System- und Command-Reihenfolge. |
 | REQ-SIM-003 | V | F | Integer/Fixed-Point-Mathematik, bewusste Rundungs-/Überlaufregeln; kein framerateabhängiger Simulationsstate. |

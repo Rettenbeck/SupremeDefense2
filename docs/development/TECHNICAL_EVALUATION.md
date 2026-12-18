@@ -1,6 +1,6 @@
 # Phase 00.3 – Technischer Evaluierungsplan
 
-Status: AUSSTEHEND. v0.0.0 dokumentiert Fragen/Kandidaten, keine aktuellen Versionsrecherchen, Benchmarks oder ausgewählten Pakete. Keine Quellen-/Versionsangaben erfinden; offizielle Docs, Release Notes, Lizenztexte und konkrete Smoke Tests mit Datum/Version/Umgebung prüfen. Ergebnisse unter `docs/development/evaluation/` (erst bei tatsächlicher Bearbeitung) und in ADRs dokumentieren. T01/T02 zuerst, weil Schnittstellen/Runtime von ihnen abhängen.
+Status: **00.3.1 durchgeführt (v0.0.1)**. T01 und T02 recherchiert und mit Headless-/ECS-Spikes auf Linux x64 überprüft. Empfehlung: .NET 10/C# 14, Godot 4.8 .NET, Arch 3.2.0. Windows-Run/Export und vollständige Spiel-/Modlast nicht nachgewiesen; ADRs vorgeschlagen, nicht final. [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md). T03/T04 als nächste Teiliteration, T05–T09 ausstehend. Keine Quellen-/Versionsangaben erfinden; offizielle Docs, Release Notes, Lizenztexte und konkrete Smoke Tests mit Datum/Version/Umgebung prüfen. Ergebnisse unter `docs/development/evaluation/` und in ADRs dokumentieren.
 
 | Paket | Kandidaten / Frage | Nachweis bzw. Entscheidungskriterium |
 |---|---|---|
@@ -13,6 +13,12 @@ Status: AUSSTEHEND. v0.0.0 dokumentiert Fragen/Kandidaten, keine aktuellen Versi
 | T07 Rendering | Godot 2D batch/instancing, kamera, LOD | separate Grafik/Sim, strategic zoom volle Karte, Skalierung und realistische Last, kein Node-per-projectile-Zwang, Windows-Export. |
 | T08 Test/Benchmarks | xUnit/NUnit u. a., BenchmarkDotNet oder eigene Harness/Profiler | reproducible fixture, Testreports, Debug/Release, Desync-Diff, CPU/RAM-Messwerte, CI-Plan. |
 | T09 Build/Lizenz | MIT/Apache-2.0 als Vorschläge, GPL/MPL als Alternativen; Windows/VS Code, Git, SDK lock, Steam optional | Nutzerzustimmung Lizenz, Third-party-Compliance, reproduzierbarer Build/Packaging, getestete Startanleitung, Artefakte. |
+
+## Aktueller Evidenzstatus
+
+- T01: SDK+Godot .NET 4.8+Arch Core-Integration tatsächlich bestanden, identischer Hash im .NET CLI/Godot headless; Windows CLI Cross-Publish ja, Windows Run und Godot Export offen.
+- T02: vier Kandidaten kompiliert/ausgeführt, 3 Messläufe, gleiche Snapshot-/Fortsetzungshashes, Mod-DLL-Tests; tatsächliche Komplettspiel- und Speicherlast sowie Architekturfreigabe offen.
+- T03–T09: keine Implementierung oder Recherche als abgeschlossen ausgeben. Die folgenden Aufgaben gelten unverändert, auch die Wiederholbarkeit auf Nutzerhardware.
 
 ## Jede Evaluation
 

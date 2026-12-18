@@ -1,8 +1,8 @@
-# Bekannte Einschränkungen – v0.0.0
+# Bekannte Einschränkungen – v0.0.1
 
-- Dieses Release ist ausdrücklich reine Konzeption: keine Engine, kein Client, kein Build/Run-Script und kein spielbarer Stand. Alle Feature-Implementierungen offen.
-- Aktuelle Bibliotheksversionen, Lizenzen, Godot/.NET-Kompatibilität und Benchmark-/Hardwarebudgets noch nicht evaluiert.
-- Performancezahlen sind Zielgrößen oder rechnerische Speicherbeispiele, keine Messwerte.
+- Keine Produktionsengine und kein spielbarer Stand. Ausführbarer technischer CLI-/Godot-/ECS-Probe-Code und Testskript vorhanden; alle Gameplay-Feature-Implementierungen offen.
+- T01/T02-Empfehlung evaluiert; Linux Headless und Windows CLI Cross-Publish bestanden. Windows-Run, Godot-Export, GUI/GPU, PowerShell-Ausführung auf Windows, reale Spiel-/Kartenlast und Gesamt-RAM/Native-Memory noch nicht geprüft. Weitere Bibliotheks-/Lizenz-/Hardwareentscheidungen offen.
+- Performancezielgrößen bleiben vorläufig. T02 enthält echte isolierte ECS-Messwerte, daraus keine Garantie für echtes Tower Defense ableiten.
 - Konkrete technische Vorschläge, Beispiel-JSONs, Klassennamen, UI-Layouts, Fraktionen, Werte und Roadmap-Prioritäten sind keine eingefrorenen APIs oder endgültiges Balancing.
 - Keine finale Projektlizenz oder öffentliche Remote-/Steam-Veröffentlichung.
 - Historische C++-Referenz nur anhand der bereits sichtbaren früheren statischen Sichtung dokumentiert; Originalarchiv nicht erneut geprüft oder eingebunden. Keine Aussage über dessen Build/Spielbarkeit.

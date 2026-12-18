@@ -1,0 +1,7 @@
+SDK runtime: 10.0.16; OS: Unix 6.18.64.0; logical CPU: 9
+Entities=17509; enemies=10000; projectiles=5000; churn=100/tick; warmup=60; samples=300
+{"candidate":"SimpleColumns","roundtrip":true,"rawQueryOrderEqual":false,"hash":"C992E8C0E7B19FC41054138A7C1EC141821D5F775247C0CFBB61ED9D186B6EDE","medianMs":0.1973,"p95Ms":0.2631,"p99Ms":0.3099,"bytesPerTick":1168,"gen0Collections":0}
+{"candidate":"Arch","roundtrip":true,"rawQueryOrderEqual":false,"hash":"C992E8C0E7B19FC41054138A7C1EC141821D5F775247C0CFBB61ED9D186B6EDE","medianMs":0.2425,"p95Ms":0.2947,"p99Ms":0.5008,"bytesPerTick":1008,"gen0Collections":0}
+Assemblies loaded: 67, duration: 3 ms, engine-dependants: [Friflo.Engine.ECS (9),  T02.Ecs (4)]
+{"candidate":"Friflo","roundtrip":true,"rawQueryOrderEqual":false,"hash":"C992E8C0E7B19FC41054138A7C1EC141821D5F775247C0CFBB61ED9D186B6EDE","medianMs":0.1546,"p95Ms":0.215,"p99Ms":0.252,"bytesPerTick":2621,"gen0Collections":0}
+{"candidate":"Flecs.NET","roundtrip":true,"rawQueryOrderEqual":false,"hash":"C992E8C0E7B19FC41054138A7C1EC141821D5F775247C0CFBB61ED9D186B6EDE","medianMs":0.1674,"p95Ms":0.1861,"p99Ms":0.1998,"bytesPerTick":0,"gen0Collections":0}
