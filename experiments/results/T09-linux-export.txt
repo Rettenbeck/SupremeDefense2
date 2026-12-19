@@ -1,0 +1,4 @@
+BUILD_PASS restore
+BUILD_PASS import
+BUILD_PASS export
+T09_EXPORT_PASS target=linux-x64 files=201 bytes=70124099 sha256=7d06f2ce0d06fb45e3697e8750418a5c4b17c8eceee4a6dbaf5e3a656c2b4634 archive=/workspace/scratch/664c6a135392/SupremeDefense2/artifacts/T09/final-linux/SupremeDefense2-RenderingLab-v0.0.5-linux-x64.zip

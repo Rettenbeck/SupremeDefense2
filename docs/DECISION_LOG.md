@@ -43,9 +43,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D037: Read Model, Strategic Zoom, Culling/LOD und MultiMesh | V | T07 180 Oraclefälle und Headless 1k/10k/50k, adaptive Scan/Chunk-Planung; Nutzer-GUI v0.0.4 erfolgreich (50k fast 60 FPS informell); kein integrierter GPU-/Performance-Nachweis; Layout/LOD offen. | REQ-GFX-001–003, REQ-UI-001/004, REQ-PERF-002 |
 | D038: unabhängiger Prozess-Harness und Szenario-Benchmarks | V | T08 42 Schritte in Debug/Release, Exit/Marker/Timeout, JSON/JUnit/Rohsamples; Produkt-Unitframework/CI/Windows offen. | REQ-TEST-001–002, REQ-SIM-006 |
+| D039: Separate Source-/Binary-Releases, gelockter Godot-Export und Hashmanifest; Steam optionaler Adapter | V | T09 Win64-Cross-Export, Linux-Release-Smoke, 42/42 Regression; keine öffentliche Freigabe/Signatur, Windows-Laufzeit noch offen; Lizenzwahl Nutzer. | REQ-PROJ-002–006, REQ-TEST-001–002 |
 
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.
-
-| D039: Separate Source-/Binary-Releases, gelockter Godot-Export und Hashmanifest; Steam optionaler Adapter | V | T09 Win64-Cross-Export, Linux-Release-Smoke, 42/42 Regression; keine öffentliche Freigabe/Signatur, Windows-Laufzeit noch offen; Lizenzwahl Nutzer. | REQ-PROJ-002–006, REQ-TEST-001–002 |
