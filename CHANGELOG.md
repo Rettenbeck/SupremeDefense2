@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.5 – 2026-12-19
+
+- T09: Godot .NET Release-Exports Windows x64 und Linux x64, separate RID-Lockfiles, pinned .NET 10.0.16 runtime, richtige .sln und Presets.
+- Dependency-freies C#-Release-Tool: saubere Git-Revisionsbasis, Export-/Payload-/Hashprüfung, ZIP-Manifeste, Source-Clone mit Historie, Negativtests, NuGet-Inventar.
+- Linux exportiertes Lab im Headless-Smoke ausgeführt, Windows-Export statisch geprüft; Nutzer bestätigt GUI v0.0.4 mit 50k synthetischen Agenten fast 60 FPS. Kein integrierter Gameplay-/Benchmarknachweis.
+- Vollständige T08-Regression 42/42. Lizenzvergleich, Third-party-Notices, Steam- und CI-Plan, ADR 0009. Projektlizenz und Windows-Run des Release-Exports offen.
+- 00.3 Experimente vollständig durchgeführt; als nächstes 00.4 technische Spezifikation.
+
 ## v0.0.4 – 2026-12-19
 
 - T07 Godot Rendering Lab: 4096² synthetische Welt mit 1k/10k/50k Agenten, Cursorzoom, Pan, Overview, LOD, read-only Einzelinspektor, Pause und Live-Telemetrie; MultiMesh bulk vs. per-instance, adaptive Sichtbarkeitsplanung. Keine Gameplay-Engine.

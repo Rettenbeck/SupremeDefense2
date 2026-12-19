@@ -34,16 +34,18 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D028: Dokumentation vor Evaluierung | A | Nutzer möchte Kontextverlust vorbeugen; Phase 00.2.1 vor 00.3, vollständiges ZIP und fortlaufende Doku. | REQ-PROJ-002 |
 | D029: Regelbasierter Handel | V | Ressourcen und Ownership Transfers zuerst; Angebote atomar und später dauerhafte Verträge, konkrete Bedingungen offen. | REQ-TRADE-001–003 |
 | D030: Keine Versionsgarantie in Frühentwicklung | V | Replay hängt von exakter Sim-Version ab; spätere Migrationen möglich, historische Releases behalten. | REQ-SAVE-005 |
-| D031: Runtime C# 14/.NET 10/Godot 4.8 .NET | A | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Nutzer bestätigt am 18.12.2026; Windows-/Export Gate offen. | REQ-PROJ-005, REQ-SIM-005 |
+| D031: Runtime C# 14/.NET 10/Godot 4.8 .NET | A | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Nutzer bestätigt am 18.12.2026; Win-x64-Cross-Export T09 bestanden, Export-Run offen. | REQ-PROJ-005, REQ-SIM-005 |
 | D032: Arch 3.2.0 als Basis | A | Nutzer bestätigt 18.12.2026; Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
 | D033: Fixed Tick, dezimales int64/Int128, PCG32, kanonischer Hash | V | T03 600-Tick-Hashkette, Replay/Restore, Rechenrest und RNG-Vektor; Wertebereiche, T05 und Windows offen. | REQ-SIM-002–006, REQ-SAVE-001/002 |
 | D034: Grid/Flow Fields, Fixed Route, A* und Spatial Buckets | V | T04 korrekt; globale Rebuilds und Cluster teuer. Regional nur bei gültiger Domain, deterministische Arbeitsbudgets/Hierarchie noch nicht implementiert. | REQ-NAV-001–005, REQ-PERF-002 |
 | D035: System.Text.Json, eingebettete Rules, Merge-Patches, stabile Codec-Registry | V | T05 mit 2 Patches und tatsächlich geladener Mod-Component; exakte JSON-Zahlstrings und kanonischer Hash. API/Schema/Trust/Dependencies nicht final. | REQ-RULE-001–004, REQ-MOD-001–004, REQ-SAVE-001–004 |
 | D036: Serverkoordinierter Lockstep / unabhängige Transportreferenz | V | T06 reale 8 TCP-Loopback-Clients, Pause/Shared Player/Save/Replay, künstliche Delay/Drop, Desync. Per-Tick-Barrier bei WAN ungeeignet; endgültiger Transport/Input Delay/Security offen. | REQ-NET-001–006, REQ-CMD-001–004 |
 
-| D037: Read Model, Strategic Zoom, Culling/LOD und MultiMesh | V | T07 180 Oraclefälle und Headless 1k/10k/50k, adaptive Scan/Chunk-Planung; kein GUI/GPU-/Windows-Nachweis; Layout/LOD offen. | REQ-GFX-001–003, REQ-UI-001/004, REQ-PERF-002 |
+| D037: Read Model, Strategic Zoom, Culling/LOD und MultiMesh | V | T07 180 Oraclefälle und Headless 1k/10k/50k, adaptive Scan/Chunk-Planung; Nutzer-GUI v0.0.4 erfolgreich (50k fast 60 FPS informell); kein integrierter GPU-/Performance-Nachweis; Layout/LOD offen. | REQ-GFX-001–003, REQ-UI-001/004, REQ-PERF-002 |
 | D038: unabhängiger Prozess-Harness und Szenario-Benchmarks | V | T08 42 Schritte in Debug/Release, Exit/Marker/Timeout, JSON/JUnit/Rohsamples; Produkt-Unitframework/CI/Windows offen. | REQ-TEST-001–002, REQ-SIM-006 |
 
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.
+
+| D039: Separate Source-/Binary-Releases, gelockter Godot-Export und Hashmanifest; Steam optionaler Adapter | V | T09 Win64-Cross-Export, Linux-Release-Smoke, 42/42 Regression; keine öffentliche Freigabe/Signatur, Windows-Laufzeit noch offen; Lizenzwahl Nutzer. | REQ-PROJ-002–006, REQ-TEST-001–002 |

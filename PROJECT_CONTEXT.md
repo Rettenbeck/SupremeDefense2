@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.0.4 · Phase 00.3.4 · 19.12.2026**
+**Supreme Defense 2 · v0.0.5 · Phase 00.3.5 · 19.12.2026**
 
 ## Auftrag
 
@@ -40,7 +40,9 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 **Phase 00.3.4 / v0.0.4**: Nutzer sehr positiv zu technischen Fortschritten 00.3.3 und Fortsetzung am 19.12.2026; ADR 0005/0006 bleiben Vorschläge mit offenen Details. T07 eigenes C#-RenderModel (synthetische Integerbewegung auf 4096²; 1k/10k/50k, keine T03-/T04-/ECS-Integration), synchrone previous/current Read Models und ReadOnlySpan, 128er Index mit interpoliertem Sichttest, Zoomanker/Pan/Fit, read-only ID-Pick, 3 LODs, 180 Oraclefälle und Hashgleichheit. Godot-Lab (Auto LOD vs forced individuals, Bulk vs per instance, dynamische Kapazität) Headless API-Smoke bestanden; kein Display/GPU/Windows-Nachweis. 10k Full-Map Aggregate Ø 739 Instanzen, Nahsicht Ø 325 statt 10k Kandidaten; 50k Full-Scan günstiger als Chunks in voller Karte. T08 neuer C#-Harness mit Locked Restore/Build, 42 erfolgreiche Prüfschritte in Debug/Release über T01–T07, Selftest Exit/fehlender Marker/Timeout, JSON/JUnit, CPU-Benchmarks 3×18×300 Rohsamples mit Hashprüfung. Kein xUnit/NUnit/BenchmarkDotNet-Buildvergleich, Kandidaten für später; CI-Plan nicht eingerichtet. Neue ADRs 0007/0008 vorgeschlagen. [T07](docs/development/evaluation/T07_RENDERING.md), [T08](docs/development/evaluation/T08_TEST_BENCHMARKS.md).
 
-**Nächste Teiliteration 00.3.5 (Vorschlag)**: T09 Build/Lizenz/Distribution (Lizenz nur Nutzerentscheidung), Windows-Start/Export wenn möglich und Third-Party-Prüfung, danach 00.4 technische Spezifikation und 01 Foundation. Keine Produktionsengine vor 01. [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
+**Phase 00.3.5 / v0.0.5**: Nutzer bestätigte Windows-GUI-Praxistest des T07-Labs in v0.0.4, Zoom und Entitätsgruppierung intuitiv, 50k synthetische Agenten fast durchgehend 60 FPS (informell, Hardware/Einstellungen unbekannt, keine integrierte Spiellast). T09: gepinnter Godot .NET Release-Export für Windows x64 und Linux x64; RID-spezifische Export-Lockfiles, selbstenthaltene Runtime 10.0.16, Prüfung von PE/ELF/PCK/managed data/log/Manifest; Linux-Release-Headless mit denselben drei Hashes, Windows-Export statisch validiert, Laufzeitprüfung des konkreten Windows-Pakets noch offen. Regressionssuite 42/42, Package-Selftest plus fünf Negativtests; Quellrepo aus sauberem getaggtem Clone inkl. Git-Historie, separate Binary-ZIPs. Lizenzinventar: 16 NuGet-Pakete, Friflo-Testtransitive LGPL-Pakete nicht Produktionsbasis; Apache-2.0 empfohlen, Lizenzwahl durch Nutzer offen. Keine Veröffentlichung, kein Steam-SDK, Plattformadapter vorgesehen. [T09](docs/development/evaluation/T09_BUILD_DISTRIBUTION.md), ADR 0009 vorgeschlagen.
+
+**Nächster Schritt 00.4**: technische Spezifikation (T01–T09 konsolidieren, ADRs und Akzeptanzkriterien, offene Risiken/Schwellen/Gates; keine ungefragte Festlegung). Anschließend Phase 01 Foundation, keine Produktionsengine vor 01. Lizenzentscheidung separat. [Evaluierungsplan](docs/development/TECHNICAL_EVALUATION.md).
 
 ## Orientierung im Repository
 

@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "scope": "NuGet locked-restore contentHash compared to cache metadata; actual archive SHA-512 compared to cache sidecar; signed-package raw vs content hashes may differ; not independent signature/security audit; license is publisher metadata, not legal clearance; runtime packs and SDK separately",
+  "packages": [
+    {
+      "Id": "Arch",
+      "Version": "3.2.0",
+      "NuGetContentHash": "5AJbkkcROySQawbCgQ6714/2DDmWIT83en0W\u002BkkYUjjdTSbhArighy1T2TGQ4SuUXfPoXmmz7q1UnwkaBspJ7w==",
+      "ArchiveSha512": "x0CGHU048IzUOaA/LzHRcDy/sLcDJsotUQ6SIboGPdoz0JP1vkPczm5VCtj6YQSQhnWPczlkVyZTDMjllJULbA==",
+      "LicenseType": "expression",
+      "License": "Apache-2.0",
+      "ProjectUrl": "https://github.com/genaray/Arch",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Arch.LowLevel",
+      "Version": "1.1.5",
+      "NuGetContentHash": "kc6T2qAsgzdb5RV\u002BRIqVQ33LROhgXmA5fZRUhXRK\u002BAJ1J58NML1i2M6XTKIj1ISirCwuqgYnM4qYkhqGcngG1g==",
+      "ArchiveSha512": "E1IcRkPVNrlpLe1Ld4M\u002BATrsHvoBUCCyexW/PkneQMC0fQDKYKhNr0C9gROJ\u002BRgHOjQbql0jNG0sJJxVV58rBw==",
+      "LicenseType": "expression",
+      "License": "Apache-2.0",
+      "ProjectUrl": "https://github.com/genaray/Arch.Extended",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Collections.Pooled",
+      "Version": "2.0.0-preview.27",
+      "NuGetContentHash": "VS3uHc1GNamanS1i1hQ3PoZUddIagCswVMWvucAgqWwY2KVwgL2Q7raGu0hTqP/CWuROoq0RiNbIvu4ST1bMzg==",
+      "ArchiveSha512": "LLuT8W3FkCeUQ9xaffYBiFCS1qQdaoC8RJtLRvyMRb0U7EzgODQ6XD\u002BDy7L0A6kzJ3j\u002BGF90OV0/GKmOPp\u002BMdg==",
+      "LicenseType": "file",
+      "License": "LICENSE.txt",
+      "ProjectUrl": "https://github.com/jtmueller/Collections.Pooled",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "CommunityToolkit.HighPerformance",
+      "Version": "8.2.2",
+      "NuGetContentHash": "\u002BzIp8d3sbtYaRbM6hqDs4Ui/z34j7DcUmleruZlYLE4CVxXq\u002BMO8XJyIs42vzeTYFX\u002Bk0Iq1dEbBUnQ4z/Gnrw==",
+      "ArchiveSha512": "6DkbGegfZglfwnr0ZmfYO1BLaKufY5HdiYRzUFCjzDNnLdUIx\u002BJor4oviFGaZj\u002BJMb1NWNDwPoGzTCBGuE1QIg==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/CommunityToolkit/dotnet",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Flecs.NET.Bindings.Release",
+      "Version": "4.0.3",
+      "NuGetContentHash": "ysyDbx8Tp\u002BFNuWEmwd7Q/UbrCv8Dmm8Xpr9m/8cHPloo1rDmhQyBJ9kmk0EjH2OeSbTIpTTxmfW9FPIHJTD4AA==",
+      "ArchiveSha512": "bfNPHUZbltcAizUHUxjUC9pRgoK66Y\u002BokSO2Z4aqo7SyOZKw9LfzcXfVjRk13KxexyMCN/BlAEgP3l/uqYXgIw==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/BeanCheeseBurrito/Flecs.NET",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Flecs.NET.Native.Release",
+      "Version": "4.0.3",
+      "NuGetContentHash": "FwsgKLaiV/TbpqGUwuNJ8cJprGknj/37\u002BOZPb14G3A5sN8N5gvN8h9szL/ElKj8H8e1RUzRC0XgIXDCv5OgsVA==",
+      "ArchiveSha512": "MhJpNZ3su18bQpaUWknTjdwrUz7n8QizDw3M7Fkpdn\u002BN7MdzgXAG148fRO9cFtR6P60VgURjwR0GKfvsyrL5FQ==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/BeanCheeseBurrito/Flecs.NET",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Flecs.NET.Release",
+      "Version": "4.0.3",
+      "NuGetContentHash": "QvXnyw6PHVT7CBYMxfc0hLB5D1wl8vSwTLqrsj3ZENpNapYczG7VglxbtcBXC\u002BV3WdCrhvyXARPQsSpvSj02gw==",
+      "ArchiveSha512": "IhcZE9OrP5TotEOLvKElMYwE\u002Bg6xtjTukdZiSOdJB8U9eoK5GCe/BC2juVVfOolbsVBh2zPCqnepaVQ\u002BYVd3sQ==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/BeanCheeseBurrito/Flecs.NET",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Friflo.Engine.ECS",
+      "Version": "3.6.0",
+      "NuGetContentHash": "Fj1ZExQzUuNLILSMviZE7B7r8U/0KBbXmTWr9\u002B2Qut3yjyv2EVEky6Tzt40PbjTkc9/perkVBFn7uKr1sbt6Ag==",
+      "ArchiveSha512": "MoMAMFInrOdpXCZcSB6ZHMCkN9xH60/M\u002BSK\u002BiD6MKrGS2WCYQCR0E52t5d3Byzit\u002BapHWJALWzx/WacsIC0MbA==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/friflo/Friflo.Engine.ECS",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T02.Mod/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Friflo.Json.Burst",
+      "Version": "1.0.4",
+      "NuGetContentHash": "fMZ76Dx2W0rk9mpVqU8onl/fTydnJDks5wc9Dy19pReG4yv/joFvqvUWKVLl39y9O58yCt08o/w4DICrQbAZQg==",
+      "ArchiveSha512": "1zmZ0QrGCaODNvAQ2pbRMc6a1zLpr5BHO9vyy2dcLEJUYoboMLdS9Z5Kc5De9pUCcTwOC4p26\u002BD8jks5Z2WkLg==",
+      "LicenseType": "expression",
+      "License": "LGPL-3.0-only",
+      "ProjectUrl": "https://github.com/friflo/Friflo.Json.Fliox",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T02.Mod/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Friflo.Json.Fliox",
+      "Version": "1.0.4",
+      "NuGetContentHash": "yjhgryueSU/ZinDyJcFLx6Cd7FVz7M6ZJEHiQHQpG6FxGmGvYOvxRKVfrrz9kr7d2eXRk9oYfVUCI4vViS9CCA==",
+      "ArchiveSha512": "jSDvSSPxAbpkYG2pAyXff\u002BQAQe6XI98QTNoMMD0L/3CSju2A2yqY2nLRMkA5xvHJFP6Rzu2uCNqTvdSfTG/8OA==",
+      "LicenseType": "expression",
+      "License": "LGPL-3.0-only",
+      "ProjectUrl": "https://github.com/friflo/Friflo.Json.Fliox",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T02.Mod/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Friflo.Json.Fliox.Annotation",
+      "Version": "1.0.4",
+      "NuGetContentHash": "0ZNQ1fFYQSkDYCPBX9oxUfMJMSnp8sBnDYT4Q8kFSnOt3UM27eOKbuINm5Qak1qLEMlHD7GrS83yhRfN2Az2Cw==",
+      "ArchiveSha512": "jKC4crip6SeVi4jeD20rY6Ip5D3c8FIszeuQg95T/R42z9bUrE8TZrt2G1mxl/OcDGqPGk0gR1dvAYCoi52c2Q==",
+      "LicenseType": "expression",
+      "License": "LGPL-3.0-only",
+      "ProjectUrl": "https://github.com/friflo/Friflo.Json.Fliox",
+      "Lockfiles": [
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T02.Mod/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Godot.SourceGenerators",
+      "Version": "4.8.0",
+      "NuGetContentHash": "hX8js8POkhvP47OpMciyn8PKDmO3YcQJApyVTE4/SGhmXij7viNZcGZmI\u002BrL6U/plqj/BnF2eOmG81WHeCFUpQ==",
+      "ArchiveSha512": "n/ufA7apK7laZD5xsHloUv1A7mJLxQ8OwIpsQHT\u002BL/SmNLcoEn1XBSsxjZC1fAZtgWo7wwYxRXO6H8n7PUOB1w==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/godotengine/godot/tree/master/modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T07.Rendering/packages.export.linux-x64.lock.json",
+        "experiments/T07.Rendering/packages.export.win-x64.lock.json",
+        "experiments/T07.Rendering/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "GodotSharp",
+      "Version": "4.8.0",
+      "NuGetContentHash": "Y4pvBoDyN2xMEXx0vh5XBNd3Blo\u002BTBFcfOAoNSmkNdarCjBOeX8Gl1OSkDgBVkmUmneQW81zbZQg5pEr1B8AoA==",
+      "ArchiveSha512": "EHtFoPa5tFLVciqNjU3eyfhIgYV9H0lCigKUQOuOhQWUQgWB6\u002BAhi2bDj9w/gQ88eLL873olj1ukwYIBHljd\u002BA==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/godotengine/godot/tree/master/modules/mono/glue/GodotSharp/GodotSharp",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T07.Rendering/packages.export.linux-x64.lock.json",
+        "experiments/T07.Rendering/packages.export.win-x64.lock.json",
+        "experiments/T07.Rendering/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "GodotSharpEditor",
+      "Version": "4.8.0",
+      "NuGetContentHash": "yDUpaG/uifE/knLPlYpRcTKNLTyK92QfWpZ7mkATAjNQIuBCCr6ppswfCm9I/UVLeMdZkMVqHUeapFxxjWVJ5Q==",
+      "ArchiveSha512": "FHZl1FRuzkwM2SI317YLcNcH0bNjaWeJClVRk2rAyAhHU39v9IICOojmxpC0XMz/8XSlJDqDCEDrVhZSzjjmzg==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://github.com/godotengine/godot/tree/master/modules/mono/glue/GodotSharp/GodotSharpEditor",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T07.Rendering/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "Microsoft.Extensions.ObjectPool",
+      "Version": "7.0.0",
+      "NuGetContentHash": "udvKco0sAVgYGTBnHUb0tY9JQzJ/nPDiv/8PIyz69wl1AibeCDZOLVVI\u002B6156dPfHmJH7ws5oUJRiW4ZmAvuuA==",
+      "ArchiveSha512": "7pan993aJVfe\u002BZMILH10KcJRNbN7gN\u002BRbwQn7hNJd4ci8QvShIEEgmYt7lwvAR/bAOGIYm583lwQxLhxj\u002B9mOQ==",
+      "LicenseType": "expression",
+      "License": "MIT",
+      "ProjectUrl": "https://asp.net/",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    },
+    {
+      "Id": "ZeroAllocJobScheduler",
+      "Version": "2.0.1",
+      "NuGetContentHash": "0LUN3nLVSXeg74EUpZiZatgkrCZQIJX\u002Bm4VgBc\u002BrA5PRvMfWTHWRmNn0uwoyYuyvfu4cRsJTvDxJfwWcnZblUw==",
+      "ArchiveSha512": "fQ4/fNa5SXYai6RC67MfNxmFUuMtIDn9uHF4PsfdSbxk5ZUTXwZN5Uu\u002BNlTwjbVoyOo8\u002ByhUUtsc8nGrRCFw1g==",
+      "LicenseType": "expression",
+      "License": "Apache-2.0",
+      "ProjectUrl": "https://github.com/genaray/ZeroAllocJobScheduler",
+      "Lockfiles": [
+        "experiments/T01.Runtime/ProbeCli/packages.lock.json",
+        "experiments/T01.Runtime/ProbeCore/packages.lock.json",
+        "experiments/T01.Runtime/ProbeGodot/packages.lock.json",
+        "experiments/T02.Ecs/packages.lock.json",
+        "experiments/T03.Determinism/packages.lock.json",
+        "experiments/T05.Rules/packages.lock.json",
+        "experiments/T06.Network/packages.lock.json"
+      ]
+    }
+  ]
+}

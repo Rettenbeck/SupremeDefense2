@@ -10,9 +10,9 @@ Meilensteine, nicht starrer Wasserfall; Reihenfolge und Teilumfänge bei Iterati
 | 00.3.1 / v0.0.1 | T01 Runtime/Godot, T02 ECS: Recherche, Spikes und ADR-Vorschläge | abgeschlossen; Basis bestätigt, Windows-/Lastgates offen |
 | 00.3.2 / v0.0.2 | T03 Determinismus und T04 Navigation/Spatial Index, ADR-Vorschläge | durchgeführt; globale Rebuild-/Cluster-/Windows-Gates offen |
 | 00.3.3 / v0.0.3 | T05 Rules/Serialisierung/Mods und T06 Netzwerk | durchgeführt; Mod-Sicherheit/API, Input-Delay/Transport/Windows offen |
-| 00.3.4 / v0.0.4 | T07 Rendering und T08 Test-/Benchmark-Infrastruktur | aktuelles Release; GUI/GPU/Windows/CI offen |
-| 00.3.5 (Vorschlag) | T09 Build, Distribution und Lizenz | nächster Schritt |
-| 00.4 | technische Spezifikation und ADRs, priorisierte Akzeptanzkriterien | geplant |
+| 00.3.4 / v0.0.4 | T07 Rendering und T08 Test-/Benchmark-Infrastruktur | durchgeführt; Nutzer-GUI v0.0.4 erfolgreich, integrierte Last/CI offen |
+| 00.3.5 / v0.0.5 | T09 Build, Distribution und Lizenz | aktuelles Release; Exporte/Tests durchgeführt, konkrete Lizenz/Windows-Export-Run/CI offen |
+| 00.4 | technische Spezifikation und ADRs, priorisierte Akzeptanzkriterien | nächster Schritt |
 | 01 | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | geplant |
 | 02 | Rules, Commands, Persistence, Replay, State Hash | geplant |
 | 03 | einfacher grafischer Prototyp, Karte, Kamera/Zoom, Auswahl/Inspector | geplant |

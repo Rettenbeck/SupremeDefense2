@@ -22,9 +22,9 @@ Status: **00.3.4 durchgeführt (v0.0.4)**. T01/T02-Basis (.NET 10/C#14, Godot 4.
 - T04: 768 BFS-/88 A*-Oraclefälle, Build/Active/FixedRoute/Spatial; 4096² und 10k Agenten, globale Rebuilds und dichte Range-Abfragen überschreiten Tickbudget. Isolierte Regionen günstig, keine allgemeine Hierarchie oder Clearance.
 - T05: Default eingebettet/patch/strict validator/JSON Schema, namespaced Component Registry, unabhängige DLL mit State+Tick, Snapshot/Replay/Rule-Extract; 64-bit Strings. Keine komplette Mod-API/Trust/Dependencies/geschützte Runtime.
 - T06: 8 separate TCP-Loopback-Prozesse, Hash/Batches/Rechte/Pause/Neulobby, künstliche App-Delay/Drop und virtuelles Loss/Reordering, separate Replay-Prüfung; per-tick Barrier bei 2×50ms > Tickbudget, Input Delay/Pipeline/realer LAN/WAN/Windows/Mod-Integration offen.
-- T07: 4096² synthetisches Model, 1k/10k/50k, 180 Oraclefälle, Zoom/Selection/LOD/Godot MultiMesh headless. GUI/GPU/Windows und echte integrierte Last offen.
+- T07: 4096² synthetisches Model, 1k/10k/50k, 180 Oraclefälle, Zoom/Selection/LOD/Godot MultiMesh headless. Nutzer-GUI v0.0.4 erfolgreich; formale GPU-Messung und echte integrierte Last offen.
 - T08: .NET Harness über T01–T07, 42 Schritte Debug/Release, Process Fail/marker/timeout, JSON/JUnit und 3×18×300 CPU-Samples. CI-/Unitframework-/Windows-Gates offen.
-- T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
+- T09: Windows-x64-Cross-Export und tatsächlicher Linux-Release-Headless-Smoke, Hash/Datei-/Manifestprüfung, 42/42 Regression, Lizenzinventar 16 NuGets, Steam-Konzept. Windows-Run des Pakets, Nutzerlizenz, vollständige Compliance und CI offen. [T09-Bericht](evaluation/T09_BUILD_DISTRIBUTION.md). Nächster Schritt 00.4 technische Spezifikation.
 
 ## Jede Evaluation
 

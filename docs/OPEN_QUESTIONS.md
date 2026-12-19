@@ -4,7 +4,7 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 
 | ID | Frage | Klärung |
 |---|---|---|
-| Q01 | T01/T02-Basis vom Nutzer bestätigt: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Windows-Run/Export, Renderer/weitere Abhängigkeiten offen | 00.4/T07 |
+| Q01 | T01/T02-Basis vom Nutzer bestätigt: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Nutzer-GUI v0.0.4 erfolgreich; Win64-Cross-Export validiert, dessen Windows-Run und weitere Abhängigkeiten offen | 00.4/Nutzer |
 | Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; konkrete Repräsentation, Stable Order, Lifecycle, Position/Ownership-Inheritance noch offen; T05 Registry/DTO-Probe bestanden | 00.4/Foundation |
 | Q03 | T03-Vorschlag 10⁶/int64/Int128, PCG32, Rechenreste, stabile Sequenzen, SHA-256. Grenzwerte, Stream-ID, Tick-/Hashschema, Error Handling, Windows/Threads/integrierte Mod-Tests noch offen; T05 Zahlstrings geprüft | T05/00.4/T08 |
 | Q04 | T04-Vorschlag Grid/Flow Fields/A*/Spatial Grid, große Rebuilds und Cluster gemessen. Weltmaßstab, Feldgröße, tolerant/inkrementell/hierarchisch, Placement/Rotation, Profile/Clearance/Weights, deterministische Budgets offen | 00.4/Navigation/T08 |
@@ -28,8 +28,8 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | Q22 | Statistikdefinitionen, Overkill, Attribution über Besitzwechsel, Analyse-Sampling und Budget, History nach Zerstörung | Stats |
 | Q23 | Automation: Kontrollmodell, Programme je Player/Entity, Sensoren, Regionen, Budgets, Signalzeit, Zyklen, Logikform/DSL, Import/Export und Berechtigungen | später/experimentell |
 | Q24 | Save-Migrationen und Replay-Historie, Kompression/Checkpoints/Seek, Snapshot-Atomicity, Formatrevision | Persistence |
-| Q25 | Open-Source-Lizenz (MIT/Apache vs. Copyleft), Assets separat, Third-party-Compliance, öffentliche Remote/Distribution | T09 / Nutzer |
-| Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 CPU-Baseline vorliegend; Zielrechner/GPU/FPS/integrierte Last offen, T09/Nutzer |
+| Q25 | Open-Source-Lizenz (Apache-2.0 Empfehlung, MIT/MPL/GPL Alternativen), Assets separat, vollständige Third-party-Compliance, öffentliche Remote/Distribution | Nutzer / vor Veröffentlichung |
+| Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 CPU-Baseline; Nutzer meldet v0.0.4 50k fast 60 FPS informell; Hardware, integrierte Last, Budgets, Export-Run offen |
 | Q27 | Steam-Features/Provider, Publishing, Workshop-Abhängigkeiten; welche offizielle Mod-Stabilität | später |
 | Q28 | GPU-Fluid skalierbar/Qualitätsfallback, 3D-Umstellung, Art Direction | spätes Grafikexperiment |
 

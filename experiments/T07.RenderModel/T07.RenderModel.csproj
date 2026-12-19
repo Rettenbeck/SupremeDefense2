@@ -4,4 +4,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <!-- ExportRelease excludes GodotSharpEditor and adds RID-specific restore data.
+       Lock it separately so export never rewrites the normal Debug/Release graph. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease' And '$(RuntimeIdentifier)' != ''">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/packages.export.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(RestoreLockedMode)' == ''">true</RestoreLockedMode>
+  </PropertyGroup>
 </Project>

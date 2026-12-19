@@ -1,0 +1,6 @@
+REJECT_PASS changed
+REJECT_PASS extra
+REJECT_PASS missing
+REJECT_PASS case-duplicate
+REJECT_PASS traversal
+T09_ARCHIVE_PASS repeatable_same_inputs=true negative=5

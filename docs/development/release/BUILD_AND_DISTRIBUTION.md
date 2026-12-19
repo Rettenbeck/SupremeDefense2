@@ -1,0 +1,35 @@
+# Build und Distribution (T09)
+
+## Rendering Lab privat testen
+Windows x64 ZIP vollständig entpacken; Doppelklick auf SD2.RenderingLab.exe. PCK und data_T07.Rendering_windows_x86_64 im gleichen Ordner belassen. Integrierte .NET 10.0.16-Runtime, Godot Editor/.NET SDK beim Empfänger nicht erforderlich; Betriebssystem-/GPU-/Treiber-/OS-Laufzeitvoraussetzungen bleiben. Keine Installer, kein Steam/Account; keine Signatur, SmartScreen darf warnen. Nicht pauschal Sicherheitsfunktionen deaktivieren. Dieses Paket ist ein privater Test, keine öffentliche Freigabe.
+
+Optional PowerShell am extrahierten Pfad:
+```powershell
+.\SD2.RenderingLab.console.exe --headless --quit-after 600 -- --smoke
+```
+Erwartet drei GODOT_RENDER_PASS und T07_GODOT_PASS. GUI: Zoom, Pause, Auswahl, 1k/10k/50k wie v0.0.4. Bei Problemen Log, Windows-/GPU-Modell und Einstellungen nennen.
+
+## Erstellen aus einem Git-Checkout
+Benötigt SDK exakt 10.0.405 (für Release; Entwickler global.json Patchfeatureband), Godot 4.8 .NET official plus **passende Mono-Export-Templates**, Git, NuGet-Paketzugriff. Godot ExportTemplate Manager installieren; Windows x86_64 Release und Console bzw. Linux x86_64 Release. Engineversion im Runner überprüft. Kein Wine und kein Windows-Host für Cross-Build nötig, echter Windows-Sichttest trotzdem erforderlich.
+
+Im Repo-Hauptverzeichnis. Ausgabepfade unter ignorierten artifacts/ oder außerhalb Checkout, pro Lauf neues Verzeichnis; saubere Git-Arbeitskopie erforderlich. Bei abweichendem NuGet-Cache NUGET_PACKAGES auf tatsächlichen Pfad setzen. 
+```powershell
+dotnet restore experiments/T09.Release/T09.Release.csproj --locked-mode -m:1
+dotnet build experiments/T09.Release/T09.Release.csproj -c Release --no-restore -m:1
+$tool = "experiments/T09.Release/bin/Release/net10.0/T09.Release.dll"
+dotnet $tool selftest artifacts/T09/selftest-local
+dotnet $tool export win-x64 "C:\Tools\Godot\Godot_v4.8-stable_mono_win64_console.exe" artifacts/T09/win-local
+dotnet $tool verify artifacts/T09/win-local/SupremeDefense2-RenderingLab-v0.0.5-win-x64.zip
+dotnet $tool source v0.0.5 artifacts/T09/source-local
+```
+Linux mit Linux-Godot-Editorpfad und export linux-x64 für unabhängigen Headless-Export. Optional audit artifacts/T09/nuget-audit.json nach Locked Restore der anderen Projekte. Repo-Source-ZIP enthält vollständigen Git-Checkout inklusive Tags/Historie, aber keine Buildartefakte/SDK/Remote. Das Release-Manifest an ZIP-Wurzel liegt **außerhalb** von SupremeDefense2, so bleibt Git sauber.
+
+## Ablauf und Gates
+1. Clean Tag/Commit, Toolchain-Verifikation. SDK/Godot-/Template-Checksummen aus offizieller Quelle, auch NuGet-Lockfiles. Der Runner prüft SDK-/Godot-Engineversion, nicht die Herkunft bereits installierter Templates: Anwender/CI verifiziert deren SHA vor Installation.
+2. C#-Projekt-Solution für Godot vorhanden. ExportRelease besitzt pro RID eigene packages.export.<rid>.lock.json auch im RenderModel. Keine Veränderung der normalen Debug-/Release-Locks. RuntimeFrameworkVersion 10.0.16 im Export. Locked Restore mit MSBuild RuntimeIdentifier als Property (nicht nur dotnet restore -r); Projekt-Setup erzwingt LockMode für ExportRelease mit RID. Godot exportiert selbst mittels dotnet publish.
+3. Headless import, Release-Export per Preset. Exit != 0 oder ERROR-Log -> Fail, selbst wenn Editor 0 zurückgibt. Nach Export Git sauber, EXE PE32+/AMD64 oder ELF64 x86-64, GDPC-PCK, C#-Assemblies und native Runtime-Dateien, net10.0 includedFrameworks .NETCore.App 10.0.16, Lizenztexte und Anleitung.
+4. Sortierte ZIP-Dateien, normalisierte UTC-Archivzeit, Release-Manifest (Version, Commit, Ziel, SDK, Engine, Runtime, Umfang, SHA-256 und Größe jedes enthaltenen Payload-Files). Verifikation aller Dateinamen, Größen und Hashes, fehlerhafte Archive werden nicht ausgeliefert. Keine automatische Extraktion fremder Archive, kein Authentizitätsnachweis oder signierter Build. Same-input deterministisches ZIP nicht gleich bitidentisch neu kompilierter Export; Buildpfad/Godot-Toolchain/Runtimes können Bytes ändern. Git Repository-Metadaten/Packfiles können beim erneuten Clone abweichen; Quellen identische Revision.
+5. Tests/Artefakte: T08 volle Regression, T09 Package-Negativtests, realen Linux Headless-Export aus entpacktem Archiv ohne SDK im PATH prüfen; Win64-Cross-Build statisch validieren, tatsächlicher Run vom Projektinhaber. Release-Notizen getrennt von Build-Commit; Repo bewahrt genauen Commit im Manifest.
+6. Später: CI-Matrix (Windows/Linux), eigener manueller Windows GUI-E2E-Gate, optional signiert, Distribution/Steam-Payload erst nach Nutzerfreigabe und Rechteprüfung. Release ist nicht Produktready, bis alle Muss-Gates bestanden sind.
+
+Quellen: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html · https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html · https://learn.microsoft.com/dotnet/core/deploying/ · https://godotengine.org/license/
