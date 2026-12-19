@@ -114,6 +114,8 @@ internal static class Program
         string outDir=NewOutput(output),stage=Path.Combine(outDir,"stage"),clone=Path.Combine(stage,"SupremeDefense2");Directory.CreateDirectory(stage);
         CheckedResult(await Run("git",["clone","--no-local","--branch",tag,"--quiet",Root,clone],Root),"clone");
         CheckedResult(await Run("git",["remote","remove","origin"],clone),"remove origin");
+        // ZIP stores files, not empty directories. A loose branch ref is necessary for Git discovery after extraction.
+        CheckedResult(await Run("git",["checkout","-b","main"],clone),"create local branch");
         CheckedResult(await Run("git",["reflog","expire","--expire=now","--all"],clone),"expire reflog");
         Archive.Check(CheckedResult(await Run("git",["status","--porcelain"],clone),"clone status").Length==0,"source clone dirty");
         CheckedResult(await Run("git",["fsck","--full","--no-dangling"],clone),"git fsck");

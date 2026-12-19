@@ -70,7 +70,7 @@ internal static class Archive
         var manifest=metadata with{Files=files};
         ValidateMetadata(manifest);
         if(manifest.Kind=="rendering-lab")ValidatePayload(stage,manifest.Target,manifest.Runtime);
-        if(manifest.Kind=="source")Check(files.Any(x=>x.Path=="SupremeDefense2/.git/HEAD")&&files.Any(x=>x.Path=="SupremeDefense2/VERSION"),"source archive lacks Git repo");
+        if(manifest.Kind=="source")Check(files.Any(x=>x.Path=="SupremeDefense2/.git/HEAD")&&files.Any(x=>x.Path=="SupremeDefense2/VERSION")&&files.Any(x=>x.Path.StartsWith("SupremeDefense2/.git/refs/",StringComparison.Ordinal)),"source archive lacks Git repo or loose ref");
         Directory.CreateDirectory(Path.GetDirectoryName(zipPath)!);
         string temporary=zipPath+".tmp";
         try
