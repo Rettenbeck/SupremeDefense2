@@ -1,6 +1,6 @@
 # Phase 00.3 – Technischer Evaluierungsplan
 
-Status: **00.3.2 durchgeführt (v0.0.2)**. T01/T02-Basis (.NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0) vom Nutzer akzeptiert, Windows-Gates offen. T03/T04 als konkrete Spikes/ADRs untersucht, Vorschläge (kein finaler produktiver Commit). [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md), [T03](evaluation/T03_DETERMINISM.md), [T04](evaluation/T04_NAVIGATION.md). T05/T06 nächster Teil, T07–T09 ausstehend. Quellen, Versionen, Prüfungen, Einschränkungen dokumentieren; keine Implementierungs- oder Performancegarantie.
+Status: **00.3.3 durchgeführt (v0.0.3)**. T01/T02-Basis (.NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0) vom Nutzer akzeptiert; Windows-Gates offen. T03–T06 als konkrete Spikes/ADRs untersucht, Vorschläge (kein finaler produktiver Commit). [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md), [T03](evaluation/T03_DETERMINISM.md), [T04](evaluation/T04_NAVIGATION.md), [T05](evaluation/T05_RULES_MODDING.md), [T06](evaluation/T06_NETWORK.md). T07/T08 nächster Teil, T09 danach; keine Implementierungs- oder Performancegarantie.
 
 | Paket | Kandidaten / Frage | Nachweis bzw. Entscheidungskriterium |
 |---|---|---|
@@ -20,7 +20,9 @@ Status: **00.3.2 durchgeführt (v0.0.2)**. T01/T02-Basis (.NET 10/C#14, Godot 4.
 - T02: vier Kandidaten kompiliert/ausgeführt, 3 Messläufe, gleiche Snapshot-/Fortsetzungshashes, Mod-DLL-Tests; tatsächliche Komplettspiel- und Speicherlast offen; Basis akzeptiert.
 - T03: PCG-/FixedPoint-/Reste-Tests, 600-Tick-Hashkette, gespeichertes JSON und separater Replayprozess. Windows, komplexe Rules/Mods, Threads und vollständige Integration offen.
 - T04: 768 BFS-/88 A*-Oraclefälle, Build/Active/FixedRoute/Spatial; 4096² und 10k Agenten, globale Rebuilds und dichte Range-Abfragen überschreiten Tickbudget. Isolierte Regionen günstig, keine allgemeine Hierarchie oder Clearance.
-- T05–T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
+- T05: Default eingebettet/patch/strict validator/JSON Schema, namespaced Component Registry, unabhängige DLL mit State+Tick, Snapshot/Replay/Rule-Extract; 64-bit Strings. Keine komplette Mod-API/Trust/Dependencies/geschützte Runtime.
+- T06: 8 separate TCP-Loopback-Prozesse, Hash/Batches/Rechte/Pause/Neulobby, künstliche App-Delay/Drop und virtuelles Loss/Reordering, separate Replay-Prüfung; per-tick Barrier bei 2×50ms > Tickbudget, Input Delay/Pipeline/realer LAN/WAN/Windows/Mod-Integration offen.
+- T07–T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
 
 ## Jede Evaluation
 

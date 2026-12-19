@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.0.3 – 2026-12-19
+
+- T05 eingebettete Default Rules, geordnete Teilpatches/Ersetzung/Löschung, semantische Validierung, stabile IDs/Capabilities, JSON Schema, verlustfreie Zahlstrings und Rules-Hash.
+- Unabhängige C#-Mod-DLL registriert eigenen Arch-Component-Typ inkl. Tick-Logik; Snapshot-/Replay-Roundtrip mit Manifest, Hash-/Versions-/Dependency-Negativtests und data-only Rules-Extraktion.
+- T06 drei 8-Peer-Startvarianten und erneute Session mit neuen 8 Clients über echte TCP-Loopback-Sockets, Shared-Player-Ausgaben/Rechte/Deduplikation, globaler Pause, Save bei 60 und Replay bis 120; künstliche Delay/Drop/Retry- und virtuelle Loss/Reorder-Probes, gezielter Desync-Diff.
+- 2 × 50ms künstliche Verzögerung/Tick überschreitet Tickbudget; Produktions-Pipelining/Input Delay, Auth/TLS/NAT/Discovery/Rejoin offen. Kein echter WAN-Test, keine Mod-Welt über T06.
+- Neue ADR-Vorschläge 0005/0006, echte JSON-Fixtures, Testskript und Logs; keine Produktionsengine, keine finale Lizenzentscheidung. Nächste Iteration T07 Rendering und T08 Tests/Benchmarks, T09 danach.
+
 ## v0.0.2 – 2026-12-18
 
 - Nutzerfreigabe für Runtime/Godot/ECS nach T01/T02 dokumentiert; Windows-Gate weiterhin offen.

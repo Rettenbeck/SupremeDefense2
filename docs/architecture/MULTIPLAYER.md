@@ -1,6 +1,10 @@
 # Multiplayer und Session
 
-REQ-NET-001–006, REQ-CMD-003–004. LAN und Internet sind Anforderungen. Serverkoordiniertes Lockstep mit Snapshot-Support ist bevorzugter Kandidat, nicht schon evaluiert. Singleplayer benutzt gleiche Session- und Command-Schnittstelle lokal. Headless Session-Host optional als Dedicated Server (kein spielender Host nötig, Testbarkeit, entlastet Host-Prozess, kann ohne ursprünglichen Mensch laufen; Deployment/Sicherheit zusätzlicher Aufwand). Keine frühen öffentlichen Serverlisten.
+REQ-NET-001–006, REQ-CMD-003–004. LAN und Internet sind Anforderungen. Serverkoordiniertes Lockstep mit Snapshot-Support ist bevorzugter, via T06 konkret getesteter Kandidat; kein produktiver Transport. Singleplayer benutzt gleiche Session- und Command-Schnittstelle lokal. Headless Session-Host optional als Dedicated Server (kein spielender Host nötig, Testbarkeit, entlastet Host-Prozess, kann ohne ursprünglichen Mensch laufen; Deployment/Sicherheit zusätzlicher Aufwand). Keine frühen öffentlichen Serverlisten.
+
+## T06-Evidenz (v0.0.3)
+
+[ADR 0006](../adr/0006-session-lockstep-transport.md), [T06](../development/evaluation/T06_NETWORK.md). Acht separate .NET-Clients und Host über TCP-Loopback; deterministische T03-Ticks, Rechte/Seq/Dedup, Pause/Ping/Resume, Save bei 60 und neue World/Listener/Spielerbelegung bis 120. Gleiche echte Batches trotz künstlicher Delay/Drop-Inputs; virtueller Loss/Reorder/Retry und tatsächlicher Desync-Diff. Per-Tick-Barrier bei 2 × 50ms Delay ca. 108 ms; spätere Input-Delay/Pipeline und Hashchecks ohne per-tick Barrier empfohlen, nicht implementiert. Nur Loopback, keine Internet-/LAN-/Windows-Sicherheits-/Transportgarantie, keine vollständigen Mod-States.
 
 ## Vorschlag Protokoll
 

@@ -22,8 +22,12 @@ Stabile unveränderliche Definitionen pro Match vs. Runtime-Komponenten. Definit
 ```
 Beispiel illustriert Beziehungen, Werte/Namen keine verbindliche Schnittstelle.
 
+## T05-Probe (v0.0.3)
+
+[ADR 0005](../adr/0005-rules-persistence-mod-registry.md) und [T05](../development/evaluation/T05_RULES_MODDING.md): eingebettete Default-Rules, Objekt-Merge-Patches in expliziter Reihenfolge, arrays replace, null delete, SchemaVersion nicht patchbar, validate/normalize nach Merge; typed Registry, strikte numerische Strings (int64/uint64 und Fixed6), kanonische JSON-Hashprobe. Tags/Capabilities/Requirements separat; Presentation später. Echte Probe-Fixtures, keine endgültige Schnittstelle.
+
 ## Patches
 
-Vollständige Basis + geordnete Teilpatches (z. B. nur Reichweite eines Waffentyps) → Merge → Validierung + Normalisierung → Effective Rules. Effektive Rules und Hash werden in Match/Lobby/Snapshot/Replay verwendet, nicht ausschließlich Patchpfade. Reihenfolge explizit (spätere Änderung priorisiert nach definierten Regeln); eindeutige Semantik für Arrays, Add/Replace/Remove, Null, Konflikte und fehlende Referenzen. Naiver rekursiver Merge allein ungeeignet; konkretes Patchformat (Merge Patch, JSON Patch, eigenes ID-basiertes Format) noch evaluieren. Fehlermeldungen mit Definition/Patchpfad. Reproduzierbare kanonische Darstellung unabhängig von whitespace und JSON property order.
+Vollständige Basis + geordnete Teilpatches (z. B. nur Reichweite eines Waffentyps) → Merge → Validierung + Normalisierung → Effective Rules. Effektive Rules und Hash werden in Match/Lobby/Snapshot/Replay verwendet, nicht ausschließlich Patchpfade. Reihenfolge explizit (spätere Änderung priorisiert nach definierten Regeln); eindeutige Semantik für Arrays, Add/Replace/Remove, Null, Konflikte und fehlende Referenzen. Naiver rekursiver Merge allein ungeeignet; T05 bevorzugt Merge Patch (Objekt-Root-Variante), vollständige Provenance/gezielte ID-Operationen später prüfen. Fehlermeldungen mit Definition/Patchpfad. Reproduzierbare kanonische Darstellung unabhängig von whitespace und JSON property order.
 
 Export vollständiger Standard-/effective Rules, Import optionaler Teilpatches; aus Save/Replay Rules extrahieren, ohne Runtime zu laden soweit möglich. Runtime darf statische Rules nicht verändern. Hot Reload während laufendem Match nicht beschlossen. Langfristig Rules Editor mit Schema/Validator, Rules-Diff, Szenario/Karteneditor. Kompatibilitäts- und UI-Metadaten siehe Nachbardokumente.

@@ -1,0 +1,38 @@
+{
+  "id": "demo:custom",
+  "entities": {
+    "core:tower": {
+      "components": {
+        "demo:charge": {
+          "total": "9007199254740993",
+          "perTick": 3
+        }
+      }
+    },
+    "core:weapon_cannon": {
+      "components": {
+        "core:weapon": {
+          "range": "18"
+        }
+      }
+    },
+    "demo:charged_tower": {
+      "tags": [
+        "core:tower",
+        "demo:charged"
+      ],
+      "components": {
+        "core:health": {
+          "maximum": 750
+        },
+        "demo:charge": {
+          "total": "18446744073700000000",
+          "perTick": 2
+        }
+      },
+      "children": [
+        "core:weapon_cannon"
+      ]
+    }
+  }
+}

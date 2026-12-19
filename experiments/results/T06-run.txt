@@ -1,0 +1,47 @@
+HANDSHAKE_PASS rules/mods/protocol/engine mismatch rejected (no snapshot sent)
+FRAME_LIMIT_PASS oversized frame rejected before body allocation
+CLIENT_PASS pid=342 generation=1 slot=0 player=0 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=343 generation=1 slot=1 player=0 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=345 generation=1 slot=2 player=1 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=346 generation=1 slot=3 player=1 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=349 generation=1 slot=4 player=2 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=351 generation=1 slot=5 player=2 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=352 generation=1 slot=6 player=3 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=353 generation=1 slot=7 player=3 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+{   "generation": 1,   "scenario": "baseline",   "participants": 8,   "startTick": 0,   "endTick": 60,   "batches": 60,   "forwardedRequests": 168,   "gameplayRejected": 77,   "deniedPlayer": 1,   "duplicateRequests": 1,   "conflictingSequences": 1,   "simulatedDrops": 0,   "pauseChecks": 24,   "medianMs": 3.0034,   "p95Ms": 6.4728,   "totalSent": "275176",   "totalReceived": "96901",   "tickSent": "144392",   "tickReceived": "90901",   "finalHash": "51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408",   "firstDifference": null }
+CLIENT_PASS pid=449 generation=1 slot=0 player=0 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=450 generation=1 slot=1 player=0 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=451 generation=1 slot=2 player=1 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=452 generation=1 slot=3 player=1 ticks=60 retries=6 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=453 generation=1 slot=4 player=2 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=454 generation=1 slot=5 player=2 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=455 generation=1 slot=6 player=3 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=456 generation=1 slot=7 player=3 ticks=60 retries=0 corrupt=False hash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+{   "generation": 1,   "scenario": "fault",   "participants": 8,   "startTick": 0,   "endTick": 60,   "batches": 60,   "forwardedRequests": 168,   "gameplayRejected": 77,   "deniedPlayer": 1,   "duplicateRequests": 1,   "conflictingSequences": 1,   "simulatedDrops": 6,   "pauseChecks": 24,   "medianMs": 20.5315,   "p95Ms": 28.8693,   "totalSent": "275409",   "totalReceived": "97409",   "tickSent": "144625",   "tickReceived": "91409",   "finalHash": "51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408",   "firstDifference": null }
+MATCHED_FAULT_PASS sameCommands=168 sameHash=51103EAB1364EE68156EE902259CEE7E1512FE8EAD8BADB68CDA635A6A09B408
+CLIENT_PASS pid=553 generation=1 slot=0 player=0 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=554 generation=1 slot=1 player=0 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=555 generation=1 slot=2 player=1 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=556 generation=1 slot=3 player=1 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=557 generation=1 slot=4 player=2 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=558 generation=1 slot=5 player=2 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=559 generation=1 slot=6 player=3 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+CLIENT_PASS pid=560 generation=1 slot=7 player=3 ticks=12 retries=0 corrupt=False hash=5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA
+{   "generation": 1,   "scenario": "wan",   "participants": 8,   "startTick": 0,   "endTick": 12,   "batches": 12,   "forwardedRequests": 40,   "gameplayRejected": 5,   "deniedPlayer": 1,   "duplicateRequests": 1,   "conflictingSequences": 1,   "simulatedDrops": 0,   "pauseChecks": 24,   "medianMs": 108.3322,   "p95Ms": 174.6804,   "totalSent": "163160",   "totalReceived": "24674",   "tickSent": "32376",   "tickReceived": "18674",   "finalHash": "5044A44814703833996413C2DD4A18C2273BD61152EFBB6122D8D1BE2D200BBA",   "firstDifference": null }
+HIGH_LATENCY_PASS same 12-tick prefix under two 50ms application delays per tick
+CLIENT_PASS pid=658 generation=2 slot=0 player=3 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=659 generation=2 slot=1 player=1 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=660 generation=2 slot=2 player=0 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=661 generation=2 slot=3 player=0 ticks=60 retries=5 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=662 generation=2 slot=4 player=2 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=663 generation=2 slot=5 player=3 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=664 generation=2 slot=6 player=6 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+CLIENT_PASS pid=665 generation=2 slot=7 player=6 ticks=60 retries=0 corrupt=False hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+{   "generation": 2,   "scenario": "fault",   "participants": 8,   "startTick": 60,   "endTick": 120,   "batches": 60,   "forwardedRequests": 168,   "gameplayRejected": 90,   "deniedPlayer": 0,   "duplicateRequests": 0,   "conflictingSequences": 0,   "simulatedDrops": 5,   "pauseChecks": 24,   "medianMs": 20.0142,   "p95Ms": 31.212,   "totalSent": "303500",   "totalReceived": "97524",   "tickSent": "145772",   "tickReceived": "91516",   "finalHash": "DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46",   "firstDifference": null }
+RESUME_REPLAY_PASS participants=8 ticks=120 commands=336 hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+VIRTUAL_LOSS_PASS lostFirstSends=18 duplicateDeliveries=24 bufferedOutOfOrder=96 ticks=120 hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+DESYNC_DETECTED tick=6 slot=1 difference=Entity[1].Vital.Hp
+CLIENT_PASS pid=763 generation=3 slot=0 player=0 ticks=6 retries=0 corrupt=False hash=82529F36D91FA34AEDA07D66103617A4D07FEDD998A652B4F0555C80C900E3DC
+CLIENT_PASS pid=764 generation=3 slot=1 player=0 ticks=6 retries=0 corrupt=True hash=3C2FF85DDAB606BD952CA229E9F8E0270FC9867064C542E280D393AD0E7A6ECA
+{   "generation": 3,   "scenario": "desync",   "participants": 2,   "startTick": 0,   "endTick": 6,   "batches": 6,   "forwardedRequests": 6,   "gameplayRejected": 3,   "deniedPlayer": 0,   "duplicateRequests": 0,   "conflictingSequences": 0,   "simulatedDrops": 0,   "pauseChecks": 0,   "medianMs": 1.3011,   "p95Ms": 133.6105,   "totalSent": "34031",   "totalReceived": "20134",   "tickSent": "2015",   "tickReceived": "19320",   "finalHash": "82529F36D91FA34AEDA07D66103617A4D07FEDD998A652B4F0555C80C900E3DC",   "firstDifference": "Entity[1].Vital.Hp" }
+T06_PASS

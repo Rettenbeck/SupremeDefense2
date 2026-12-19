@@ -38,6 +38,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D032: Arch 3.2.0 als Basis | A | Nutzer bestätigt 18.12.2026; Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
 | D033: Fixed Tick, dezimales int64/Int128, PCG32, kanonischer Hash | V | T03 600-Tick-Hashkette, Replay/Restore, Rechenrest und RNG-Vektor; Wertebereiche, T05 und Windows offen. | REQ-SIM-002–006, REQ-SAVE-001/002 |
 | D034: Grid/Flow Fields, Fixed Route, A* und Spatial Buckets | V | T04 korrekt; globale Rebuilds und Cluster teuer. Regional nur bei gültiger Domain, deterministische Arbeitsbudgets/Hierarchie noch nicht implementiert. | REQ-NAV-001–005, REQ-PERF-002 |
+| D035: System.Text.Json, eingebettete Rules, Merge-Patches, stabile Codec-Registry | V | T05 mit 2 Patches und tatsächlich geladener Mod-Component; exakte JSON-Zahlstrings und kanonischer Hash. API/Schema/Trust/Dependencies nicht final. | REQ-RULE-001–004, REQ-MOD-001–004, REQ-SAVE-001–004 |
+| D036: Serverkoordinierter Lockstep / unabhängige Transportreferenz | V | T06 reale 8 TCP-Loopback-Clients, Pause/Shared Player/Save/Replay, künstliche Delay/Drop, Desync. Per-Tick-Barrier bei WAN ungeeignet; endgültiger Transport/Input Delay/Security offen. | REQ-NET-001–006, REQ-CMD-001–004 |
 
 ## Verbindlichkeit
 

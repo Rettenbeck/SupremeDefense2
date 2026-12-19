@@ -5,12 +5,12 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | ID | Frage | Klärung |
 |---|---|---|
 | Q01 | T01/T02-Basis vom Nutzer bestätigt: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Windows-Run/Export, Renderer/weitere Abhängigkeiten offen | 00.4/T07 |
-| Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; konkrete Repräsentation, Component Type Registry, Stable Order, Lifecycle, Position/Ownership-Inheritance noch offen | T03/T05 |
-| Q03 | T03-Vorschlag 10⁶/int64/Int128, PCG32, Rechenreste, stabile Sequenzen, SHA-256. Grenzwerte, Stream-ID, Tick-/Hashschema, Error Handling, Windows/Threads/Mod-Tests noch offen | T05/00.4/T08 |
+| Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; konkrete Repräsentation, Stable Order, Lifecycle, Position/Ownership-Inheritance noch offen; T05 Registry/DTO-Probe bestanden | 00.4/Foundation |
+| Q03 | T03-Vorschlag 10⁶/int64/Int128, PCG32, Rechenreste, stabile Sequenzen, SHA-256. Grenzwerte, Stream-ID, Tick-/Hashschema, Error Handling, Windows/Threads/integrierte Mod-Tests noch offen; T05 Zahlstrings geprüft | T05/00.4/T08 |
 | Q04 | T04-Vorschlag Grid/Flow Fields/A*/Spatial Grid, große Rebuilds und Cluster gemessen. Weltmaßstab, Feldgröße, tolerant/inkrementell/hierarchisch, Placement/Rotation, Profile/Clearance/Weights, deterministische Budgets offen | 00.4/Navigation/T08 |
-| Q05 | Regeln für Patches/Arrays/Null/Löschungen/Referenzen, Canonicalization, JSON-Schema und Formatversionen | T05 |
-| Q06 | Serialisierungsstrategie Mod-Komponenten, Mod-API/Isolation, Harmony-Kompatibilität/Load Order, visuelle vs. Sim-Mods | T05 |
-| Q07 | Netzwerktransport, LAN/Internet/NAT/Relay, Security, Delay/Loss/Timeout, Host Authority/Abbruch, Reconnect/Resync | T06 |
+| Q05 | T05 Merge-Patch-Vorschlag, arrays replace/null delete, stabile IDs, schemaVersion, typed Decimalstrings, Registry und JSON Schema erprobt. Produktionsschema/Provenance/Kompatibilität/Hash/Editor noch offen | 00.4/T08 |
+| Q06 | T05 flache dynamische Component mit typed Codec und Freeze geprüft. Vollständige Mod-API, Abhängigkeiten/Loadorder/Transitive Hashes, Trust UX/Isolation (kein Sandboxversprechen), Harmony, visuell vs Sim offen | 00.4/T09/Modding |
+| Q07 | T06 Lockstep/TCP-Loopback, gemeinsame Spielersteuerung, Pause und Save-Neulobby erprobt. Produktions-Input-Delay/Pipeline, Late Commands, Discovery/Internet/NAT/Relay, Auth/TLS/RateLimits, Timeouts/Host-Abbruch/Live-Reconnect/Resync und Transportwahl offen | 00.4/Netzwerk |
 | Q08 | Wer darf global pausieren/fortsetzen, Commands während Pause, Speed-Change, Ready im Multiplayer | Session/Waves |
 | Q09 | Verhalten unbesetzter Player beim Laden/Laufen (Auto-Verteidigung, anderer Controller, Sperre), Live Join später; zusätzliche Player-Entities nach Lade-Lobby? | Multiplayer |
 | Q10 | Sieg-/Goal-Loss-Regeln pro Player/Team, mehrere Goals, HQ-Prüfzeitpunkt, Niederlagenfolge für Ressourcen, neutrale Restobjekte und Teilnehmer | Gameplay |

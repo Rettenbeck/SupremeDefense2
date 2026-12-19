@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "core:obsolete": {
+      "children": [],
+      "components": {
+        "core:health": {
+          "maximum": 1
+        }
+      },
+      "tags": []
+    },
+    "core:shell": {
+      "children": [],
+      "components": {
+        "core:projectile": {
+          "damage": 50,
+          "speed": "20"
+        }
+      },
+      "tags": [
+        "core:projectile"
+      ]
+    },
+    "core:tower": {
+      "children": [
+        "core:weapon_cannon"
+      ],
+      "components": {
+        "core:cost": {
+          "amount": "100",
+          "resource": "core:gold"
+        },
+        "core:health": {
+          "maximum": 500
+        }
+      },
+      "tags": [
+        "core:tower"
+      ]
+    },
+    "core:weapon_cannon": {
+      "children": [],
+      "components": {
+        "core:weapon": {
+          "cooldownTicks": 30,
+          "projectile": "core:shell",
+          "range": "12.5"
+        }
+      },
+      "tags": [
+        "core:weapon"
+      ]
+    }
+  },
+  "factions": {
+    "core:example": {
+      "hq": "core:tower",
+      "requires": [
+        "core:mazing"
+      ]
+    }
+  },
+  "id": "core:standard",
+  "maps": {
+    "core:fixed": {
+      "capabilities": [
+        "core:fixed_route",
+        "core:ground"
+      ]
+    },
+    "core:maze": {
+      "capabilities": [
+        "core:mazing",
+        "core:ground"
+      ]
+    }
+  },
+  "resources": {
+    "core:energy": {
+      "label": "Energy"
+    },
+    "core:gold": {
+      "label": "Gold"
+    }
+  },
+  "schemaVersion": 1
+}

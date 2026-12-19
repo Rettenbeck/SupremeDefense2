@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/T05.Mod</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../T05.Contracts/T05.Contracts.csproj" />
+  </ItemGroup>
+</Project>

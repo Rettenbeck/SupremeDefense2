@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "core:shell": {
+      "children": [],
+      "components": {
+        "core:projectile": {
+          "damage": 50,
+          "speed": "20"
+        }
+      },
+      "tags": [
+        "core:projectile"
+      ]
+    },
+    "core:tower": {
+      "children": [
+        "core:weapon_cannon"
+      ],
+      "components": {
+        "core:cost": {
+          "amount": "100",
+          "resource": "core:gold"
+        },
+        "core:health": {
+          "maximum": 500
+        },
+        "demo:charge": {
+          "perTick": 3,
+          "total": "9007199254740993"
+        }
+      },
+      "tags": [
+        "core:tower",
+        "core:armored"
+      ]
+    },
+    "core:weapon_cannon": {
+      "children": [],
+      "components": {
+        "core:weapon": {
+          "cooldownTicks": 25,
+          "projectile": "core:shell",
+          "range": "18"
+        }
+      },
+      "tags": [
+        "core:weapon"
+      ]
+    },
+    "demo:charged_tower": {
+      "children": [
+        "core:weapon_cannon"
+      ],
+      "components": {
+        "core:health": {
+          "maximum": 750
+        },
+        "demo:charge": {
+          "perTick": 2,
+          "total": "18446744073700000000"
+        }
+      },
+      "tags": [
+        "core:tower",
+        "demo:charged"
+      ]
+    }
+  },
+  "factions": {
+    "core:example": {
+      "hq": "core:tower",
+      "requires": [
+        "core:mazing"
+      ]
+    }
+  },
+  "id": "demo:custom",
+  "maps": {
+    "core:fixed": {
+      "capabilities": [
+        "core:fixed_route",
+        "core:ground"
+      ]
+    },
+    "core:maze": {
+      "capabilities": [
+        "core:mazing",
+        "core:ground"
+      ]
+    }
+  },
+  "resources": {
+    "core:energy": {
+      "label": "Energy"
+    },
+    "core:gold": {
+      "label": "Gold"
+    }
+  },
+  "schemaVersion": 1
+}

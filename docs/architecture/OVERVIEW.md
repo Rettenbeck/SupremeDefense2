@@ -1,6 +1,6 @@
 # Architekturübersicht
 
-Konzeptstand, keine Implementierung. Ziel: deterministische, headless-fähige C#-Simulation mit einem austauschbaren Grafik-Frontend. T01/T02 vom Nutzer bestätigte Basis: C# 14/.NET 10, Godot 4.8 .NET, Arch 3.2.0, praktisch in Linux-Headless-Spikes geprüft; Windows-/Export-Verifikation offen. T03/T04 weitere ADR-Vorschläge, siehe [Determinismus](DETERMINISM.md)/[Navigation](NAVIGATION.md). Siehe [T01](../development/evaluation/T01_RUNTIME_AND_GODOT.md) und [T02](../development/evaluation/T02_ECS.md). Godot-Nodes nicht als Simulations-Entities benutzen. Alle Modi (Singleplayer, Server-Host, Replay, Tests) nutzen dieselbe Simulation.
+Konzeptstand, keine Implementierung. Ziel: deterministische, headless-fähige C#-Simulation mit einem austauschbaren Grafik-Frontend. T01/T02 vom Nutzer bestätigte Basis: C# 14/.NET 10, Godot 4.8 .NET, Arch 3.2.0, praktisch in Linux-Headless-Spikes geprüft; Windows-/Export-Verifikation offen. T03–T06 weitere ADR-Vorschläge, siehe [Determinismus](DETERMINISM.md)/[Navigation](NAVIGATION.md)/[Rules](RULES.md)/[Multiplayer](MULTIPLAYER.md). Siehe [T01](../development/evaluation/T01_RUNTIME_AND_GODOT.md) und [T02](../development/evaluation/T02_ECS.md). Godot-Nodes nicht als Simulations-Entities benutzen. Alle Modi (Singleplayer, Server-Host, Replay, Tests) nutzen dieselbe Simulation.
 
 ```mermaid
 flowchart TD

@@ -1,0 +1,10 @@
+{
+  "identity": {
+    "id": "demo:mod",
+    "version": "1.0.0",
+    "apiVersion": 1,
+    "sha256": "52D7B9FE9AF6B1FC46B6A67093A9EC29597637714F292804301107FA5E705C89",
+    "requires": []
+  },
+  "entryType": "SD2.Experiments.ModExample.ChargeMod"
+}

@@ -1,0 +1,29 @@
+DEFAULT_PASS embeddedEntities=4 hash=15EAFB0DA0CD68742B6B5905CD6BD3E90C90AD547550520BA591E343D31A48D2
+REJECT_PASS unregistered mod component: definition core:tower component demo:charge: unregistered component or open registry: demo:charge
+REJECT_PASS duplicate JSON property: duplicate property $.id
+REJECT_PASS unsafe JSON integer: noncanonical or unsafe JSON integer at $.value; use typed decimal strings
+REJECT_PASS floating JSON number: noncanonical or unsafe JSON integer at $.value; use typed decimal strings
+REJECT_PASS dangling projectile: unresolved or incompatible projectile core:weapon_cannon -> core:shell
+REJECT_PASS child cycle: child cycle or depth limit at core:tower
+REJECT_PASS typo in typed field: definition core:tower component core:health: The JSON property 'maximun' could not be mapped to any .NET member contained in type 'SD2.Experiments.Rules.Health'.
+REJECT_PASS removed required property: definition core:tower component core:health: component property set does not match registered codec
+REJECT_PASS fixed precision: definition core:weapon_cannon component core:weapon: Fixed6: expected decimal string with at most six fractional digits
+REJECT_PASS resource reference: unresolved cost resource core:tower
+REJECT_PASS patch schema change: patch cannot change schema version
+REJECT_PASS removed zero-valid property: definition core:tower component core:cost: component property set does not match registered codec
+REJECT_PASS fixed overflow: Fixed6 outside range
+JSON_PASS duplicate unsafe-int exact-int64 fixed6 canonical-order
+REJECT_PASS dll checksum: DLL hash mismatch
+REJECT_PASS dependency: manifest incompatible, duplicate, or dependency missing
+REJECT_PASS api mismatch: manifest incompatible, duplicate, or dependency missing
+REJECT_PASS registry frozen: registration closed
+RULES_PASS effectiveEntities=4 range=18 cooldownTicks=25 hash=A9C48C65F4459949777790D5FA850D812F1DAAC259846D7F079E392BD86507B2 reversedHash=52FA744F86D2911B33EC5E822D442C08D7618B88CF0DD60B9F713243476599D3
+COMPATIBILITY_PASS maze=allowed fixed=missing_core:mazing
+REJECT_PASS missing mod: mod manifest mismatch
+REJECT_PASS mod version mismatch: mod manifest mismatch
+REJECT_PASS mod checksum mismatch: mod manifest mismatch
+REJECT_PASS rules integrity mismatch: rules hash mismatch
+REJECT_PASS parent cycle in save: invalid parent graph 1
+REJECT_PASS unknown saved component: unexpected component set for 1
+MOD_STATE_PASS ticks=12 checkpoint=5 entities=6 total=9007199254741029 hash=BB3A5300F5F4DEDAFD76768F061903C1DAE9CD91F25EF804CE772429AA3D9868 rulesHash=A9C48C65F4459949777790D5FA850D812F1DAAC259846D7F079E392BD86507B2 dllHash=52D7B9FE9AF6B1FC46B6A67093A9EC29597637714F292804301107FA5E705C89
+T05_PASS

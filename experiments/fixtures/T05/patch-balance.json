@@ -1,0 +1,19 @@
+{
+  "entities": {
+    "core:weapon_cannon": {
+      "components": {
+        "core:weapon": {
+          "range": "16.250000",
+          "cooldownTicks": 25
+        }
+      }
+    },
+    "core:tower": {
+      "tags": [
+        "core:tower",
+        "core:armored"
+      ]
+    },
+    "core:obsolete": null
+  }
+}

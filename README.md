@@ -1,14 +1,14 @@
 # Supreme Defense 2
 
-**Version:** 0.0.2 · **Meilenstein:** 00.3.2 – Determinismus und Navigation · **Stand:** 18.12.2026
+**Version:** 0.0.3 · **Meilenstein:** 00.3.3 – Rules, Modding und Netzwerk · **Stand:** 19.12.2026
 
 Supreme Defense 2 (SD2) ist das Konzept eines offenen, datengetriebenen, deterministischen Tower Defense mit RTS-artigen technischen Möglichkeiten, asymmetrischen Fraktionen, kooperativem Multiplayer und perspektivisch programmierbaren Verteidigungssystemen.
 
 ## Status und Nutzung
 
-Dieses Release enthält die vollständige Projektdokumentation und **ausführbare technische Experimente** unter [experiments/](experiments/README.md), noch keine spielbare Engine. T01–T04 wurden recherchiert und praktisch auf Linux x64 untersucht. Bestätigte technische Basis: C# 14 / .NET 10 LTS (SDK 10.0.405), Godot 4.8 .NET, Arch 3.2.0. Windows x64/VS Code als Ziel; echter Windows-Run und Godot-Export offen. Neu: unabhängige Arch-Simulation (600 Ticks, Snapshot/Replay/Hash-Diff) und Grid/Flow Field/Build-/Spatial-Experimente auf 4096². Vollständige Neuberechnung großer Karten und dichte Range-Queries sind gemessene Engpässe. Mehr Details: [T03](docs/development/evaluation/T03_DETERMINISM.md), [T04](docs/development/evaluation/T04_NAVIGATION.md), [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
+Dieses Release enthält die vollständige Projektdokumentation und **ausführbare technische Experimente** unter [experiments/](experiments/README.md), noch keine spielbare Engine. T01–T06 wurden recherchiert und praktisch auf Linux x64 untersucht. Bestätigte technische Basis: C# 14 / .NET 10 LTS (SDK 10.0.405), Godot 4.8 .NET, Arch 3.2.0. Windows x64/VS Code als Ziel; echter Windows-Run und Godot-Export offen. Neu: eingebettete Rules/Teilpatches, unabhängige Mod-DLL mit serialisierbarer Arch-Component, tatsächliche 8-Client-Prozesse auf TCP-Loopback, Save/Fortsetzung und Replay. Keine echte Internet-/Windows-Validierung; Per-Tick-Barrier bei höherer Latenz nicht geeignet. Früher: Determinismus/Navigation (globale Rebuilds und dichte Range-Queries Engpässe). Mehr Details: [T05](docs/development/evaluation/T05_RULES_MODDING.md), [T06](docs/development/evaluation/T06_NETWORK.md), [T03](docs/development/evaluation/T03_DETERMINISM.md), [T04](docs/development/evaluation/T04_NAVIGATION.md), [T01](docs/development/evaluation/T01_RUNTIME_AND_GODOT.md), [T02](docs/development/evaluation/T02_ECS.md).
 
-ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv enthält das lokale Git-Repository mit Historie und Tag `v0.0.2`. Es ist kein Remote konfiguriert. Für eine spätere Fortsetzung in einem anderen Chat das aktuelle vollständige Archiv bereitstellen und mit `PROJECT_CONTEXT.md` beginnen.
+ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv enthält das lokale Git-Repository mit Historie und Tag `v0.0.3`. Es ist kein Remote konfiguriert. Für eine spätere Fortsetzung in einem anderen Chat das aktuelle vollständige Archiv bereitstellen und mit `PROJECT_CONTEXT.md` beginnen.
 
 ## Einstieg
 
@@ -28,7 +28,7 @@ ZIP entpacken und den Ordner `SupremeDefense2` in VS Code öffnen. Das Archiv en
 
 ## Technische Tests
 
-Installiere das [.NET 10 x64 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) und optional [Godot 4.8 .NET](https://godotengine.org/download/archive/4.8-stable/). Im Repository-Ordner: `dotnet run -c Release --project experiments/T02.Ecs/T02.Ecs.csproj`. Weitere Befehle und erwartete Ergebnisse in der [Experimentanleitung](experiments/README.md), einschließlich PowerShell-Skripten für T01/T02 und T03/T04. Dies sind Tests, kein Spiel.
+Installiere das [.NET 10 x64 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) und optional [Godot 4.8 .NET](https://godotengine.org/download/archive/4.8-stable/). Im Repository-Ordner: `dotnet run -c Release --project experiments/T02.Ecs/T02.Ecs.csproj`. Weitere Befehle und erwartete Ergebnisse in der [Experimentanleitung](experiments/README.md), einschließlich PowerShell-Skripten für T01/T02, T03/T04 und T05/T06. Dies sind Tests, kein Spiel.
 
 ## Lizenz
 

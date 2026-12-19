@@ -1,0 +1,3 @@
+# T06: echte Netzwerk-Snapshot-/Replay-Fixtures
+
+Snapshot des Hostzustands bei Tick 60 und Replay bis 120 aus den jeweils autoritativ zugeordneten Batches zweier Session-Starts mit neuen Client-Prozessen und anderer Spielerbelegung. T06-JSON verwendet die verlustfreien Zahlstrings von T05, ist nicht das ältere T03-Replayformat. Der underlying deterministische Kern ist T03 (keine dynamischen Mod-Komponenten in T06). Mit T06 --verify-replay oder Testskript prüfen. network-results.json enthält tatsächliche Reportwerte des Messlaufs, darunter Zeiten und Bytes; diese Zahlen variieren auf anderer Hardware. Keine öffentlichen Serverinformationen.

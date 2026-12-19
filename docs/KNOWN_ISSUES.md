@@ -1,8 +1,10 @@
-# Bekannte Einschränkungen – v0.0.2
+# Bekannte Einschränkungen – v0.0.3
 
-- Keine Produktionsengine und kein spielbarer Stand. Ausführbarer technischer CLI-/Godot-/ECS-/Determinismus-/Navigation-Probe-Code und Testskripte vorhanden; alle Gameplay-Feature-Implementierungen offen.
+- Keine Produktionsengine und kein spielbarer Stand. Ausführbarer technischer CLI-/Godot-/ECS-/Determinismus-/Navigation-/Rules-/Mod-/Netzwerk-Probe-Code und Testskripte vorhanden; alle Gameplay-Feature-Implementierungen offen.
 - T01/T02-Basis vom Nutzer akzeptiert; Linux Headless und Windows CLI Cross-Publish bestanden. Windows-Run, Godot-Export, GUI/GPU, PowerShell-Ausführung auf Windows, integrierte reale Spiellast und Gesamt-RAM/Native-Memory noch nicht geprüft. Weitere Bibliotheks-/Lizenz-/Hardwareentscheidungen offen.
-- Performancezielgrößen bleiben vorläufig. T02–T04 enthalten isolierte Messwerte. T03 nur Linux/einfache Arch-Agents, vereinfachtes Format, keine Mods/parallel/Netzwerk; T04 globaler Rebuild ca. 230 ms (4096², mehr als Tickbudget), dichte Range-Queries über 30 TPS-Budget. Region nur physisch/regelbedingt getrennt, kein inkrementeller/hierarchischer Pfadfinder/Radius/gewichtete Kosten. Keine integrierte Spiel-/Performancegarantie.
+- Performancezielgrößen bleiben vorläufig. T02–T06 enthalten isolierte Messwerte. T03 nur Linux/einfache Arch-Agents, vereinfachtes Format, keine Mods/parallel/Netzwerk; T04 globaler Rebuild ca. 230 ms (4096², mehr als Tickbudget), dichte Range-Queries über 30 TPS-Budget. Region nur physisch/regelbedingt getrennt, kein inkrementeller/hierarchischer Pfadfinder/Radius/gewichtete Kosten. Keine integrierte Spiel-/Performancegarantie.
+- T05: nur flache Component-Codecs/isolierte Demo-DLL, Manifest aus explizit lokaler Test-DLL, kein Sandbox-/Harmony-/vollständiger Dependency-Manager, kein endgültiges Rule-/Save-/Replayformat, keine Migration/Atomic Write/Großstate-Tests.
+- T06: echte TCP-Sockets und separate Prozesse nur auf Loopback. Künstliche App-Delay/Drop und virtueller Reorder-Test, keine echte WAN-/IP-Loss-/LAN-Discovery-/Internet-Validierung. Keine Auth/TLS/NAT/Relay/Live-Reconnect/Hostmigration/integrierte Mod-Welt. Per-Tick-Ack-Barrier mit 2 × 50ms künstlicher Delay > Tickbudget; Input-Delay/Pipelining noch nicht implementiert.
 - Konkrete technische Vorschläge, Beispiel-JSONs, Klassennamen, UI-Layouts, Fraktionen, Werte und Roadmap-Prioritäten sind keine eingefrorenen APIs oder endgültiges Balancing.
 - Keine finale Projektlizenz oder öffentliche Remote-/Steam-Veröffentlichung.
 - Historische C++-Referenz nur anhand der bereits sichtbaren früheren statischen Sichtung dokumentiert; Originalarchiv nicht erneut geprüft oder eingebunden. Keine Aussage über dessen Build/Spielbarkeit.

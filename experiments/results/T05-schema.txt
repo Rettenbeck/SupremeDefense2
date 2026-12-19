@@ -1,0 +1,2 @@
+SCHEMA_PASS default-rules.json
+SCHEMA_PASS effective-rules.json

@@ -1,6 +1,6 @@
 # Anforderungskatalog
 
-Stand v0.0.2. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.2 enthält technische T01–T04-Experimente, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
+Stand v0.0.3. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.3 enthält technische T01–T06-Experimente, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
 
 ## Projekt und Spielkern
 

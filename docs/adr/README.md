@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-In v0.0.2: [0001 Runtime/Godot](0001-language-and-runtime.md) und [0002 ECS](0002-ecs-storage.md) als technische Basis **akzeptiert**; [0003 Determinismus](0003-deterministic-simulation.md) und [0004 Navigation](0004-navigation-and-spatial-index.md) **vorgeschlagen**, Linux-Probes bestanden. Windows-/Folgeprüfungen stehen aus. Konzeptionelle Entscheidungen stehen im [Decision Log](../DECISION_LOG.md), weitere Kandidaten im [Evaluierungsplan](../development/TECHNICAL_EVALUATION.md).
+In v0.0.3: [0001 Runtime/Godot](0001-language-and-runtime.md) und [0002 ECS](0002-ecs-storage.md) als technische Basis **akzeptiert**; [0003 Determinismus](0003-deterministic-simulation.md) und [0004 Navigation](0004-navigation-and-spatial-index.md), [0005 Rules/Modding](0005-rules-persistence-mod-registry.md), [0006 Session/Netzwerk](0006-session-lockstep-transport.md) **vorgeschlagen**, Linux-Probes bestanden. Windows-/Folgeprüfungen stehen aus. Konzeptionelle Entscheidungen stehen im [Decision Log](../DECISION_LOG.md), weitere Kandidaten im [Evaluierungsplan](../development/TECHNICAL_EVALUATION.md).
 
 Bei tatsächlicher Entscheidung fortlaufende Dateien `0001-language-and-runtime.md`, `0002-simulation-architecture.md` usw. (Nummerierung nach Erstellungsreihenfolge). Keine Platzhalter als akzeptierte Entscheidung ausgeben.
 

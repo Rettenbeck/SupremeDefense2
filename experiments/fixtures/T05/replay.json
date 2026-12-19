@@ -1,0 +1,180 @@
+{
+  "format": "sd2-t05-replay-1",
+  "initial": {
+    "format": "sd2-t05-snapshot-1",
+    "engine": "t05-registry-arch-1",
+    "rules": {
+      "entities": {
+        "core:shell": {
+          "children": [],
+          "components": {
+            "core:projectile": {
+              "damage": 50,
+              "speed": "20"
+            }
+          },
+          "tags": [
+            "core:projectile"
+          ]
+        },
+        "core:tower": {
+          "children": [
+            "core:weapon_cannon"
+          ],
+          "components": {
+            "core:cost": {
+              "amount": "100",
+              "resource": "core:gold"
+            },
+            "core:health": {
+              "maximum": 500
+            },
+            "demo:charge": {
+              "perTick": 3,
+              "total": "9007199254740993"
+            }
+          },
+          "tags": [
+            "core:tower",
+            "core:armored"
+          ]
+        },
+        "core:weapon_cannon": {
+          "children": [],
+          "components": {
+            "core:weapon": {
+              "cooldownTicks": 25,
+              "projectile": "core:shell",
+              "range": "18"
+            }
+          },
+          "tags": [
+            "core:weapon"
+          ]
+        },
+        "demo:charged_tower": {
+          "children": [
+            "core:weapon_cannon"
+          ],
+          "components": {
+            "core:health": {
+              "maximum": 750
+            },
+            "demo:charge": {
+              "perTick": 2,
+              "total": "18446744073700000000"
+            }
+          },
+          "tags": [
+            "core:tower",
+            "demo:charged"
+          ]
+        }
+      },
+      "factions": {
+        "core:example": {
+          "hq": "core:tower",
+          "requires": [
+            "core:mazing"
+          ]
+        }
+      },
+      "id": "demo:custom",
+      "maps": {
+        "core:fixed": {
+          "capabilities": [
+            "core:fixed_route",
+            "core:ground"
+          ]
+        },
+        "core:maze": {
+          "capabilities": [
+            "core:mazing",
+            "core:ground"
+          ]
+        }
+      },
+      "resources": {
+        "core:energy": {
+          "label": "Energy"
+        },
+        "core:gold": {
+          "label": "Gold"
+        }
+      },
+      "schemaVersion": 1
+    },
+    "rulesHash": "A9C48C65F4459949777790D5FA850D812F1DAAC259846D7F079E392BD86507B2",
+    "mods": [
+      {
+        "id": "demo:mod",
+        "version": "1.0.0",
+        "apiVersion": 1,
+        "sha256": "52D7B9FE9AF6B1FC46B6A67093A9EC29597637714F292804301107FA5E705C89",
+        "requires": []
+      }
+    ],
+    "tick": 0,
+    "nextId": "3",
+    "entities": [
+      {
+        "id": "1",
+        "definition": "core:tower",
+        "parent": null,
+        "components": {
+          "core:cost": {
+            "resource": "core:gold",
+            "amount": "100"
+          },
+          "core:health": {
+            "maximum": 500
+          },
+          "demo:charge": {
+            "total": "9007199254740993",
+            "perTick": 3
+          }
+        }
+      },
+      {
+        "id": "2",
+        "definition": "core:weapon_cannon",
+        "parent": "1",
+        "components": {
+          "core:weapon": {
+            "range": "18",
+            "cooldownTicks": 25,
+            "projectile": "core:shell"
+          }
+        }
+      }
+    ]
+  },
+  "commands": [
+    {
+      "tick": 3,
+      "sequence": 0,
+      "definition": "demo:charged_tower"
+    },
+    {
+      "tick": 7,
+      "sequence": 0,
+      "definition": "demo:charged_tower"
+    }
+  ],
+  "endTick": 12,
+  "hashes": [
+    "CA3A8301A10F081AC15A04B547AA8B0ECCBFF71FD77EFD92E305DDDE63B26FDB",
+    "973AD1B844E878E214AE27A7EA01F9B37B485AECE800613113745BC2AF7AE29A",
+    "932350D249F19F7992BE7F3DD516F55A0B07F0463B622B9D54DD2DD622A042C8",
+    "5C76D2B0079A8F50A487B86F5708B39B3DFDBE18A588ABF8C138F03CEA5DC1A8",
+    "0D121FF2E76EB06304AE3380021D951D9CF4ACFF676ADA063E92BC0B13641FC6",
+    "20C6E9524EAF6EA6513E023A222DA4868D6E83639A58823297DD9A57030436CB",
+    "98A199B35F90E482A239CCB086776AF2BF4DC4B176D0FF75289CF3D0FADFDF5B",
+    "8263E6F74E23BE59D260D267C44430453947531016E2272CA52491EDEFE74758",
+    "DF456F317372AB427B46C8E7C5AE6D97EFAF84E01CA3552BA8BB790E2C0A7D08",
+    "59B6607125F9639343ED1166A853D4D43651BFE58C9C3719A2D36ECF9893C253",
+    "6FDE63C252D738828B4799AEE8299419E3D6606A27ADFE52592EE89CFEE67259",
+    "3C360E6AFCE18093F6F0CC04C53CFB07AB1D5CF536CBBF0C688DDDCEF0A34C61",
+    "BB3A5300F5F4DEDAFD76768F061903C1DAE9CD91F25EF804CE772429AA3D9868"
+  ]
+}

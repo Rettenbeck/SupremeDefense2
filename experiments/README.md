@@ -1,6 +1,6 @@
-# Technische Experimente – Phase 00.3.1 und 00.3.2
+# Technische Experimente – Phase 00.3.1–00.3.3
 
-Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 bis T04, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
+Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 bis T06, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
 
 ## Voraussetzungen
 - Windows x64 (primäre Zielplattform) oder Linux x64; .NET 10 SDK 10.0.405 oder kompatibler späterer Patch derselben Featureband, gemäß global.json.
@@ -62,3 +62,33 @@ T04 prüft unabhängige BFS-Oracle und A*, rechtmäßige/ungültige Bauten, Roll
 - [T03](../docs/development/evaluation/T03_DETERMINISM.md)
 - [T04](../docs/development/evaluation/T04_NAVIGATION.md)
 - [Rohprotokolle](results/).
+
+## Phase 00.3.3: T05 / T06
+
+Im Repo-Hauptverzeichnis (.NET 10 SDK, lokale TCP-Socket- und Prozessrechte, kein Godot erforderlich). PowerShell-Skript vorbereitet, nicht unter Windows ausgeführt:
+```powershell
+.\scripts\test-phase-0033.ps1
+```
+
+Alternativ Einzelbefehle:
+```powershell
+dotnet restore experiments/T05.Mod/T05.Mod.csproj --locked-mode -m:1
+dotnet build experiments/T05.Mod/T05.Mod.csproj -c Release --no-restore -m:1
+dotnet restore experiments/T05.Rules/T05.Rules.csproj --locked-mode -m:1
+dotnet build experiments/T05.Rules/T05.Rules.csproj -c Release --no-restore -m:1
+dotnet experiments/T05.Rules/bin/Release/net10.0/T05.Rules.dll experiments/T05.Mod/bin/Release/net10.0/T05.Mod.dll artifacts/T05
+dotnet experiments/T05.Rules/bin/Release/net10.0/T05.Rules.dll --verify experiments/T05.Mod/bin/Release/net10.0/T05.Mod.dll artifacts/T05/replay.json
+dotnet experiments/T05.Rules/bin/Release/net10.0/T05.Rules.dll --extract artifacts/T05/replay.json artifacts/T05/extracted-rules.json
+dotnet restore experiments/T06.Network/T06.Network.csproj --locked-mode -m:1
+dotnet build experiments/T06.Network/T06.Network.csproj -c Release --no-restore -m:1
+dotnet experiments/T06.Network/bin/Release/net10.0/T06.Network.dll artifacts/T06
+dotnet experiments/T06.Network/bin/Release/net10.0/T06.Network.dll --verify-replay artifacts/T06/network-replay.json
+```
+Nur die **selbst gebaute, vertrauenswürdige** T05.Mod-DLL aus diesem Repo verwenden; CLI vertraut dem explizit lokal gewählten DLL-Pfad, niemals Pfaden aus Saves. T05_PASS, MOD_REPLAY_PASS und EXTRACT_PASS erwartet, Fehler-Ablehnungen sind absichtliche Negativtests. Effective-Rules-Hash A9C48C65F4459949777790D5FA850D812F1DAAC259846D7F079E392BD86507B2. State-/Mod-Hash hängt von exakten DLL-Bytes ab. JSON Schema in T05.Rules/Schema/ für Editor-Nutzung; Runtime prüft unabhängig. Erzeugte Dateien überschreiben gleichnamige Dateien im angegebenen Ausgabeordner.
+
+T06 startet je 8 Kindprozesse über echte TCP-Loopback-Sockets, mehrere getrennte Sessions (34 Kindprozesse insgesamt, nicht gleichzeitig); kein externer Server, Internet/Steam/Auth nicht implementiert, diesen Probe nie öffentlich betreiben. Laufzeit je CPU/Startup einige bis mehrere Dutzend Sekunden. T06_PASS und NETWORK_REPLAY_PASS mit DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46 erwartet. DESYNC_DETECTED ist ein absichtlicher erfolgreicher Diagnosetest. Delay/Drop künstlich auf App-Ebene oder virtuell, keine echte IP-Paketverlustmessung. Zeitmesswerte variieren.
+
+- [T05-Evaluation](../docs/development/evaluation/T05_RULES_MODDING.md)
+- [T06-Evaluation](../docs/development/evaluation/T06_NETWORK.md)
+- [T05 fixtures](fixtures/T05/) and [T06 fixtures](fixtures/T06/)
+- [Actual logs](results/).

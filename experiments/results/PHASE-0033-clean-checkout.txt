@@ -1,0 +1,15 @@
+2026-12-19, Linux x64, .NET SDK 10.0.405, clean extracted v0.0.3 source archive (before addition of this log).
+Git tag v0.0.3; clean git status before/after tests. ZIP CRC and byte comparison of archive entries passed.
+T05.Mod locked restore + Release build: 0 warnings, 0 errors.
+T05.Rules locked restore + Release build: 0 warnings, 0 errors.
+T06.Network locked restore + Release build: 0 warnings, 0 errors.
+T05_PASS
+MOD_STATE_PASS ticks=12 checkpoint=5 entities=6 total=9007199254741029 hash=22A376CC755CDB6EC3650CA75005F4109BEAB72EF57D4B8B2B31AD085D5761C7 rulesHash=A9C48C65F4459949777790D5FA850D812F1DAAC259846D7F079E392BD86507B2 dllHash=6D9449C4E4285E30F1656959A6EF186131D44B51A4D06696A7F59935D13762E5
+MOD_REPLAY_PASS hash=22A376CC755CDB6EC3650CA75005F4109BEAB72EF57D4B8B2B31AD085D5761C7
+EXTRACT_PASS no mod loaded
+Extracted rules from bundled T05 replay byte-identical to bundled effective-rules.json.
+T05 newly generated replay DIFFERENT from bundled fixture (changed DLL hash in new checkout; no byte-reproducible mod builds claimed).
+T06_PASS
+NETWORK_REPLAY_PASS ticks=120 hash=DB0DA153394F61899AF6E5677C68584293D458815E4ACD197BD3295687BEFE46
+FIXTURE_T06_REPLAY_IDENTICAL
+Windows / PowerShell runner not executed.
