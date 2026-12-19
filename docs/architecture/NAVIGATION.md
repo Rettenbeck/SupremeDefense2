@@ -20,3 +20,5 @@ Geplanter Footprint zunächst als hypothetische Änderung testen, Erreichbarkeit
 ## Skalierung
 
 4096² Felder → 16,78 Mio. Zellen. Vollständiges Neuberechnen je Bauaktion bei 30 TPS kann teuer sein. Chunks (64² als Beispiel, mehrere Größen messen), compact arrays / bitsets, Region-Portale/hierarchische Pfade oder inkrementelle Berechnung prüfen. Keine globalen unbudgetierten Per-Agent-A*-Queries. Bei asynchronen Berechnungen deterministischen Commit/Version/Timing definieren; niemals Zustand vom Threadabschluss in Wandzeit abhängig machen. Nur LOD des Renderers, Simulation darf entfernte Spieler nicht auslassen. Range/Collision Queries über Spatial Index (z. B. uniformes Grid/Chunks, Alternativen testen), query results stabil ordnen. Projektilobstruktion durch Wände über definierte Kollisionsmasken, Sweeps/Segmentchecks (Tunneling vermeiden). Chunkgrenzen, Worst Case Bau-/Verkaufsserien, Engstellen und mehrere Goals testen.
+
+**Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/03_SUBSYSTEM_CONTRACTS.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.

@@ -1,6 +1,6 @@
 # Arbeitsanweisungen für Supreme Defense 2
 
-Dieses Repository ist das langfristige Projektgedächtnis von SD2. Der Chat dient Diskussion und Arbeitskoordination. Lies vor jeder neuen Iteration zuerst `PROJECT_CONTEXT.md`, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/DECISION_LOG.md`, `docs/OPEN_QUESTIONS.md` und die jeweils betroffenen Fachdateien. Beachte ggf. neuere explizite Entscheidungen des Projektinhabers; halte sie im Repository nach.
+Dieses Repository ist das langfristige Projektgedächtnis von SD2. Der Chat dient Diskussion und Arbeitskoordination. Lies vor jeder neuen Iteration zuerst `PROJECT_CONTEXT.md`, `docs/specification/README.md` und die relevante Spezifikation, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/DECISION_LOG.md`, `docs/OPEN_QUESTIONS.md` und die jeweils betroffenen Fachdateien. Beachte ggf. neuere explizite Entscheidungen des Projektinhabers; halte sie im Repository nach.
 
 ## Zusammenarbeit
 
@@ -9,7 +9,7 @@ Dieses Repository ist das langfristige Projektgedächtnis von SD2. Der Chat dien
 - Nur tatsächlich überprüfte Ergebnisse als implementiert oder erfolgreich getestet markieren. Keine Plattformkompatibilität, Performance, Builds oder Funktionsfähigkeit ohne Beleg garantieren.
 - Status von Anforderungen unterscheiden: ABGESTIMMT, VORSCHLAG, ZIEL, EXPERIMENT, OFFEN. Implementierungsstand separat führen. Anforderungen nicht stillschweigend entfernen; Änderungen mit ID, Begründung und ggf. ADR dokumentieren.
 - Konzeptionell bestätigte Features sind keine Verpflichtung, alles im ersten Meilenstein umzusetzen. Mechanismen für konkrete Anwendungsfälle entwickeln; keine universelle Engine auf Vorrat.
-- Dokumentation auf Deutsch, technische Bezeichner, Dateinamen und Quellcode bevorzugt Englisch. Keine Lizenz eigenmächtig festlegen.
+- Dokumentation auf Deutsch, technische Bezeichner, Dateinamen und Quellcode bevorzugt Englisch. Apache-2.0 für eigenen Programmcode ist vom Nutzer bestätigt (LICENSE-SCOPE.md); keine weitere Lizenz oder Veröffentlichung eigenmächtig festlegen.
 - Vollständige versionierte Repository-Auslieferung (ZIP, möglichst später zusätzlich startbare Windows-Version), nicht nur Diffs. Keine privaten Daten, Secrets, generierte unnötige Buildartefakte oder Fremdassets ohne geklärte Rechte. Git-Historie und Release-Tag nachvollziehbar halten.
 - Vor Abgabe Dokumentation/Build/Teststand prüfen, Changelog, Roadmap, Kontextdatei, offene Fragen und bekannte Einschränkungen aktualisieren. Archivinhalt verifizieren. Nächsten Schritt klar benennen.
 

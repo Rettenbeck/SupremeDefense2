@@ -52,16 +52,30 @@ internal static class Program
         string home=Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);return Path.Combine(home,".nuget","packages");
     }
     private static void Notice(string source,string dest){Archive.Check(File.Exists(source),"required notice missing: "+source);Directory.CreateDirectory(Path.GetDirectoryName(dest)!);File.Copy(source,dest);}
+    private static void AddProjectNotices(string payload)
+    {
+        foreach(var f in new[]{"LICENSE","LICENSE-SCOPE.md"})
+            Notice(Path.Combine(Root,f),Path.Combine(payload,"LICENSES","SD2",f));
+    }
+    private static void ProjectNoticeSelfTest(string root)
+    {
+        var payload=Path.Combine(root,"project-notices");
+        AddProjectNotices(payload);
+        foreach(var f in new[]{"LICENSE","LICENSE-SCOPE.md"})
+            Archive.Check(Archive.FileDigest(Path.Combine(Root,f))==Archive.FileDigest(Path.Combine(payload,"LICENSES","SD2",f)),"project notice copy differs: "+f);
+        Console.WriteLine("T09_PROJECT_NOTICE_PASS files=2");
+    }
     private static void AddNotices(string payload,string rid)
     {
         string godot=Path.Combine(payload,"LICENSES","Godot"),dotnet=Path.Combine(payload,"LICENSES","dotnet");
         foreach(var f in new[]{"LICENSE.txt","COPYRIGHT.txt","ORIGIN.md"})Notice(Path.Combine(Root,"licenses","Godot",f),Path.Combine(godot,f));
+        AddProjectNotices(payload);
         var pack=Path.Combine(Cache(),"microsoft.netcore.app.runtime."+rid,Runtime);
         foreach(var f in new[]{"LICENSE.TXT","THIRD-PARTY-NOTICES.TXT"})Notice(Path.Combine(pack,f),Path.Combine(dotnet,f));
         File.WriteAllText(Path.Combine(dotnet,"ORIGIN.txt"),$"Microsoft.NETCore.App.Runtime.{rid} {Runtime}, exact upstream package notices.\nhttps://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.{rid}/{Runtime}\n");
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
           Supreme Defense 2 – Rendering Lab (private technical test)
-          Not the final game. No public project license or Steam release has been granted.
+          Not the final game. Original SD2 program code is Apache-2.0; scope and license under LICENSES/SD2. No public release or Steam integration has been performed.
           All original game content is placeholder code-generated geometry; third-party notices under LICENSES.
           
           Target: {rid}. Godot .NET {Engine}; bundled .NET {Runtime}.
@@ -72,7 +86,7 @@ internal static class Program
           Console smoke (from PowerShell in extracted folder):
             .\SD2.RenderingLab.console.exe --headless --quit-after 600 -- --smoke
           Expected T07_GODOT_PASS and three GODOT_RENDER_PASS lines.
-          Windows runtime/GUI of this specific export is not verified by a Linux cross-build.
+          Windows runtime/GUI of each new export must be validated on Windows, not inferred from a Linux cross-build.
           Linux verification: ./SD2.RenderingLab.x86_64 --headless --quit-after 600 -- --smoke
           1k/10k/50k agents, wheel zoom, right/middle mouse pan, left inspect, Overview fit map.
           No gameplay, no network, no mods, no Steam account required.
@@ -120,7 +134,7 @@ internal static class Program
         Archive.Check(CheckedResult(await Run("git",["status","--porcelain"],clone),"clone status").Length==0,"source clone dirty");
         CheckedResult(await Run("git",["fsck","--full","--no-dangling"],clone),"git fsck");
         string zip=Path.Combine(outDir,$"SupremeDefense2-v{version}.zip");
-        var m=Archive.Pack(stage,zip,new(1,"source",version,commit,"source","n/a","n/a","n/a","full Git source repository; no binaries or project license grant",[]));
+        var m=Archive.Pack(stage,zip,new(1,"source",version,commit,"source","n/a","n/a","n/a","full Git source repository; code Apache-2.0 (see scope); no binaries",[]));
         Console.WriteLine($"T09_SOURCE_PASS files={m.Files.Length} bytes={new FileInfo(zip).Length} sha256={Archive.FileDigest(zip)} archive={zip}");
     }
 
@@ -166,7 +180,7 @@ internal static class Program
     {
         try
         {
-            if(args is ["selftest",var root])Archive.SelfTest(NewOutput(root));
+            if(args is ["selftest",var root]){var output=NewOutput(root);Archive.SelfTest(output);ProjectNoticeSelfTest(output);}
             else if(args is ["verify",var path])
             {var m=Archive.Verify(path);Console.WriteLine($"T09_VERIFY_PASS kind={m.Kind} target={m.Target} files={m.Files.Length} sha256={Archive.FileDigest(path)}");}
             else if(args is ["export",var rid,var godot,var dir])await Export(rid,godot,dir);

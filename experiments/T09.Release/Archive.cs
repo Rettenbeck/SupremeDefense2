@@ -132,7 +132,7 @@ internal static class Archive
             Check(File.Exists(Path.Combine(data,f))&&new FileInfo(Path.Combine(data,f)).Length>0,"missing managed/runtime file: "+f);
         using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(data,"T07.Rendering.runtimeconfig.json")));
         Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
-        foreach(var p in new[]{"LICENSES/Godot/LICENSE.txt","LICENSES/Godot/COPYRIGHT.txt","LICENSES/dotnet/LICENSE.TXT","LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
+        foreach(var p in new[]{"LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/Godot/LICENSE.txt","LICENSES/Godot/COPYRIGHT.txt","LICENSES/dotnet/LICENSE.TXT","LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
             Check(File.Exists(Path.Combine(stage,p))&&new FileInfo(Path.Combine(stage,p)).Length>0,"missing notice/instructions "+p);
     }
     public static void SelfTest(string root)

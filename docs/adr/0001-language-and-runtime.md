@@ -9,3 +9,5 @@ Entscheidung: C# 14, net10.0, SDK 10.0.405 (latestPatch, keine Preview), Godot 4
 Grund: passender LTS- und Godot-Support, .NET-Integration praktisch demonstriert; MonoGame/Raylib bieten weniger fertige UI-/Editor-Werkzeuge, native Sprachen höhere Kosten für dynamisches C#-Modding. MIT-Engine passt zum Open-Source-Ziel, Projektlizenz offen.
 
 Belege/Alternativen/Risiken: [T01-Evaluierung](../development/evaluation/T01_RUNTIME_AND_GODOT.md). Headless .NET CLI/Godot und gleicher Hash inkl. Arch; Windows CLI Cross-Publish ja, Windows Run, tatsächliches Windows-Game-Export/Rendering nein. Keine Performancegarantie. Projektinhaber hat zugestimmt, Tests/Gates wie dokumentiert offen.
+
+**Update 00.4:** v0.0.5 Windows-x64-Rendering-Lab Export statisch geprüft und Start vom Nutzer bestätigt. Andere produktive / plattformübergreifende Gates bleiben offen.

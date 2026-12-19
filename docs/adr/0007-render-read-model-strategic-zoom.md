@@ -11,3 +11,5 @@ Simulation unabhängig von Godot: geordnete/publishbare Read Models mit stabilen
 
 ## Konsequenzen
 Sichtbarkeit skaliert nicht Gameplay; Read Model muss korrekt veröffentlicht oder ownership-getrennt gepuffert werden. Rendering kann später unabhängig 3D werden. Individuelle/aggregierte Glyphen keine endgültige Art Direction. Threading, Interpolations-/Teleportsemantik, Bounds statt Center, Terrain-Chunks, Batchlayout, GUI/Windows/Export/FPS, Effects und Multi-Selection offen. Keine feste Chunk-/LOD-/Zoom-Grenze als Produktanforderung.
+
+**Update 00.4:** Nutzer GUI v0.0.4 mit 50k synthetischen Entities fast 60 FPS und Start des v0.0.5 Windows-Exports bestätigt. Formales GPU-/integriertes Performancegate bleibt offen.

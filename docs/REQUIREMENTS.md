@@ -1,6 +1,6 @@
 # Anforderungskatalog
 
-Stand v0.0.5. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.5 enthält technische T01–T09-Experimente, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
+Stand v0.0.6. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.6 enthält technische T01–T09-Experimente und Spezifikation, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
 
 ## Projekt und Spielkern
 
@@ -9,8 +9,8 @@ Stand v0.0.5. Jede ID identifiziert eine Anforderung oder eine explizit dokument
 | REQ-PROJ-001 | A | F | Name Supreme Defense 2; eigenständiger Neustart, keine Portierung des Altprojekts als Pflicht. |
 | REQ-PROJ-002 | A | F | KI implementiert, Nutzer testet; iterative vollständige Repository-Releases, Git, Dokumentation als Projektgedächtnis. |
 | REQ-PROJ-003 | A | F | C# bevorzugt; Windows x64 als erste/offizielle Zielplattform ausreichend; VS Code beim Nutzer. |
-| REQ-PROJ-004 | A | F | Open Source angestrebt, konkrete Lizenz offen; keine fremden Inhalte ungeklärt übernehmen. |
-| REQ-PROJ-005 | A | F | Nutzerbestätigte Runtime-/Frontend-Basis nach T01: .NET 10 LTS, C# 14, SDK 10.0.505, Godot 4.8 .NET; Windows-x64-Export statisch validiert; dessen Windows-Run offen. |
+| REQ-PROJ-004 | A | F | Open Source: Apache-2.0 für eigenen Programmcode bestätigt; keine fremden Inhalte ungeklärt übernehmen; separate Daten/Assets/Docs und öffentliche Veröffentlichung offen. |
+| REQ-PROJ-005 | A | F | Nutzerbestätigte Runtime-/Frontend-Basis nach T01: .NET 10 LTS, C# 14, SDK 10.0.405, Godot 4.8 .NET; Windows-x64-Export v0.0.5 statisch validiert und vom Nutzer erfolgreich gestartet. |
 | REQ-PROJ-006 | A | L | Steam-Fähigkeit interessant/optional; Offline und LAN nicht von Steam abhängig machen. |
 | REQ-GAME-001 | A | P | PvE Tower Defense im Zentrum, individuell oder kooperativ mit gemeinsamen Zielbereichen. |
 | REQ-GAME-002 | A | E | Tower War: Gegner an andere Spieler senden, z. B. Ability eines Sendebauwerks; kein allgemeines RTS-PvP nötig. |
@@ -183,3 +183,5 @@ Siehe [UI-Steuerung](ui/CONTROLS.md), [Command Panel](ui/COMMAND_PANEL.md), [Ent
 | REQ-TEST-002 | V | F | Save/Load/Replay/Lockstep Hash-Tests und reproduzierbare Benchmarkfälle mit protokollierter Umgebung. |
 
 Siehe [Performance](development/PERFORMANCE_TARGETS.md), [Tests](development/TESTING.md).
+
+Technische Umsetzungszuordnung aller 119 IDs: [Spezifikation / Traceability](specification/05_TRACEABILITY.md). Keine Gameplayanforderung ist bereits implementiert.

@@ -14,3 +14,5 @@ Keine Remote/CI-Veröffentlichung eingerichtet. Lokaler .NET-Harness als Grundla
 T08 Harness liefert strukturierte Prozessreports, Exit-Code, Timeouts, erwartete Marker und Hashes, explizite Skip-Status und lokale Logs. Es ist kein general-purpose Unit-Test-Framework und keine BenchmarkDotNet-Alternative für alle Microbenchmarks. Echter CI-Runner, Windows-Ausführung, GPU-Capture/Export, Signaturen, Coverage und Release-Publikation ausstehend.
 
 Update T09: Release-Tool und gepinnte Presets vorhanden ([Build-Anleitung](release/BUILD_AND_DISTRIBUTION.md)); Windows-Cross-Export und Linux-Release-Smoke ausgeführt. Als CI-Schritt nach Regression: sauberer Checkout, locked RID restore, Release-Presets, ZIP-Verify, Artefakte pro Target, Headless-Run auf passender Plattform, manueller Windows-GUI-Gate, optional signierte Veröffentlichung erst nach Lizenzentscheidung. CI nicht eingerichtet.
+
+Stand 00.4: v0.0.5 Windows-Start vom Nutzer bestätigt. Production-Solution und Tests ab 01.1, xUnit Kandidat; [Engineering](../specification/06_ENGINEERING.md). Kein realer CI-Runner eingerichtet.

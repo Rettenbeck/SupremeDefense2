@@ -4,7 +4,7 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | Entscheidung | Status | Begründung / Konsequenz | Anforderungen |
 |---|---|---|---|
-| D001: Neustart in C#, Windows x64, Open Source | A | Produktivität, Serialisierung, Modding; alter C++-Code nur Referenz. Lizenz ausstehend. | REQ-PROJ-001, 003, 004 |
+| D001: Neustart in C#, Windows x64, Open Source | A | Produktivität, Serialisierung, Modding; alter C++-Code nur Referenz. Lizenz D040. | REQ-PROJ-001, 003, 004 |
 | D002: Eigenständiger Simulationskern, Godot (T01 bestätigt) | A | Headless Tests, austauschbare Darstellung, 2D→3D ohne vollständigen Sim-Neubau. Frontendversion siehe D031; Windows offen. | REQ-SIM-005, REQ-PROJ-005 |
 | D003: Parent strukturell, nicht Ownership | A | Korrigiert frühere Skizze Welt→Team→Spieler→Turm. Spieler/Team/Besitz nicht durch Parent; eine Waffe kann an Turm gebunden sein, Geschoss lebt unabhängig. | REQ-ECS-001–004 |
 | D004: kompakte Terrain-/Navigationsdaten | A/V | 16,78 Mio. Felder nicht als einzelne Entities; Chunk-Layout noch prüfen. | REQ-ECS-004, REQ-PERF-002 |
@@ -34,7 +34,7 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D028: Dokumentation vor Evaluierung | A | Nutzer möchte Kontextverlust vorbeugen; Phase 00.2.1 vor 00.3, vollständiges ZIP und fortlaufende Doku. | REQ-PROJ-002 |
 | D029: Regelbasierter Handel | V | Ressourcen und Ownership Transfers zuerst; Angebote atomar und später dauerhafte Verträge, konkrete Bedingungen offen. | REQ-TRADE-001–003 |
 | D030: Keine Versionsgarantie in Frühentwicklung | V | Replay hängt von exakter Sim-Version ab; spätere Migrationen möglich, historische Releases behalten. | REQ-SAVE-005 |
-| D031: Runtime C# 14/.NET 10/Godot 4.8 .NET | A | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Nutzer bestätigt am 18.12.2026; Win-x64-Cross-Export T09 bestanden, Export-Run offen. | REQ-PROJ-005, REQ-SIM-005 |
+| D031: Runtime C# 14/.NET 10/Godot 4.8 .NET | A | Aus offizieller Dokumentation und Linux-Integrationsprobe belegt; Nutzer bestätigt am 18.12.2026; Win-x64-Cross-Export T09 bestanden, Export-Run v0.0.5 durch Nutzer bestätigt. | REQ-PROJ-005, REQ-SIM-005 |
 | D032: Arch 3.2.0 als Basis | A | Nutzer bestätigt 18.12.2026; Headless-/Godot-Spikes, Vergleich, DLL-Komponententest; eigene stabile IDs/State/Ordnung, kein Hot Reload-Versprechen. | REQ-ECS-005, REQ-SIM-006, REQ-MOD-001 |
 | D033: Fixed Tick, dezimales int64/Int128, PCG32, kanonischer Hash | V | T03 600-Tick-Hashkette, Replay/Restore, Rechenrest und RNG-Vektor; Wertebereiche, T05 und Windows offen. | REQ-SIM-002–006, REQ-SAVE-001/002 |
 | D034: Grid/Flow Fields, Fixed Route, A* und Spatial Buckets | V | T04 korrekt; globale Rebuilds und Cluster teuer. Regional nur bei gültiger Domain, deterministische Arbeitsbudgets/Hierarchie noch nicht implementiert. | REQ-NAV-001–005, REQ-PERF-002 |
@@ -43,7 +43,11 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D037: Read Model, Strategic Zoom, Culling/LOD und MultiMesh | V | T07 180 Oraclefälle und Headless 1k/10k/50k, adaptive Scan/Chunk-Planung; Nutzer-GUI v0.0.4 erfolgreich (50k fast 60 FPS informell); kein integrierter GPU-/Performance-Nachweis; Layout/LOD offen. | REQ-GFX-001–003, REQ-UI-001/004, REQ-PERF-002 |
 | D038: unabhängiger Prozess-Harness und Szenario-Benchmarks | V | T08 42 Schritte in Debug/Release, Exit/Marker/Timeout, JSON/JUnit/Rohsamples; Produkt-Unitframework/CI/Windows offen. | REQ-TEST-001–002, REQ-SIM-006 |
-| D039: Separate Source-/Binary-Releases, gelockter Godot-Export und Hashmanifest; Steam optionaler Adapter | V | T09 Win64-Cross-Export, Linux-Release-Smoke, 42/42 Regression; keine öffentliche Freigabe/Signatur, Windows-Laufzeit noch offen; Lizenzwahl Nutzer. | REQ-PROJ-002–006, REQ-TEST-001–002 |
+| D039: Separate Source-/Binary-Releases, gelockter Godot-Export und Hashmanifest; Steam optionaler Adapter | V | T09 Win64-Cross-Export, Linux-Release-Smoke, 42/42 Regression; keine öffentliche Freigabe/Signatur, Windows-Laufzeit v0.0.5 Nutzer bestätigt, Code-Lizenz D040. | REQ-PROJ-002–006, REQ-TEST-001–002 |
+
+| D040: Apache-2.0 für eigenen Programmcode | A | Nutzer bestätigt nach v0.0.5; Assets/Docs/Daten und öffentliche Veröffentlichung separat. ADR 0011. | REQ-PROJ-004/006 |
+| D041: Windows Rendering-Lab v0.0.5 Run | A | Nutzer berichtet ausführbare Dateien laufen problemlos; informeller Laufzeitnachweis, keine vollständige Plattformtestmatrix. | REQ-PROJ-003/005, REQ-TEST-001 |
+| D042: Produktions-Arbeitsbaseline 00.4 (ADR 0010) | V | Aus T01–T09; konkrete Module, monotone IDs, single-writer Tick, Fixed6/PCG32, canonical Batch/Hash, Subsystemgrenzen. Technische Details reversibel, Produktionsgates offen. | REQ-ECS-001–005, REQ-SIM-001–006, REQ-CMD-001–004 |
 
 ## Verbindlichkeit
 

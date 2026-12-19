@@ -19,17 +19,19 @@ dotnet build experiments/T09.Release/T09.Release.csproj -c Release --no-restore 
 $tool = "experiments/T09.Release/bin/Release/net10.0/T09.Release.dll"
 dotnet $tool selftest artifacts/T09/selftest-local
 dotnet $tool export win-x64 "C:\Tools\Godot\Godot_v4.8-stable_mono_win64_console.exe" artifacts/T09/win-local
-dotnet $tool verify artifacts/T09/win-local/SupremeDefense2-RenderingLab-v0.0.5-win-x64.zip
-dotnet $tool source v0.0.5 artifacts/T09/source-local
+dotnet $tool verify artifacts/T09/win-local/SupremeDefense2-RenderingLab-v0.0.6-win-x64.zip
+dotnet $tool source v0.0.6 artifacts/T09/source-local
 ```
 Linux mit Linux-Godot-Editorpfad und export linux-x64 für unabhängigen Headless-Export. Optional audit artifacts/T09/nuget-audit.json nach Locked Restore der anderen Projekte. Repo-Source-ZIP enthält vollständigen Git-Checkout inklusive Tags/Historie, aber keine Buildartefakte/SDK/Remote. Das Release-Manifest an ZIP-Wurzel liegt **außerhalb** von SupremeDefense2, so bleibt Git sauber.
 
 ## Ablauf und Gates
 1. Clean Tag/Commit, Toolchain-Verifikation. SDK/Godot-/Template-Checksummen aus offizieller Quelle, auch NuGet-Lockfiles. Der Runner prüft SDK-/Godot-Engineversion, nicht die Herkunft bereits installierter Templates: Anwender/CI verifiziert deren SHA vor Installation.
 2. C#-Projekt-Solution für Godot vorhanden. ExportRelease besitzt pro RID eigene packages.export.<rid>.lock.json auch im RenderModel. Keine Veränderung der normalen Debug-/Release-Locks. RuntimeFrameworkVersion 10.0.16 im Export. Locked Restore mit MSBuild RuntimeIdentifier als Property (nicht nur dotnet restore -r); Projekt-Setup erzwingt LockMode für ExportRelease mit RID. Godot exportiert selbst mittels dotnet publish.
-3. Headless import, Release-Export per Preset. Exit != 0 oder ERROR-Log -> Fail, selbst wenn Editor 0 zurückgibt. Nach Export Git sauber, EXE PE32+/AMD64 oder ELF64 x86-64, GDPC-PCK, C#-Assemblies und native Runtime-Dateien, net10.0 includedFrameworks .NETCore.App 10.0.16, Lizenztexte und Anleitung.
+3. Headless import, Release-Export per Preset. Exit != 0 oder ERROR-Log -> Fail, selbst wenn Editor 0 zurückgibt. Nach Export Git sauber, EXE PE32+/AMD64 oder ELF64 x86-64, GDPC-PCK, C#-Assemblies und native Runtime-Dateien, net10.0 includedFrameworks .NETCore.App 10.0.16, eigene Code-Lizenz (LICENSES/SD2/LICENSE und LICENSE-SCOPE.md), Drittanbieter-Lizenztexte und Anleitung.
 4. Sortierte ZIP-Dateien, normalisierte UTC-Archivzeit, Release-Manifest (Version, Commit, Ziel, SDK, Engine, Runtime, Umfang, SHA-256 und Größe jedes enthaltenen Payload-Files). Verifikation aller Dateinamen, Größen und Hashes, fehlerhafte Archive werden nicht ausgeliefert. Keine automatische Extraktion fremder Archive, kein Authentizitätsnachweis oder signierter Build. Same-input deterministisches ZIP nicht gleich bitidentisch neu kompilierter Export; Buildpfad/Godot-Toolchain/Runtimes können Bytes ändern. Git Repository-Metadaten/Packfiles können beim erneuten Clone abweichen; Quellen identische Revision.
 5. Tests/Artefakte: T08 volle Regression, T09 Package-Negativtests, realen Linux Headless-Export aus entpacktem Archiv ohne SDK im PATH prüfen; Win64-Cross-Build statisch validieren, tatsächlicher Run vom Projektinhaber. Release-Notizen und Source-Packaging-Korrekturen getrennt von Rendering-Build-Commit; Repo bewahrt genauen Commit im Manifest.
 6. Später: CI-Matrix (Windows/Linux), eigener manueller Windows GUI-E2E-Gate, optional signiert, Distribution/Steam-Payload erst nach Nutzerfreigabe und Rechteprüfung. Release ist nicht Produktready, bis alle Muss-Gates bestanden sind.
 
 Quellen: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html · https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html · https://learn.microsoft.com/dotnet/core/deploying/ · https://godotengine.org/license/
+
+**Stand v0.0.6:** Nutzer bestätigte v0.0.5 Windows-Start. Das obige Kommando beschreibt einen möglichen Neu-Export aus v0.0.6 (nicht mitgeliefert oder für diese Dokuiteration ausgeführt); für Nutzer genügt der vorherige v0.0.5 Binary-Stand. Quellarchiv neu; Apache-2.0 für Programmcode, Release-Tool kopiert und prüft Code-Lizenzdateien, ursprüngliche Drittanbieter-Notices unverändert.

@@ -36,3 +36,7 @@ Build-Commit `1af8f1ad8a83d96e39fd44d165372d2c8cedc058`; finaler Repo-Tag ergän
 - Windows x64: 202 Payload-Dateien, ZIP 77.494.292 Byte, SHA256 `c7c70504195245b4f2f6a88cf220219d08fe5d89d73e7911f48ec4a82c620bb7`. [Exportlog](../../../experiments/results/T09-win-export.txt), [Manifest](../../../experiments/results/T09-win-x64-manifest.json). Archiv nochmals verifiziert und in frischen Ordner entpackt; zwei PE32+ x86-64 EXEs erkannt. Windows-Laufzeit ungetestet.
 - Linux x64: 201 Payload-Dateien, ZIP 70.124.099 Byte, SHA256 `7d06f2ce0d06fb45e3697e8750418a5c4b17c8eceee4a6dbaf5e3a656c2b4634`. [Exportlog](../../../experiments/results/T09-linux-export.txt), [Manifest](../../../experiments/results/T09-linux-x64-manifest.json). In frischem Ordner ohne SDK im PATH und ohne DOTNET_ROOT ausgeführt: [Smoke](../../../experiments/results/T09-linux-export-smoke.txt), drei identische T07-Hashes und T07_GODOT_PASS.
 - Windows-Binary separat im privaten Projektordner bereitgestellt; Linux-Binary nur Prüfartefakt (Manifest/Logs im Repo). Source-Archiv enthält weder Binary noch NuGet-Caches.
+
+## Nutzerbestätigung 00.4 (19.12.2026)
+
+Nutzer: „die ausführbaren Dateien laufen problemlos auf meinem Rechner.“ Konkreter Windows-Run des v0.0.5 Exports positiv bestätigt, keine technische Telemetrie/Hardware bekannt. Ebenfalls Apache-2.0 für Programmcode gewählt. Historische Testergebnisse bleiben unverändert. Kein neuer Export für die Spezifikationsiteration v0.0.6; neue Release-Tool-Notices berücksichtigen Code-Lizenz.

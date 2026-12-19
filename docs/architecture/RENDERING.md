@@ -10,8 +10,12 @@ Aus Simulationsereignissen Damage/Explosion erzeugt Client kosmetischen Effekt. 
 
 ## T07-Evidenz (v0.0.4)
 
-[Rendering Lab](../../experiments/T07.Rendering/README.md) und [T07-Bericht](../development/evaluation/T07_RENDERING.md): unabhängiges synthetisches Demo-Model, synchroner previous/current Read Model, Camera-Fit/Mausanker/Pan, exakter interpolierter Center-Culling-Test mit 128er Chunkindex, 3 LODs, stabile ID-Pick, dynamischer MultiMesh Buffer, 1k/10k/50k im Linux-Headless. CPU-Oracle und Statehash bestanden; GPU/GUI/Windows, echte Terrain-/Combatintegration, Auswahlgruppen, Bounds-/LOD-Hysterese/Threading offen. ADR 0007 Vorschlag, nicht finale API.
+[Rendering Lab](../../experiments/T07.Rendering/README.md) und [T07-Bericht](../development/evaluation/T07_RENDERING.md): unabhängiges synthetisches Demo-Model, synchroner previous/current Read Model, Camera-Fit/Mausanker/Pan, exakter interpolierter Center-Culling-Test mit 128er Chunkindex, 3 LODs, stabile ID-Pick, dynamischer MultiMesh Buffer, 1k/10k/50k im Linux-Headless. CPU-Oracle und Statehash bestanden; damals GPU/GUI/Windows, echte Terrain-/Combatintegration, Auswahlgruppen, Bounds-/LOD-Hysterese/Threading offen. ADR 0007 Vorschlag, nicht finale API.
 
 ## Nutzer-Praxistest und Distribution (v0.0.5)
 
-Nutzer meldete erfolgreichen Start von v0.0.4: Zoom und visuelle Gruppen intuitiv, größtes Szenario mit 50k synthetischen Agenten fast durchgehend 60 FPS. Keine formale Messung; Hardware, Auflösung, VSync und Laufzeit unbekannt. Das ist keine neue Gegner-Zielvorgabe oder Nachweis der realen Spiellast. T09 liefert eigenständig startbares Win64-Testpaket; dessen Windows-Run steht aus.
+Nutzer meldete erfolgreichen Start von v0.0.4: Zoom und visuelle Gruppen intuitiv, größtes Szenario mit 50k synthetischen Agenten fast durchgehend 60 FPS. Keine formale Messung; Hardware, Auflösung, VSync und Laufzeit unbekannt. Das ist keine neue Gegner-Zielvorgabe oder Nachweis der realen Spiellast. T09 liefert eigenständig startbares Win64-Testpaket; dessen Windows-Run wurde in 00.4 bestätigt.
+
+**Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/03_SUBSYSTEM_CONTRACTS.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
+
+Nutzer bestätigte auch den Windows-Start der v0.0.5 Release-Dateien. Die Aussage gilt für genau diesen technischen Export, nicht für künftige Spielversionen.

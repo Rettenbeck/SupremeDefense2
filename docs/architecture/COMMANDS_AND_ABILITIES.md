@@ -18,3 +18,5 @@ Ability-Permission kann Owner, Team, feindliche Spieler, jeden aktiven Player od
 Beispiele: SpawnEntity, DestroyEntity/Despawn, DealDamage, Heal, ApplyBuff, GrantAbility, GrantTechnology, TransferOwnership, ModifyResource, Teleport, TriggerAbility. ChangeComponent nur über geprüfte typisierte Operationen, nicht als beliebiger Zugriff. Conditions für Scope/Tag/Capability/Tech, Wave Phase, BuildArea, Resource, Zahl/Abstand/HP. Effects können Events auslösen und weitere Effects anstoßen; feste Order, Budget/Tie-Break, konfigurierbare Stacking-/Triggerregeln. JSON konfiguriert bekannte Mechanismen; neuer Mechanismus darf C#-System/Mod erfordern. Kein universeller Interpreter auf Vorrat.
 
 Ein Beispiel: Build Command validiert Kosten und Voraussetzungen, startet ProductionJob, später separater Place Command; OnGoalReached verursacht Schaden und despawnt, Kill-Event verteilt Reward. Auto-Cast/Programme nutzen dieselbe Autorisierung und Ausführung.
+
+**Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/02_SIMULATION_CONTRACT.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.

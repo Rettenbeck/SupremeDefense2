@@ -1,0 +1,5 @@
+# ADR 0011 – Projekt-Programmcodelizenz
+
+Datum 19.12.2026 · **akzeptiert (Nutzerentscheidung)**. REQ-PROJ-004/006. Nach v0.0.5 Nutzer: „Apache 2.0 wäre für mich ebenfalls absolut in Ordnung!“ Bezog sich auf die Frage nach Lizenz für den Programmcode. Entscheidung: Apache-2.0 für eigenen SD2-Programmcode in diesem Repository, englischer Text [LICENSE](../../LICENSE), Umfang [LICENSE-SCOPE](../../LICENSE-SCOPE.md). Historische MIT/MPL/GPL-Alternativen [Lizenzvergleich](../development/release/LICENSING.md).
+
+Konsequenz: permissive Lizenz mit ausdrücklicher Patentregelung und Bedingungen für Weitergabe. Relevante Lizenztexte/Notices in Binary-Payload beibehalten, Rechte-/Provenienzprüfung/Assets/Docs/Beiträge/Steam-SDK separat. Keine öffentliche Veröffentlichung beauftragt. Keine fiktiven Copyright-Angaben; keine automatische Lizenzierung des Altprojekts oder Drittmaterial. Vor öffentlichem Vertrieb vollständige Dependency-/Binary-/Rights-Prüfung. Quelle https://www.apache.org/licenses/LICENSE-2.0.

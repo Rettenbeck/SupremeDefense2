@@ -10,3 +10,5 @@ Godot MIT/Drittanbieter und .NET-Runtime-Notices aus mitgelieferten Lizenztexten
 
 ## Evidenz/Details
 [T09-Bericht](../development/evaluation/T09_BUILD_DISTRIBUTION.md), [Build-Anleitung](../development/release/BUILD_AND_DISTRIBUTION.md), [Lizenzvergleich](../development/release/LICENSING.md), [Steam](../development/release/STEAM.md). Linux-Headless-Export, Windows-Cross-Payload, Nutzer-GUI-Feedback zu v0.0.4 sind verschiedene Evidenzstufen. Windows-Ausführung des exportierten Pakets, Code-Signatur, CI/Installer, Steam-SDK/Freigabe und endgültige Projektlizenz offen.
+
+**Update 00.4 / v0.0.6:** Nutzer-Run v0.0.5 erfolgreich; Apache-2.0 für Code akzeptiert, siehe [ADR 0011](0011-project-code-license.md). Keine öffentliche Release-Freigabe; übrige frühere technische Gaps unverändert.

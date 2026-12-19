@@ -1,6 +1,6 @@
 # Risiken
 
-Konzeptionelle Einschätzung, ergänzt durch T03–T08-Messungen. Risiko = technische/Design-Unsicherheit; konkrete gemessene Engpässe separat ausgewiesen.
+Konzeptionelle Einschätzung, ergänzt durch T03–T09-Messungen. Risiko = technische/Design-Unsicherheit; konkrete gemessene Engpässe separat ausgewiesen.
 
 | Risiko | Einschätzung | Minderung / Nachweis |
 |---|---|---|
@@ -15,9 +15,9 @@ Konzeptionelle Einschätzung, ergänzt durch T03–T08-Messungen. Risiko = techn
 | Inkompatible/unbalancierte Inhalte | mittel-hoch | Tags/Requirements/Profile, kuratierte Szenarien, warnings versus hard errors, Balance-Tests |
 | Automatisierungsschleifen und übermäßige CPU-Last | mittel-hoch | bounded deterministic VM/queries/commands, Debugger, keine direkten State-Writes |
 | Unfaire Ressourcenverteilung, Juggling und Snowballing | mittel | Last Hit vs. Team Split, Verkauf/testbasierte Regeln, Statistik und Balancing |
-| Godot/.NET-Integration, Windows-Build, große Zoomstufen | mittel | Versionen verifizieren, unabhängiger Core, T07 Headless Batch/LOD und CPU-Oracle; echter GUI/GPU/Windows-Export/Start offen |
+| Godot/.NET-Integration, Windows-Build, große Zoomstufen | mittel | Versionen verifizieren, unabhängiger Core, T07 Headless Batch/LOD und CPU-Oracle; Windows GUI v0.0.4 und v0.0.5 Export-Start Nutzer bestätigt, integrierte GPU/Performance offen |
 | GPU-Fluid-Dynamics/3D | mittel-hoch (spät) | visuell-only, experimentell, Qualität/Fallback, nicht kritischer Pfad |
 | Kontext-/Projektdrift zwischen Iterationen | hoch ohne Gegenmaßnahme | Versionsrepo, Status/IDs/ADRs, docs in jedem Release aktualisieren |
-| Lizenz/Distribution | offen | Lizenzentscheidung/Dependencies/Assets vor öffentlicher Freigabe prüfen |
+| Lizenz/Distribution | offen | Apache-2.0 für Code bestätigt, Dependencies/Assets/Docs/Distribution vor öffentlicher Freigabe prüfen |
 
 Siehe [Performance](development/PERFORMANCE_TARGETS.md), [Evaluation](development/TECHNICAL_EVALUATION.md), [Offene Fragen](OPEN_QUESTIONS.md).

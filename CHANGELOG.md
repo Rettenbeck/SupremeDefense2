@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.6 – 2026-12-19
+
+- Phase 00.4: technische Spezifikation aus T01–T09, Modul-/Dependencygraph, Entity-/Lifecycle-/Tick-/Command-/Hashverträge, Subsystemgrenzen und priorisierte Phase-01-Gates F01–F20. Alle 119 Anforderungs-IDs zugeordnet.
+- Nutzer bestätigt erfolgreichen Windows-Run des v0.0.5-Rendering-Labs sowie Apache-2.0 als Lizenz für eigenen Programmcode. Root LICENSE, Lizenzumfang, ADR 0011; zukünftige Exporte kopieren eigene Lizenztexte. Keine öffentliche Veröffentlichung oder Steam-Integration.
+- Historische Vorschlags-ADRs konsolidiert (ADR 0010 als Arbeitsbaseline), offene Gameplay-/skalierungs-/format-/sicherheitsrelevante Entscheidungen erhalten. Keine produktive Engine oder neuer Rendering-Export.
+- Dokumentationskorrektur SDK 10.0.405 (vorher zwei Tippfehler 10.0.505); Phase 01.1 als nächstes.
+
 ## v0.0.5 – 2026-12-19
 
 - T09: Godot .NET Release-Exports Windows x64 und Linux x64, separate RID-Lockfiles, pinned .NET 10.0.16 runtime, richtige .sln und Presets.

@@ -21,3 +21,5 @@ REQ-PERF-001–002, REQ-SIM-002. Nutzer hat ausdrücklich als Diskussionsgrundla
 | Automation | zahlreiche Regeln/Queries (später) | Instruktions-/Query-Budget, Tickzeit, deterministic errors |
 
 Baseline Hardware: OS, CPU, RAM, GPU, Treiber/.NET/Godot-/Engine-Version, Build-Konfiguration, Testdauer, Warm-up, Seed und Datensatz notieren. Benchmark-Tickzeit ohne Render getrennt von FPS, Debug/Release getrennt. Korrektheit vor Durchsatz. Nutzerhardware noch erfragen, wenn Tests anstehen.
+
+**00.4:** [Engineering-Vertrag](../specification/06_ENGINEERING.md) konkretisiert workload gates. Keine feste TPS/FPS-Garantie; 30 TPS Kandidat, Nutzerzielwerte 4096²/10k/8 vorläufig. v0.0.5 Launch bestätigt, keine neue Messung.

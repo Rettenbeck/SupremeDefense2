@@ -1,0 +1,9 @@
+# Lizenzumfang / License scope
+
+Projektbeschluss des Projektinhabers vom 19.12.2026: **Apache License, Version 2.0 (SPDX: Apache-2.0)** für den eigenen Programmcode von Supreme Defense 2. Der unveränderte englische Lizenztext steht in [LICENSE](LICENSE). Quelle: https://www.apache.org/licenses/LICENSE-2.0.
+
+The original Supreme Defense 2 program source code (including its original experiments, tests, build/release scripts and future engine code) in this repository is licensed under Apache-2.0, to the extent the project owner holds the relevant rights. Existing third-party notices and separate licenses take precedence for third-party materials. This does not claim ownership of any third-party code or grant rights beyond those held by the project owner.
+
+Nicht automatisch mitlizenziert: Fremdsoftware und -assets, Marken/Projektname als Markenrecht, das ursprüngliche C++-Projekt Supreme Defense, separate Dokumentation, Karten-/Rules-Daten und audiovisuelle Assets, sofern nicht als Teil des eigenen Programmcodes lizenziert oder ausdrücklich separat freigegeben. Für diese Kategorien bleiben Herkunft, Rechte und konkrete Lizenz vor Veröffentlichung zu klären. Der Projektinhaber hat noch keine öffentliche Repository-Veröffentlichung, Steam-Publikation oder Übertragung von Rechten an weiteren Materialien beauftragt. Die Programmcodelizenz erlaubt Empfängern die durch Apache-2.0 gewährten Rechte; keine zusätzliche Einschränkung dieser Lizenz.
+
+Drittanbieterbedingungen: [Godot](licenses/Godot/LICENSE.txt), [Godot-Drittanbieterhinweise](licenses/Godot/COPYRIGHT.txt), gelocktes NuGet-Inventar und [Lizenzkonzept](docs/development/release/LICENSING.md). Binärpakete müssen relevante eigene und fremde Lizenztexte/Notices enthalten; konkrete Binary-SBOM und Freigabeprüfung vor öffentlichem Vertrieb. Kein neuer fiktiver Copyright-Inhaber, kein erfundener Name oder Beitragender.

@@ -1,6 +1,6 @@
-# Lizenzkonzept für SD2 – Entscheidung offen
+# Lizenzkonzept für SD2 – Apache-2.0 für Code
 
-19.12.2026 · REQ-PROJ-004/006 · Nutzer wünscht Open Source; keine konkrete Lizenz freigegeben. **Keine Projekt-LICENSE und keine öffentliche Lizenzfreigabe in v0.0.5.** Drittanbieterbedingungen gelten unverändert. Technische Orientierung anhand veröffentlichter Lizenztexte, keine Rechtsberatung.
+19.12.2026 · REQ-PROJ-004/006 · Nutzer hat nach v0.0.5 Apache-2.0 für Programmcode bestätigt. **Ab v0.0.6: [LICENSE](../../../LICENSE) und [Lizenzumfang](../../../LICENSE-SCOPE.md), keine öffentliche Veröffentlichung beauftragt.** Drittanbieterbedingungen gelten unverändert. Technische Orientierung anhand veröffentlichter Lizenztexte, keine Rechtsberatung.
 
 | Lizenz | Konzept | Kommerzielle Verwendung | Bei Weitergabe geänderter Fassungen | Für SD2 |
 |---|---|---|---|---|
@@ -11,10 +11,10 @@
 
 Alle vier sind OSI-anerkannte Open-Source-Lizenzen. Kommerzielle Nutzung ist möglich; Open Source bedeutet nicht kostenloser Vertrieb. Eine echte Open-Source-Lizenz gestattet auch Dritten kommerzielle Nutzung im Rahmen ihrer Bedingungen. Private Modifikationen begründen bei diesen Lizenzen nicht automatisch Pflicht zur Weitergabe. Konkrete Urheber-/Patentrechte und Kompatibilität, insbesondere bei Steamworks SDK und Drittbeiträgen, vor öffentlichem Release prüfen.
 
-**Empfehlung zur Diskussion: Apache-2.0 für Code**, wenn eine offene, leicht integrierbare Plattform mit proprietären oder offenen Mods, Steam-Option und kommerziellen Forks gewünscht ist; MIT für größtmögliche Einfachheit. Wenn Nutzer verhindern möchte, dass verteilte Verbesserungen der Engine-Dateien geschlossen bleiben, MPL-2.0 als Alternative. GPL nur bei explizit gewolltem starkem Copyleft und geklärter Integrationsstrategie. Keine endgültige Wahl, keine automatische Lizenzierung von Nutzer-Assets, Legacy-Code oder Drittanbieterkomponenten.
+**Historischer Vorschlag, jetzt Nutzerentscheidung: Apache-2.0 für Code**, wenn eine offene, leicht integrierbare Plattform mit proprietären oder offenen Mods, Steam-Option und kommerziellen Forks gewünscht ist; MIT für größtmögliche Einfachheit. Wenn Nutzer verhindern möchte, dass verteilte Verbesserungen der Engine-Dateien geschlossen bleiben, MPL-2.0 als Alternative. GPL nur bei explizit gewolltem starkem Copyleft und geklärter Integrationsstrategie. Kein automatisches Mitlizenzieren von Nutzer-Assets, Legacy-Code oder Drittanbieterkomponenten.
 
 ## Separate Kategorien
-- Eigener Engine-/Spielcode und Rules/Beispielmaps: Nutzer entscheidet, ob einheitlich oder getrennt. Daten und nicht-triviale Programm-/Skriptlogik differenzieren.
+- Eigener Engine-/Spielcode Apache-2.0; Lizenz separater Rules/Beispielmaps und Dokumentation noch offen. Daten und nicht-triviale Programm-/Skriptlogik differenzieren.
 - Artwork, Sounds, Musik, Schriftarten und Marken: separate Herkunfts-/Lizenznachweise. Eigene Assets ggf. CC BY 4.0 oder CC0 nach expliziter Freigabe, nicht pauschal Drittbilder. Projektbezeichnung/Markenrechte werden durch eine Softwarelizenz nicht automatisch gewährt. T07 verwendet erzeugte geometrische Platzhalter.
 - Mods: Autoren wählen Lizenz eigener Inhalte nur im rechtlich zulässigen Rahmen; Mod-API-Vertrag/Mod-Distribution separat. Code-Mods nicht aus untrusted Quelle ausführen. 
 - Beiträge: Contribution Guidelines und Rechte-/Provenienzprüfung vor öffentlichem Repo. Keine stillschweigende Einbindung von Code/Assets aus Supreme Defense (Altprojekt).

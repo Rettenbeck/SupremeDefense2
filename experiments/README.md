@@ -127,3 +127,7 @@ Benchmark in Release in separatem Prozess, 18 Fälle × 300 Messungen, 90 Warmup
 ## T09 – Build, Distribution, Lizenz
 
 [Ausführliche Anleitung](../docs/development/release/BUILD_AND_DISTRIBUTION.md) · [Bericht](../docs/development/evaluation/T09_BUILD_DISTRIBUTION.md). Neues dependency-freies CLI-Projekt T09.Release (dotnet restore --locked-mode, dotnet build -c Release). Befehle: selftest, audit, export, verify, source. Enthält echte Windows-/Linux-Exportpresets; SDK/Engine-Version exakt, Mono-Templates erforderlich. Empfänger des Rendering-Lab-Binary-ZIPs benötigt keinen Editor/SDK; Windows-Ausführung des konkreten Pakets noch ausstehend.
+
+## Stand 00.4 / v0.0.6
+
+Alle Experimente bleiben Referenz; keine Produktionsprojekte in experiments. Windows-Run des v0.0.5 Binary bestätigt, Code-Lizenz Apache-2.0 (siehe Root). Kein neuer Rendering-Export in dieser Spezifikationsiteration. Ab 01 produktive Tests getrennt. [Spezifikation](../docs/specification/README.md).

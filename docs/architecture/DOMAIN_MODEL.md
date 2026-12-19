@@ -25,3 +25,5 @@ Alle Namen sind konzeptionelle technische Kandidaten, keine API.
 | Statistic | Zähler (spielrelevant oder analytisch) pro relevanter Entity/Scope |
 
 Entities können mehrere Rollen besitzen (mobiles HQ mit Waffen/Produktion). Fähigkeiten, Buffs, Technologies müssen nicht auf Positions-Entities beschränkt sein. Definitionen unveränderlich pro Match; Runtime-Entities tragen stabilen Definition-Key plus veränderliche Komponenten. Massendaten wie Terrain, Navigation, Spatial Cache und Grafik separat. Derived State reproduzierbar neu aufbauen oder deterministisch persistieren. Netzwerkidentität, Display Name, lokal selektierte Entity, Kamera und UI niemals implizit als Gameplay-Owner/Player behandeln.
+
+**Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/02_SIMULATION_CONTRACT.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.

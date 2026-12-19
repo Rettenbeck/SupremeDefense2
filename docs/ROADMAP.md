@@ -11,9 +11,9 @@ Meilensteine, nicht starrer Wasserfall; Reihenfolge und Teilumfänge bei Iterati
 | 00.3.2 / v0.0.2 | T03 Determinismus und T04 Navigation/Spatial Index, ADR-Vorschläge | durchgeführt; globale Rebuild-/Cluster-/Windows-Gates offen |
 | 00.3.3 / v0.0.3 | T05 Rules/Serialisierung/Mods und T06 Netzwerk | durchgeführt; Mod-Sicherheit/API, Input-Delay/Transport/Windows offen |
 | 00.3.4 / v0.0.4 | T07 Rendering und T08 Test-/Benchmark-Infrastruktur | durchgeführt; Nutzer-GUI v0.0.4 erfolgreich, integrierte Last/CI offen |
-| 00.3.5 / v0.0.5 | T09 Build, Distribution und Lizenz | aktuelles Release; Exporte/Tests durchgeführt, konkrete Lizenz/Windows-Export-Run/CI offen |
-| 00.4 | technische Spezifikation und ADRs, priorisierte Akzeptanzkriterien | nächster Schritt |
-| 01 | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | geplant |
+| 00.3.5 / v0.0.5 | T09 Build, Distribution und Lizenz | durchgeführt; v0.0.5 Windows-Start und Code-Lizenz vom Nutzer bestätigt, CI offen |
+| 00.4 / v0.0.6 | technische Spezifikation, ADRs, priorisierte Akzeptanzkriterien | aktuelles Release; [Spezifikation](specification/README.md) |
+| 01 / v0.1.x | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | nächster Schritt ab 01.1; [F01–F20](specification/04_IMPLEMENTATION_PLAN.md) |
 | 02 | Rules, Commands, Persistence, Replay, State Hash | geplant |
 | 03 | einfacher grafischer Prototyp, Karte, Kamera/Zoom, Auswahl/Inspector | geplant |
 | 04 | Tower Defense Vertical Slice mit beiden Pfadmodi, Waves, Kampf, Ökonomie/Bauen, Sieg/Niederlage | geplant |
@@ -37,3 +37,7 @@ Nicht First Playable: mehrere ausgereifte Fraktionen, komplexes PvP, vollständi
 - Gameplay: Ziele/Wellen, Placement/Produktion, Wirtschaft/Kampf/Buffs, dynamische UI/Inspector/Stats.
 - Erweiterung: Multiplayer, zweite Fraktion, hybride Ownership, Tower War, mobile Einheiten, Auto-Cast und umfangreichere Technologien.
 - Langfristig: Ingame-Regellogik/Blueprints, Szenario-/Rules-Editor, Balance-Lab, Trade-Verträge, Replay Takeover, Live Join in Progress, Grafikexperimente, Steam.
+
+## Foundation – geplante Releases
+
+01.1 v0.1.0 – Core/Headless/Test-Solution, numerische Typen und RNG. 01.2 v0.1.1 – Arch World/IDs/Relationen/Lifecycle. 01.3 v0.1.2 – Tick/Sample-Commands/Hash/immutable Views. 01.4 v0.1.3 – Repeatability-/Stress-/Cross-Process-Gates. Detaillierte Nichtziele und Kriterien im [Implementierungsplan](specification/04_IMPLEMENTATION_PLAN.md). Keine leeren Architekturprojekte auf Vorrat.

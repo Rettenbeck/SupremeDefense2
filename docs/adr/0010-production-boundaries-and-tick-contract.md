@@ -1,0 +1,7 @@
+# ADR 0010 – Produktionsgrenzen, Lifecycle und Tick-Vertrag
+
+19.12.2026 · Status **Arbeitsbaseline (V), zur Nutzerreview / in Phase 01 zu verifizieren**. REQ-ECS-001–005, REQ-SIM-001–006, REQ-CMD-001–004, REQ-SAVE-001–004, REQ-PROJ-005.
+
+Entscheidungsvorschlag: eigenständige Core/Simulation/Headless-Projekte ab Phase 01, Arch intern; spätere Rules, Session, Persistence, Client bewusst azyklisch. IDs uint64 scope je World, niemals wiederverwenden, Parent ausschließlich strukturell (acyclic cascade), Owner und Source getrennt. Single-writer, fixed 30 TPS Kandidat, Fixed6/PCG32, canonical batch order und feste Phasen/Barrieren, immutable published model, complete state hash schema. Reversible technische Basis aus T01–T08, keine öffentlichen APIs einfrieren. Keine vorzeitigen Spielsysteme/Pluginwrapper; Source/legacy Spikes getrennt. Alternativen: monolithisches Godot ECS, vollständig eigenes ECS, unbounded scheduler/parallelism, GUIDs/Handle serialization; nicht bevorzugt wegen Entkopplung, Wiederholbarkeit und Entwicklungsaufwand.
+
+Konkrete Spezifikation [Phase 00.4](../specification/README.md), [Sim-Vertrag](../specification/02_SIMULATION_CONTRACT.md), [Phase 01 Gates](../specification/04_IMPLEMENTATION_PLAN.md). ADR 0003–0009 bleiben Versuchsdokumente; ihre erprobten Grundansätze werden als Arbeitsbaseline übernommen, offene Skalierungs-/API-/Sicherheits-/Format-/Gameplayfragen nicht als erledigt behandelt. Produktionstest noch ausstehend; Umfang bei Iterationsfreigabe. Lizenzentscheidung separat ADR 0011.
