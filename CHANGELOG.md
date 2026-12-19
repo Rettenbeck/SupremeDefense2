@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.0.4 – 2026-12-19
+
+- T07 Godot Rendering Lab: 4096² synthetische Welt mit 1k/10k/50k Agenten, Cursorzoom, Pan, Overview, LOD, read-only Einzelinspektor, Pause und Live-Telemetrie; MultiMesh bulk vs. per-instance, adaptive Sichtbarkeitsplanung. Keine Gameplay-Engine.
+- 180 Culling-Oraclefälle, Camera-Mathematik, Aggregation/Selection und identische Simulationshashes, Godot-Headless-Smoketest aller Lastvarianten; GUI/GPU/Windows weiterhin offen.
+- T08 unabhängiger C#-Prozessrunner, 42 Prüfschritte in Debug/Release inklusive aller bisherigen Probes, Exit/Marker/Hash, Timeout/Negativselftest, JSON/JUnit und Logs. 3×18×300 CPU-Samples, separates Benchmarkformat.
+- ADR 0007/0008 als Vorschläge, CI-Plan, Start-/Testskripte, vollständiger Repo-Stand; Lizenz/Distribution noch offen. Nächste Iteration T09.
+
 ## v0.0.3 – 2026-12-19
 
 - T05 eingebettete Default Rules, geordnete Teilpatches/Ersetzung/Löschung, semantische Validierung, stabile IDs/Capabilities, JSON Schema, verlustfreie Zahlstrings und Rules-Hash.

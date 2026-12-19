@@ -1,0 +1,4 @@
+ok: expected '', got ''
+fail: expected 'exit code 9', got 'exit code 9'
+missing: expected 'expected marker/hash/fixture missing', got 'expected marker/hash/fixture missing'
+timeout: expected 'timeout', got 'timeout'

@@ -29,9 +29,12 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | Q23 | Automation: Kontrollmodell, Programme je Player/Entity, Sensoren, Regionen, Budgets, Signalzeit, Zyklen, Logikform/DSL, Import/Export und Berechtigungen | später/experimentell |
 | Q24 | Save-Migrationen und Replay-Historie, Kompression/Checkpoints/Seek, Snapshot-Atomicity, Formatrevision | Persistence |
 | Q25 | Open-Source-Lizenz (MIT/Apache vs. Copyleft), Assets separat, Third-party-Compliance, öffentliche Remote/Distribution | T09 / Nutzer |
-| Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 |
+| Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 CPU-Baseline vorliegend; Zielrechner/GPU/FPS/integrierte Last offen, T09/Nutzer |
 | Q27 | Steam-Features/Provider, Publishing, Workshop-Abhängigkeiten; welche offizielle Mod-Stabilität | später |
 | Q28 | GPU-Fluid skalierbar/Qualitätsfallback, 3D-Umstellung, Art Direction | spätes Grafikexperiment |
+
+| Q29 | Read Model Ownership/Threading, Interpolations-/Teleportsemantik, Bounds statt Center, LOD-Übergänge/GPU und Auswahl | T07/Frontend |
+| Q30 | Unit-Testframework/Runner-Version, CI-Anbieter, reale Windows-Gates und Benchmarks auf vergleichbarer Hardware | T08/T09/01 |
 
 ## Nicht dringende Chancen
 

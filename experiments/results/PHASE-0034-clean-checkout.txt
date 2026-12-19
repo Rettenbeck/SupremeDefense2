@@ -1,0 +1,8 @@
+2026-12-19, Linux x64; .NET 10.0.405 SDK / 10.0.16 runtime, Godot 4.8 .NET Debug/headless.
+Clean ZIP extraction v0.0.4 (prior to addition of this log and replacement of preliminary Release report by clean report).
+Archive CRC and byte comparison passed; tag v0.0.4; clean Git status before/after build/test.
+Harness locked restore and Release build: 0 warnings, 0 errors.
+T08_SUITE_PASS passed=42 failed=0 skipped=0 (all, including both Godot headless hosts and T01–T07; see T08-release-report.json and T08-release-run.txt)
+T08_SUITE_PASS passed=2 failed=0 skipped=1 (render suite without Godot, explicit skip; see T08-optional-skip.txt)
+Final archive produced with same tested code, project files and lockfiles, all links verified, 119 requirement IDs unchanged.
+Windows / graphical display / GPU / PowerShell runner not verified.

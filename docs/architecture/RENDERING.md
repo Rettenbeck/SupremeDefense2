@@ -7,3 +7,7 @@ Strategic Zoom: von einzelnen Waffen, Gegnern und Projektilen bis zur gesamten e
 ## Explosionen (experimentell langfristig)
 
 Aus Simulationsereignissen Damage/Explosion erzeugt Client kosmetischen Effekt. Spielmechanisch Schaden/Radien im deterministischen Core; keine GPU-Fluid-Rückkopplung. Stufen: animierte Sprites → GPU-Partikel, Feuer/Rauch/Trümmer → Noise/Turbulenz/Shader und Shockwave → lokale 2D-GPU-Fluid-Felder (Velocity, Temperatur, Dichte) → optional 3D/volumetrische Effekte, teuer. Überlappende lokale Explosionen könnten sich visuell beeinflussen. Qualitätsstufen, Effektbudget und Fallback bei vielen Explosionen/GPU-Limits. Experimente erst nach First Playable; keine Echtzeit-Fluids- oder 3D-Performancegarantie. Separate Grafik-RNG erlaubt unterschiedliche kosmetische Darstellung ohne Desync.
+
+## T07-Evidenz (v0.0.4)
+
+[Rendering Lab](../../experiments/T07.Rendering/README.md) und [T07-Bericht](../development/evaluation/T07_RENDERING.md): unabhängiges synthetisches Demo-Model, synchroner previous/current Read Model, Camera-Fit/Mausanker/Pan, exakter interpolierter Center-Culling-Test mit 128er Chunkindex, 3 LODs, stabile ID-Pick, dynamischer MultiMesh Buffer, 1k/10k/50k im Linux-Headless. CPU-Oracle und Statehash bestanden; GPU/GUI/Windows, echte Terrain-/Combatintegration, Auswahlgruppen, Bounds-/LOD-Hysterese/Threading offen. ADR 0007 Vorschlag, nicht finale API.

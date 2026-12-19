@@ -1,6 +1,6 @@
-# Technische Experimente – Phase 00.3.1–00.3.3
+# Technische Experimente – Phase 00.3.1–00.3.4
 
-Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 bis T06, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
+Keine Produktionsengine, keine Spielmechaniken oder finale API. Diese Projekte sind reproduzierbare Prüfungen für T01 bis T08, später ggf. Referenz/Regression, nicht blind ins Produkt übernehmen. Quelle und Messprotokolle sind versioniert; SDK, Build-Caches, heruntergeladene NuGet-Pakete und Binärartefakte werden nicht ausgeliefert.
 
 ## Voraussetzungen
 - Windows x64 (primäre Zielplattform) oder Linux x64; .NET 10 SDK 10.0.405 oder kompatibler späterer Patch derselben Featureband, gemäß global.json.
@@ -92,3 +92,34 @@ T06 startet je 8 Kindprozesse über echte TCP-Loopback-Sockets, mehrere getrennt
 - [T06-Evaluation](../docs/development/evaluation/T06_NETWORK.md)
 - [T05 fixtures](fixtures/T05/) and [T06 fixtures](fixtures/T06/)
 - [Actual logs](results/).
+
+## Phase 00.3.4: T07 / T08
+
+**Grafischer Prototyp** (kein Spiel): [Rendering Lab – Start und Bedienung](T07.Rendering/README.md). Godot 4.8 .NET + .NET SDK, unter Windows im Repo-Ordner:
+
+```powershell
+.\scripts\start-rendering-lab.ps1 -GodotExe "C:\Tools\Godot\Godot_v4.8-stable_mono_win64_console.exe"
+```
+
+Pfad anpassen, Windows-Skript vorbereitet, nicht unter Windows ausgeführt. Alternative Godot Project Manager T07.Rendering/project.godot importieren, Build + F5. GPU-/GUI-Test auf Nutzerrechner notwendig; Linux-Headless prüft nur Code/Resourcepfade.
+
+**Neue vollständige Prozessregression** (PowerShell oder direkt .NET; kein Godot nötig für CLI-Teile):
+
+```powershell
+.\scripts\test-phase-0034.ps1 -GodotExe "C:\Tools\Godot\Godot_v4.8-stable_mono_win64_console.exe" -Benchmark
+# Ohne Godot: T01/T07 Godot-Tests explizit übersprungen (nicht als bestanden).
+.\scripts\test-phase-0034.ps1 -Configuration Debug -Suite all
+```
+
+Direkt unter Windows oder Linux im Repo-Hauptverzeichnis:
+```text
+dotnet restore experiments/T08.Harness/T08.Harness.csproj --locked-mode -m:1
+dotnet build experiments/T08.Harness/T08.Harness.csproj -c Release --no-restore -m:1
+dotnet experiments/T08.Harness/bin/Release/net10.0/T08.Harness.dll --suite all --config Release --out artifacts/T08/release
+dotnet experiments/T08.Harness/bin/Release/net10.0/T08.Harness.dll --model
+dotnet experiments/T08.Harness/bin/Release/net10.0/T08.Harness.dll --benchmark artifacts/T08/benchmark
+```
+
+Optional `--godot <absoluter Pfad zur .NET-Engine>` zum Suite-Befehl, `--suite render` nur neue Model-/Godot-/Runner-Tests. Für Debug den Harness selbst in Debug bauen und `--config Debug` (Godot immer Debug). Empfohlen je Lauf frisches Ausgabeverzeichnis; vorhandene gleichnamige Dateien überschreiben sich. Bei vollständigem Godot-Suite-Lauf 42 passed/0 failed/0 skipped (inkl. Restore/Build/Import); ohne Engine zwei explizite Skip-Einträge. JSON + JUnit XML und Logs in output. Negativselftest (fehlender Marker/Fremdexit/Timeout) und T03/T06 Desync sowie historisch erwarteter Friflo-after Fehler sind beabsichtigte Checks. Exit ungleich null bei gescheitertem Test; kein Timing-Gate. Reale CI-/Windows-Ausführung offen.
+
+Benchmark in Release in separatem Prozess, 18 Fälle × 300 Messungen, 90 Warmup je Fall, 4096² synthetische Welt, 1k/10k/50k, scan/chunks/aggregate/Cluster. JSON und CSV, Statehash, allokationen und RAM-Snapshot; keine GPU/FPS-Nachweise. [T07](../docs/development/evaluation/T07_RENDERING.md), [T08](../docs/development/evaluation/T08_TEST_BENCHMARKS.md), [CI-Plan](../docs/development/CI_PLAN.md).

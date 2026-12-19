@@ -41,6 +41,9 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D035: System.Text.Json, eingebettete Rules, Merge-Patches, stabile Codec-Registry | V | T05 mit 2 Patches und tatsächlich geladener Mod-Component; exakte JSON-Zahlstrings und kanonischer Hash. API/Schema/Trust/Dependencies nicht final. | REQ-RULE-001–004, REQ-MOD-001–004, REQ-SAVE-001–004 |
 | D036: Serverkoordinierter Lockstep / unabhängige Transportreferenz | V | T06 reale 8 TCP-Loopback-Clients, Pause/Shared Player/Save/Replay, künstliche Delay/Drop, Desync. Per-Tick-Barrier bei WAN ungeeignet; endgültiger Transport/Input Delay/Security offen. | REQ-NET-001–006, REQ-CMD-001–004 |
 
+| D037: Read Model, Strategic Zoom, Culling/LOD und MultiMesh | V | T07 180 Oraclefälle und Headless 1k/10k/50k, adaptive Scan/Chunk-Planung; kein GUI/GPU-/Windows-Nachweis; Layout/LOD offen. | REQ-GFX-001–003, REQ-UI-001/004, REQ-PERF-002 |
+| D038: unabhängiger Prozess-Harness und Szenario-Benchmarks | V | T08 42 Schritte in Debug/Release, Exit/Marker/Timeout, JSON/JUnit/Rohsamples; Produkt-Unitframework/CI/Windows offen. | REQ-TEST-001–002, REQ-SIM-006 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

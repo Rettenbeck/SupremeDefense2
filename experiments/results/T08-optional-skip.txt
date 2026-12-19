@@ -1,0 +1,4 @@
+PASSED runner-selftest
+PASSED T07-model-tests (0.42s)
+SKIPPED T07-godot: no --godot supplied; graphics/runtime not verified
+T08_SUITE_PASS passed=2 failed=0 skipped=1

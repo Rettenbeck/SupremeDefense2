@@ -1,0 +1,11 @@
+STDOUT
+CAMERA_PASS map corners, roundtrip, anchor, pan, resize, zoom bounds
+RENDER_MODEL_PASS agents=1000 crowded=False ticks=45
+RENDER_MODEL_PASS agents=1000 crowded=True ticks=45
+RENDER_MODEL_PASS agents=10000 crowded=False ticks=45
+RENDER_MODEL_PASS agents=10000 crowded=True ticks=45
+RENDER_MODEL_PASS agents=50000 crowded=False ticks=45
+RENDER_MODEL_PASS agents=50000 crowded=True ticks=45
+T07_MODEL_PASS oracleCases=180 countVariants=3 distributionVariants=2
+
+STDERR

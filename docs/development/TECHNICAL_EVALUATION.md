@@ -1,6 +1,6 @@
 # Phase 00.3 – Technischer Evaluierungsplan
 
-Status: **00.3.3 durchgeführt (v0.0.3)**. T01/T02-Basis (.NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0) vom Nutzer akzeptiert; Windows-Gates offen. T03–T06 als konkrete Spikes/ADRs untersucht, Vorschläge (kein finaler produktiver Commit). [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md), [T03](evaluation/T03_DETERMINISM.md), [T04](evaluation/T04_NAVIGATION.md), [T05](evaluation/T05_RULES_MODDING.md), [T06](evaluation/T06_NETWORK.md). T07/T08 nächster Teil, T09 danach; keine Implementierungs- oder Performancegarantie.
+Status: **00.3.4 durchgeführt (v0.0.4)**. T01/T02-Basis (.NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0) vom Nutzer akzeptiert; Windows-Gates offen. T03–T06 als konkrete Spikes/ADRs untersucht, Vorschläge (kein finaler produktiver Commit). [T01](evaluation/T01_RUNTIME_AND_GODOT.md), [T02](evaluation/T02_ECS.md), [T03](evaluation/T03_DETERMINISM.md), [T04](evaluation/T04_NAVIGATION.md), [T05](evaluation/T05_RULES_MODDING.md), [T06](evaluation/T06_NETWORK.md). [T07](evaluation/T07_RENDERING.md) und [T08](evaluation/T08_TEST_BENCHMARKS.md) CPU-/Headless- und Prozessprobes ausgeführt. T09 nächster Teil; keine Implementierungs- oder Performancegarantie.
 
 | Paket | Kandidaten / Frage | Nachweis bzw. Entscheidungskriterium |
 |---|---|---|
@@ -22,7 +22,9 @@ Status: **00.3.3 durchgeführt (v0.0.3)**. T01/T02-Basis (.NET 10/C#14, Godot 4.
 - T04: 768 BFS-/88 A*-Oraclefälle, Build/Active/FixedRoute/Spatial; 4096² und 10k Agenten, globale Rebuilds und dichte Range-Abfragen überschreiten Tickbudget. Isolierte Regionen günstig, keine allgemeine Hierarchie oder Clearance.
 - T05: Default eingebettet/patch/strict validator/JSON Schema, namespaced Component Registry, unabhängige DLL mit State+Tick, Snapshot/Replay/Rule-Extract; 64-bit Strings. Keine komplette Mod-API/Trust/Dependencies/geschützte Runtime.
 - T06: 8 separate TCP-Loopback-Prozesse, Hash/Batches/Rechte/Pause/Neulobby, künstliche App-Delay/Drop und virtuelles Loss/Reordering, separate Replay-Prüfung; per-tick Barrier bei 2×50ms > Tickbudget, Input Delay/Pipeline/realer LAN/WAN/Windows/Mod-Integration offen.
-- T07–T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
+- T07: 4096² synthetisches Model, 1k/10k/50k, 180 Oraclefälle, Zoom/Selection/LOD/Godot MultiMesh headless. GUI/GPU/Windows und echte integrierte Last offen.
+- T08: .NET Harness über T01–T07, 42 Schritte Debug/Release, Process Fail/marker/timeout, JSON/JUnit und 3×18×300 CPU-Samples. CI-/Unitframework-/Windows-Gates offen.
+- T09 ausstehend, auch die Wiederholbarkeit auf Nutzerhardware.
 
 ## Jede Evaluation
 
