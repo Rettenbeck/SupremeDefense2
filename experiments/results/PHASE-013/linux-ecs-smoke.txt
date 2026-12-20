@@ -1,0 +1,18 @@
+Supreme Defense 2 - ECS Foundation (01.2)
+Entity lifecycle demonstration; no gameplay or tick loop yet.
+created=player:1,team:2,tower:3,weapon:4,projectile:5,player:6
+weapon_parent=3
+weapon_owner_before=1
+weapon_owner_after_transfer=6
+projectile_owner=1
+projectile_source_snapshot=source:4,owner:1,team:2
+destroy_order=4,3
+projectile_alive=true
+projectile_target=none
+players_alive=true
+next_spawn_id=7
+world_isolation=ok
+explicit_id_restore=ok
+deferred_commit=spawn:8,destroy:7,reject:InvalidTarget,reject:MissingEntity
+invariants=ok
+SD2_ECS_PASS

@@ -1,0 +1,25 @@
+{
+  "binarySourceCommit": "da9f1a6cc316d0952e3c9e3667b06f8047dc6d8d",
+  "packages": [
+    {
+      "file": "SupremeDefense2-Headless-v0.1.2-win-x64.zip",
+      "sizeBytes": 37456274,
+      "sha256": "0117deee2256cffb11ac99a01b3e906a4c4de2634abcbcbf37a677cf7b50ca30",
+      "files": 221,
+      "manifestVerification": "pass",
+      "EcsLicenseCopies": "14 byte-identical",
+      "architecture": "x86-64",
+      "nativeSmoke": "not run: PE32+ and launcher verified; Windows user acceptance pending"
+    },
+    {
+      "file": "SupremeDefense2-Headless-v0.1.2-linux-x64.zip",
+      "sizeBytes": 37538086,
+      "sha256": "98fbd2bedff32682e7657fc2fb3eefe462ac73151a1febd6dc88a98ee5341999",
+      "files": 220,
+      "manifestVerification": "pass",
+      "EcsLicenseCopies": "14 byte-identical",
+      "architecture": "x86-64",
+      "nativeSmoke": "pass: --sim (42 and 99), --ecs, --demo byte-identical to Release; --version 0.1.2"
+    }
+  ]
+}
