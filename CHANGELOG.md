@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 – 2026-12-20
+
+- Phase 02.1: immutable SD2.Rules (embedded defaults + schema, strict JSON, ordered merge, typed Registry/Referenzen/Graph-Validierung, normalisierter SHA-256 und Pretty-Export).
+- DefinitionBootstrap im echten ECS; DefinitionId pro Entity, Parent/Ownership getrennt, State-Hash v2 bindet Rules und Definitions; 01.x v1-Hash bytegleich.
+- CLI --rules-demo/check/export/schema/run; 164/164 Tests je Debug/Release, 31/31 Roundtrip-Ticks und unabhängiger Python-Oracle, keine neue NuGet-Abhängigkeit.
+- Nutzer v0.1.3 Windows bestätigt inkl. Hashes und 10k p95 5,649 ms. v0.2.0 Windows-Praxistest offen; nächste Phase 02.2 lokale Session/Commands, keine Save-/Replay-/Mod-/Gameplay-Implementierung.
+
 ## v0.1.3 – 2026-12-20
 
 - Phase 01.4: vollständige S0–S600 Hashketten mit umgekehrtem Insert, zwei Seeds, interleaved Worlds, Debug/Release und frischen Prozessen; unabhängiger Python-Oracle für vier Last-/Determinismus-Fixtures. Gezielte Abweichung bei Tick 31, exakter Feld-Diff.

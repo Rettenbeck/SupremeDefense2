@@ -8,6 +8,7 @@
     <PackageReference Include="xunit.v3" Version="[4.0.4]" />
     <Using Include="Xunit" />
     <ProjectReference Include="../../src/SD2.Core/SD2.Core.csproj" />
+    <ProjectReference Include="../../src/SD2.Rules/SD2.Rules.csproj" />
     <ProjectReference Include="../../src/SD2.Headless/SD2.Headless.csproj" />
     <ProjectReference Include="../../src/SD2.Simulation/SD2.Simulation.csproj" />
   </ItemGroup>

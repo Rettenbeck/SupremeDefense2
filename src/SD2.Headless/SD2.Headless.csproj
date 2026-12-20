@@ -4,6 +4,10 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+    <ProjectReference Include="../SD2.Rules/SD2.Rules.csproj" />
     <ProjectReference Include="../SD2.Simulation/SD2.Simulation.csproj" />
+    <EmbeddedResource Include="RulesExamples/patch-a.json" LogicalName="SD2.Headless.PatchA" />
+    <EmbeddedResource Include="RulesExamples/patch-b.json" LogicalName="SD2.Headless.PatchB" />
+    <None Update="RulesExamples/*.json" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

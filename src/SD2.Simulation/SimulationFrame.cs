@@ -11,13 +11,14 @@ public readonly record struct RandomStreamState(ulong StreamId, ulong State, ulo
 public sealed class SimulationFrame
 {
     internal SimulationFrame(Tick tick, int ticksPerSecond, ulong seed, ulong nextEntityId,
-        RandomStreamState random, PendingEcho[] pending, EntityState[] entities)
+        RandomStreamState random, PendingEcho[] pending, EntityState[] entities, string? rulesHash = null)
     {
         Tick = tick;
         TicksPerSecond = ticksPerSecond;
         Seed = seed;
         NextEntityId = nextEntityId;
         Random = random;
+        RulesHash = rulesHash;
         // Match passes newly allocated owned arrays; no other writer retains them.
         Pending = Array.AsReadOnly(pending);
         Entities = Array.AsReadOnly(entities);
@@ -29,6 +30,8 @@ public sealed class SimulationFrame
     public ulong Seed { get; }
     public ulong NextEntityId { get; }
     public RandomStreamState Random { get; }
+    // Null only for legacy Foundation diagnostics.
+    public string? RulesHash { get; }
     public IReadOnlyList<PendingEcho> Pending { get; }
     public IReadOnlyList<EntityState> Entities { get; }
     public string StateHash { get; }

@@ -319,7 +319,7 @@ public sealed partial class SimulationWorld : IDisposable
 
     private void Insert(EntityId id, EntitySpec spec)
     {
-        var entity = world.Create(new IdentityComponent(id, spec.Kind));
+        var entity = world.Create(new IdentityComponent(id, spec.Kind, spec.Definition));
         if (!spec.Parent.IsNone) world.Add(entity, new ParentComponent(spec.Parent));
         if (spec.Ownership != Ownership.Neutral) world.Add(entity, new OwnershipComponent(spec.Ownership));
         if (!spec.Team.IsNone) world.Add(entity, new TeamComponent(spec.Team));
@@ -345,7 +345,7 @@ public sealed partial class SimulationWorld : IDisposable
             Optional<TargetComponent>(entity)?.Target ?? EntityId.None,
             Optional<AttributionComponent>(entity)?.Value,
             Optional<PositionComponent>(entity)?.Value,
-            Optional<MotionComponent>(entity)?.Value));
+            Optional<MotionComponent>(entity)?.Value, identity.Definition));
     }
 
     private T? Optional<T>(Entity entity) where T : struct => world.Has<T>(entity) ? world.Get<T>(entity) : null;

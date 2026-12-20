@@ -3,6 +3,7 @@ using SD2.Core.Identity;
 using SD2.Core.Numerics;
 using SD2.Core.Random;
 using SD2.Core.Time;
+using SD2.Rules;
 
 namespace SD2.Simulation;
 
@@ -18,11 +19,12 @@ public sealed class SimulationMatch : IDisposable
     private PendingEcho[] pending = [];
     private bool disposed, faulted, stepping;
 
-    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond)
+    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond, RulesPackage? rules = null)
     {
         this.world = world;
         this.seed = seed;
         this.ticksPerSecond = ticksPerSecond;
+        Rules = rules;
         random = new(seed, MarkerRandomStream);
         CurrentFrame = Capture(Tick.Zero);
     }
@@ -36,16 +38,36 @@ public sealed class SimulationMatch : IDisposable
         ArgumentNullException.ThrowIfNull(initial);
         var rows = initial.ToArray();
         foreach (var row in rows)
+        {
+            if (!row.Spec.Definition.IsNone)
+                throw new ArgumentException("Definition references require a Rules-bound match.", nameof(initial));
             if (row.Spec.Motion is { } m)
             {
                 _ = new RateAccumulator(ticksPerSecond, m.RemainderX);
                 _ = new RateAccumulator(ticksPerSecond, m.RemainderY);
             }
+        }
 
         var world = SimulationWorld.Restore(rows, nextEntityId);
         try { return new(world, seed, ticksPerSecond); }
         catch { world.Dispose(); throw; }
     }
+
+    /// <summary>Bind the immutable effective rules before constructing S0. Only
+    /// validated definition-derived entities enter this match. The legacy sample
+    /// marker commands are intentionally disabled here until 02.2.</summary>
+    public static SimulationMatch StartFromRules(ulong seed, RulesPackage rules,
+        IEnumerable<DefinitionSpawn> roots, int ticksPerSecond = RateAccumulator.DefaultTicksPerSecond)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ticksPerSecond);
+        var rows = DefinitionBootstrap.Plan(rules, roots);
+        var world = SimulationWorld.Restore(rows, checked((ulong)rows.Length + 1));
+        try { return new(world, seed, ticksPerSecond, rules); }
+        catch { world.Dispose(); throw; }
+    }
+
+    public RulesPackage? Rules { get; }
 
     // Last complete boundary is always available as a detached diagnostic snapshot,
     // even after an unexpected internal failure or disposal.
@@ -111,7 +133,7 @@ public sealed class SimulationMatch : IDisposable
         {
             if (item.Sequence <= previous) return BatchError.InvalidSequence;
             previous = item.Sequence;
-            if (item.Command is not (DeployMarkerCommand or RemoveMarkerCommand))
+            if (Rules is not null || item.Command is not (DeployMarkerCommand or RemoveMarkerCommand))
                 return BatchError.UnsupportedCommand;
         }
         return BatchError.None;
@@ -180,7 +202,7 @@ public sealed class SimulationMatch : IDisposable
     private SimulationFrame Capture(Tick tick) =>
         new(tick, ticksPerSecond, seed, world.NextEntityId,
             new(MarkerRandomStream, random.State, random.Increment),
-            [.. pending], world.Snapshot());
+            [.. pending], world.Snapshot(), Rules?.RulesHash);
 
     public void Dispose()
     {

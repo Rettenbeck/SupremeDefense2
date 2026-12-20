@@ -1,0 +1,11 @@
+{
+  "entities": {
+    "core:fixture_agent": {
+      "components": { "core:motion": { "velocityX": "2.500000" } }
+    },
+    "core:fixture_tower": {
+      "children": ["core:fixture_weapon", "core:fixture_weapon"]
+    },
+    "core:fixture_unused": null
+  }
+}

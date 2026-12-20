@@ -16,6 +16,8 @@ public static class CanonicalState
 {
     public const uint SchemaVersion = 1;
     public const string SimulationCompatibilityId = "sd2.foundation.tick.v1";
+    public const uint RulesSchemaVersion = 2;
+    public const string RulesCompatibilityId = "sd2.rules.tick.v2";
 
     public static string Hash(SimulationFrame frame)
     {
@@ -55,8 +57,10 @@ public static class CanonicalState
     private static void Walk(SimulationFrame frame, Encoder e)
     {
         e.Text("domain", "SD2.STATE");
-        e.U32("schema", SchemaVersion);
-        e.Text("simulationCompatibilityId", SimulationCompatibilityId);
+        bool rulesBound = frame.RulesHash is not null;
+        e.U32("schema", rulesBound ? RulesSchemaVersion : SchemaVersion);
+        e.Text("simulationCompatibilityId", rulesBound ? RulesCompatibilityId : SimulationCompatibilityId);
+        if (rulesBound) e.Text("rulesHash", frame.RulesHash!);
         e.Text("rngAlgorithm", Pcg32.AlgorithmId);
         e.U64("tick", frame.Tick.Value);
         e.I32("ticksPerSecond", frame.TicksPerSecond);
@@ -90,6 +94,7 @@ public static class CanonicalState
             // and explicit field order; no padding, native handle or reflection order.
             uint components = 1; // identity kind
             if (s.Attribution is not null) components++;
+            if (!s.Definition.IsNone) components++;
             if (s.Motion is not null) components++;
             if (s.Ownership != Ownership.Neutral) components++;
             if (!s.Parent.IsNone) components++;
@@ -104,6 +109,11 @@ public static class CanonicalState
                 e.U64("source", a.Source.Value);
                 e.U64("owner", a.Owner.Value);
                 e.U64("team", a.Team.Value);
+            }
+            if (!s.Definition.IsNone)
+            {
+                e.Component("sd2.definition");
+                e.Text("id", s.Definition.ToString());
             }
             e.Component("sd2.kind");
             e.I32("value", (int)s.Kind);

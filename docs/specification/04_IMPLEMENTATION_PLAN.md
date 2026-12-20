@@ -10,7 +10,7 @@ Notation: jedes Gate ist geplanter Nachweis, kein bereits bestandener Produktion
 | 01.1 / v0.1.0 (geliefert) | produktive Solution, Core, Headless CLI, Unit-Testprojekt, Scripts/locked dependencies; EntityId/Tick/Fixed6/Vec2/RateAccumulator/PCG32; Architektur-Checks | F01–F06 |
 | 01.2 / v0.1.1 (geliefert) | SD2.Simulation mit Arch; World-Factory/dispose, stable allocator/registry, typed components und Parent/Ownership/Target/Attribution, lifecycle/deferred mutations/queries; Headless-Szenario | F07–F11 |
 | 01.3 / v0.1.2 (geliefert) | fester Single-writer Tick, sample marker/movement system, init/tick state, kanonischer Test-Batch + typed rejection, resource-free sample action, immutable read model/canonical hash | F12–F16 |
-| 01.4 / v0.1.3 (lokal geliefert, Nutzerabnahme offen) | Repeatability/Isolation, separate Prozess-/Build-Konfiguration, Hash-Diff, Stress 10k simple Agents, automatisierte Regression und Nutzer-Headless-Run; Phase-01 Review | F17–F20 |
+| 01.4 / v0.1.3 (geliefert, Nutzerabnahme bestätigt) | Repeatability/Isolation, separate Prozess-/Build-Konfiguration, Hash-Diff, Stress 10k simple Agents, automatisierte Regression und Nutzer-Headless-Run; Phase-01 Review | F17–F20 |
 
 ### Phase 01: konkrete Tests
 | Gate | Nachweis (MUSS) | Req |
@@ -41,7 +41,7 @@ F01 test framework decision: xUnit as initial candidate after locked restore/lic
 ## Phase 02 – Rules, Commands, Persistence (v0.2.x)
 | Teil | Inhalt | Kernprüfung |
 |---|---|---|
-| 02.1 | embedded defaults + export, strict JSON merge/schema/registry/hash; tiny representative fixture (not final faction content) | export and re-import hash equals, 2 ordered patches, invalid/ref/duplicate/overflow rejected |
+| 02.1 / v0.2.0 (lokal geliefert, Nutzerabnahme offen) | embedded defaults + export, strict JSON merge/schema/registry/hash; tiny representative fixture (not final faction content) | export and re-import hash equals, 2 ordered patches, invalid/ref/duplicate/overflow rejected |
 | 02.2 | local Session and typed command pipeline, permission/cost/planning, immutable data and core mechanisms needed by test fixture | same inputs offline/replay, participant/player separate, reject no partial mutations, pause at boundary |
 | 02.3 | complete snapshot + restore + state hash via registered codecs, atomic file staging and extraction | initial 600 ticks, restore at 217, compare subsequent tick hashes; unsupported/missing mods, corrupt input leave prior world unaffected |
 | 02.4 | canonical replay log (full start snapshot/batches, save-start replay, debug export), schema/strict validation/tests | replay in fresh process matches each tick; Rules extracted independent of execution; replay and snapshot JSON human-readable |
@@ -82,3 +82,5 @@ Project may reorder substeps after user feedback; not freeze content or target d
 **Stand v0.1.2:** v0.1.1 Windows-CLI-Wertausgabe vom Nutzer exakt bestätigt. F12–F16 implementiert und auf Linux in Debug/Release geprüft ([Bericht 01.3](../development/implementation/PHASE_013_SIMULATION.md)); v0.1.2 Windows offen. Nächste 01.4/F17–F20; volle Cross-Process-Hashkette und Lastmessung nicht vorgezogen.
 
 **Stand v0.1.3:** v0.1.2 CLI-Ausgaben inkl. Hashes unter Windows durch Nutzer vollständig bestätigt. F17–F20 Linux-/lokale Gates geprüft; F18/F20 Nutzer-Windows-Praxistest des neuen Pakets angefragt, keine Garantie für weitere Plattformen. [01.4](../development/implementation/PHASE_014_VALIDATION.md). Nächster Schritt 02.1 nach Nutzerfreigabe. Kein neues Gameplay/Rules/Persistence in 01.4.
+
+**Stand v0.2.0:** F18/F20 Nutzer-Windows-Abnahme v0.1.3 bestätigt; 02.1 lokale R01–R06 mit produktivem Rules-Loader, ECS-Bootstrap und StateHash v2. [02.1](../development/implementation/PHASE_021_RULES.md). 02.2 erst nach Nutzerabnahme. Keine Persistenz, Session oder Mod-Aktivierung vorgezogen.

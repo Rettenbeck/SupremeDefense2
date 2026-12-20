@@ -17,9 +17,10 @@ public static class Program
     {
         if (args is ["--help"] or ["-h"])
         {
-            output.WriteLine("Supreme Defense 2 - Foundation (01.4)");
+            output.WriteLine("Supreme Defense 2 - Rules Foundation (02.1)");
             output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --chain [--seed <uint64>] [--reverse] | --verify | --bench [--json] [--reverse] | --validate | --help | --version]");
-            output.WriteLine("Deterministic numeric, ECS, fixed-tick, hash-chain and synthetic load diagnostics, not a playable game.");
+            output.WriteLine("Rules: --rules-demo | --rules-check [--base file] [--patch file]... | --rules-export <new-file> [--base file] [--patch file]... | --rules-schema <new-file> | --rules-run <definition-id> [--base file] [--patch file]...");
+            output.WriteLine("Deterministic technical diagnostics, not a playable game.");
             return 0;
         }
 
@@ -28,6 +29,9 @@ public static class Program
             output.WriteLine(typeof(Program).Assembly.GetName().Version!.ToString(3));
             return 0;
         }
+
+        if (args.Length != 0 && args[0].StartsWith("--rules-", StringComparison.Ordinal))
+            return RulesCli.Run(args, output, error);
 
         if (args is ["--verify"] or ["--validate"])
         {

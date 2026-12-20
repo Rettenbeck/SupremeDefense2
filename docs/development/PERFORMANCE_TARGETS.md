@@ -27,3 +27,5 @@ Baseline Hardware: OS, CPU, RAM, GPU, Treiber/.NET/Godot-/Engine-Version, Build-
 ## Produktiver Foundation-Step 01.4
 
 [Messbericht und Rohsamples](implementation/PHASE_014_VALIDATION.md): 1k/10k bewegte generische Agents plus 7–9 relationale Entities, echte Commands/Movement/Frame/Hash. 3×300 Samples nach je 90 Warmup, Release Linux x64; 10k vor/nach Streaming-Hash p50 8,54/5,78ms, p95 17,60/11,53ms, p99 28,46/15,10ms; 6,08/1,90 MB managed Thread-Allokationen je Tick. 0/900 optimierte 10k-Messwerte >33,33ms, 1k weiterhin ein Ausreißer. Keine Garantie, keine 4096² Navigation oder Kampf; Restallokationen, größere Replays, realistische Query-/Combat-/Terrainlast und Nutzerhardware später. Kein vorgeschriebener FPS/TPS-Grenzwert.
+
+**Nutzer-Windows v0.1.3:** 1k p50/p95/p99 0,836/2,252/2,800 ms; 10k 4,077/5,649/6,023 ms (max 6,272 ms, 1,90 MB/Tick, Peak WS 81,8 MiB). [Originalmessung](../../experiments/results/PHASE-014/windows-user-output.txt). Synthetische Fixture, keine integrierte 4096²/10k-Gegner/8-Teilnehmer-Garantie.

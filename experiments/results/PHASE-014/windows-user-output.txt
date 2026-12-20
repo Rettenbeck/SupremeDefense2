@@ -1,0 +1,33 @@
+Von Projektinhaber gemeldete Windows-Konsolenausgabe; Hardware und OS-Version unbekannt, ein Durchlauf (300 Mess-Ticks pro Fall), keine eigene KI-Windows-Ausführung. 20.12.2026.
+Supreme Defense 2 - Foundation Validation (01.4)
+hashes_compared=601
+insertion_order=forward_vs_reverse,identical
+seed_42_chain_sha256=149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff
+seed_99_chain_sha256=0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b
+different_seed=all_boundaries_differ
+independent_oracle=ok
+first_divergent_tick=31
+field_diff=entities[74].sd2.position.x.raw:101033334->101033335
+SD2_VERIFY_PASS
+Supreme Defense 2 - Foundation Benchmark (01.4)
+Synthetic movement + typed commands + full immutable frame + SHA256 per tick.
+90 warmup ticks; 300 measured ticks; seed=42; target_tick_budget_ms=33.333
+agents=1000 base_entities=1007 peak_entities=1009
+step_ms: p50=0.836 p95=2.252 p99=2.800 max=22.494 mean=1.431
+allocated_bytes_per_tick=207306 gc=14/14/14
+working_set_mib_before=47.6 after=49.7 process_peak=49.7
+sample_loop_cpu_ms=625.0 elapsed_ms=430.0
+chain_sha256=2381306a8dac6743d670851dc9876d658ae1fbe57456a7a4956d34ddbe4f6a0a
+final_state_hash=19c1c7865348533291655698c260f64845e25b99cfec6617df3f5f2cf7951695
+independent_oracle=ok
+agents=10000 base_entities=10007 peak_entities=10009
+step_ms: p50=4.077 p95=5.649 p99=6.023 max=6.272 mean=4.284
+allocated_bytes_per_tick=1901503 gc=104/83/83
+working_set_mib_before=62.3 after=65.5 process_peak=81.8
+sample_loop_cpu_ms=1484.4 elapsed_ms=1285.6
+chain_sha256=6bd4dbe4a34bbd23dae469a60dcd6d2586af0abf8c6b272d4e0087f6b5969590
+final_state_hash=1d10fdfbff069aa56d63ceb7baa80a452b617ded4951a0e3c1be059c8436e4f0
+independent_oracle=ok
+SD2_BENCH_PASS
+SD2_PHASE01_PASS
+Exit code: 0

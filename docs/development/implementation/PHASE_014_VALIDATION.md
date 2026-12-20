@@ -209,3 +209,7 @@ chain goldens agree, SD2_PHASE01_PASS und Exit 0; `--verify`, `--chain` Seeds
 weitere Evidenz gegen pauschale Echtzeitgarantie. Windows-Ausführung vom
 Nutzer zu bestätigen. Linux-Paket als Testbeleg, primäre Auslieferung
 Windows. [Manifeste, Prüfsummen und Smoke-Evidenz](../../../experiments/results/PHASE-014/headless-package-results.json).
+
+## Nutzer-Windows-Abnahme (20.12.2026)
+
+**Windows-Rückmeldung 20.12.2026:** Nutzer bestätigte v0.1.3 alle gemeldeten Hashes und Exit 0; 601 Hashes, unabhängige Oracles, SD2_PHASE01_PASS. 1k p50/p95/p99 0,836/2,252/2,800 ms, max 22,494 ms; 10k 4,077/5,649/6,023 ms, max 6,272 ms, 1.901.503 Bytes/Tick, Peak Working Set 81,8 MiB. Synthetische Messung auf Nutzer-PC, Hardware nicht spezifiziert. Nutzer gab Phase 02.1 frei. [Originalausgabe](../../../experiments/results/PHASE-014/windows-user-output.txt). F18/F20 praktisch bestätigt, keine vollständige Plattformmatrix.

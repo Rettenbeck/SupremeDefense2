@@ -145,7 +145,7 @@ internal static class Archive
             if(win){using var pe=new PEReader(file);Check(pe.PEHeaders.CoffHeader.Machine==Machine.Amd64&&pe.PEHeaders.PEHeader?.Magic==PEMagic.PE32Plus,"headless not PE x64");}
             else {Span<byte> h=stackalloc byte[20];file.ReadExactly(h);Check(h[0]==0x7f&&h[1]=='E'&&h[2]=='L'&&h[3]=='F'&&h[4]==2&&h[5]==1&&h[18]==62&&h[19]==0,"headless not ELF x64");}
         }
-        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Simulation.dll","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
+        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Simulation.dll","SD2.Rules.dll","RulesExamples/patch-a.json","RulesExamples/patch-b.json","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
             win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so",
             "LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/dotnet/LICENSE.TXT",
             "LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})

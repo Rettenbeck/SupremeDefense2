@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supreme Defense 2 Rules v1 (Foundation)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "entities"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "entities": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 4096,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/entity" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "maxLength": 96, "pattern": "^[a-z][a-z0-9_.-]*:[a-z][a-z0-9_.-]*$" },
+    "fixed6": { "type": "string", "pattern": "^-?[0-9]+(\\.[0-9]{1,6})?$" },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["components", "children"],
+      "properties": {
+        "children": {
+          "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/id" }
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["core:kind"],
+          "dependentRequired": { "core:motion": ["core:position"] },
+          "properties": {
+            "core:kind": {
+              "type": "object", "additionalProperties": false, "required": ["value"],
+              "properties": { "value": { "enum": ["generic", "player", "team", "tower", "weapon", "projectile", "marker"] } }
+            },
+            "core:position": {
+              "type": "object", "additionalProperties": false, "required": ["x", "y"],
+              "properties": { "x": { "$ref": "#/$defs/fixed6" }, "y": { "$ref": "#/$defs/fixed6" } }
+            },
+            "core:motion": {
+              "type": "object", "additionalProperties": false, "required": ["velocityX", "velocityY"],
+              "properties": { "velocityX": { "$ref": "#/$defs/fixed6" }, "velocityY": { "$ref": "#/$defs/fixed6" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

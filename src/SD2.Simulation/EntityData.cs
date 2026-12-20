@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 using SD2.Core.Identity;
 using SD2.Core.Numerics;
+using SD2.Rules;
 
 namespace SD2.Simulation;
 
@@ -32,7 +33,8 @@ public readonly record struct EntitySpec(
     EntityId Target = default,
     SourceSnapshot? Attribution = null,
     Vec2? Position = null,
-    MotionState? Motion = null);
+    MotionState? Motion = null,
+    DefinitionId Definition = default);
 
 public readonly record struct EntityState(EntityId Id, EntitySpec Spec);
 

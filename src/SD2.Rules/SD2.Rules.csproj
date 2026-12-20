@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+    <EmbeddedResource Include="Content/default-rules.json" LogicalName="SD2.Rules.Default" />
+    <EmbeddedResource Include="Content/rules.schema.json" LogicalName="SD2.Rules.Schema" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 10.0.16)
+  Discovering: SD2.Tests
+  Discovered:  SD2.Tests
+  Starting:    SD2.Tests
+  Finished:    SD2.Tests (ID = 'f5791d79eb317356bf10badd8dba3f889beea8a3d6e6cc73c1f7f3caf4b00c39')
+=== TEST EXECUTION SUMMARY ===
+   SD2.Tests  Total: 164, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 3.520s

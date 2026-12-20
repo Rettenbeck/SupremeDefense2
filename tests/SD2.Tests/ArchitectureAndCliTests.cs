@@ -22,10 +22,17 @@ public sealed class ArchitectureAndCliTests
         Assert.Empty(core.Descendants("PackageReference"));
         Assert.Empty(core.Descendants("ProjectReference"));
         var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
-        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
             headless.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
         var simulation = XDocument.Load(Path.Combine(root, "src/SD2.Simulation/SD2.Simulation.csproj"));
-        Assert.Equal("../SD2.Core/SD2.Core.csproj", Assert.Single(simulation.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj" },
+            simulation.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
+        var rules = XDocument.Load(Path.Combine(root, "src/SD2.Rules/SD2.Rules.csproj"));
+        Assert.Empty(rules.Descendants("PackageReference"));
+        Assert.Equal("../SD2.Core/SD2.Core.csproj", Assert.Single(rules.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.DoesNotContain(typeof(SD2.Rules.RulesPackage).Assembly.GetReferencedAssemblies(),
+            r => r.Name!.StartsWith("Arch", StringComparison.Ordinal) || r.Name!.StartsWith("Godot", StringComparison.Ordinal) ||
+                 r.Name!.StartsWith("SD2.Simulation", StringComparison.Ordinal));
         var archPackage = Assert.Single(simulation.Descendants("PackageReference"));
         Assert.Equal("Arch", archPackage.Attribute("Include")?.Value);
         Assert.Equal("[3.2.0]", archPackage.Attribute("Version")?.Value);

@@ -2,5 +2,6 @@
   <ItemGroup>
     <PackageReference Include="Arch" Version="[3.2.0]" />
     <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+    <ProjectReference Include="../SD2.Rules/SD2.Rules.csproj" />
   </ItemGroup>
 </Project>

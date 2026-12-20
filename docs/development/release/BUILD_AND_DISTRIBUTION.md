@@ -60,3 +60,5 @@ Der Archive-Validator prüft zusätzlich PE/ELF x64, Core/Headless-Assemblies un
 **v0.1.2 / 01.3:** gleicher Headless-Releasepfad mit Version v0.1.2; Run Demo.cmd startet `--sim`, erwartet SD2_SIM_PASS und Exit 0. Alternativ `--sim --seed 99`, alte `--ecs` und `--demo` unverändert. Kein neuer Runtime-Package-Graph. Nutzer bestätigte v0.1.1 Windows-CLI, v0.1.2 Windows separat.
 
 **v0.1.3 / 01.4:** gleicher Headless-Releasepfad; Run Demo.cmd startet `--validate` (Verify + 1k/10k Benchmark). Erwartete Marker SD2_VERIFY_PASS, SD2_BENCH_PASS, SD2_PHASE01_PASS und Exit 0. SHA-256-Ketten fix, Laufzeiten/GC/Working Set nicht. `--verify`, `--chain [--seed 99] [--reverse]`, `--bench [--json] [--reverse]`; ältere Demos unverändert. Keine neuen NuGet-Abhängigkeiten; v0.1.2 Windows vom Nutzer exakt bestätigt, v0.1.3 offen.
+
+**v0.2.0 / 02.1:** Run Demo.cmd startet --rules-demo, erwartet SD2_RULES_PASS/Exit 0. Produktionspaket enthält SD2.Rules.dll und RulesExamples/patch-a.json, patch-b.json; Defaults/Schema/Samplepatches eingebettet, exportierbar; alte --validate usw. verfügbar. Keine neuen NuGet-Pakete. [02.1](../implementation/PHASE_021_RULES.md).

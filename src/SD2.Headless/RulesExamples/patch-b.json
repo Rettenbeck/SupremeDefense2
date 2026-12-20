@@ -1,0 +1,14 @@
+{
+  "entities": {
+    "core:fixture_agent": {
+      "components": { "core:motion": { "velocityX": "3.25" } }
+    },
+    "core:fixture_tower": {
+      "children": ["core:fixture_weapon", "lab:secondary_weapon"]
+    },
+    "lab:secondary_weapon": {
+      "components": { "core:kind": { "value": "weapon" } },
+      "children": []
+    }
+  }
+}

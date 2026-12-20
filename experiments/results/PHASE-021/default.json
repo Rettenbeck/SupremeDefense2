@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "core:fixture_agent": {
+      "children": [],
+      "components": {
+        "core:kind": {
+          "value": "generic"
+        },
+        "core:motion": {
+          "velocityX": "1.000001",
+          "velocityY": "-1.000001"
+        },
+        "core:position": {
+          "x": "100",
+          "y": "200"
+        }
+      }
+    },
+    "core:fixture_tower": {
+      "children": [
+        "core:fixture_weapon"
+      ],
+      "components": {
+        "core:kind": {
+          "value": "tower"
+        },
+        "core:position": {
+          "x": "10",
+          "y": "20"
+        }
+      }
+    },
+    "core:fixture_unused": {
+      "children": [],
+      "components": {
+        "core:kind": {
+          "value": "generic"
+        }
+      }
+    },
+    "core:fixture_weapon": {
+      "children": [],
+      "components": {
+        "core:kind": {
+          "value": "weapon"
+        }
+      }
+    },
+    "core:player": {
+      "children": [],
+      "components": {
+        "core:kind": {
+          "value": "player"
+        }
+      }
+    },
+    "core:team": {
+      "children": [],
+      "components": {
+        "core:kind": {
+          "value": "team"
+        }
+      }
+    }
+  },
+  "id": "core:standard",
+  "schemaVersion": 1
+}

@@ -56,6 +56,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D046: 01.4 vollständige Hashketten, Streaming-Hash und Last-Baseline | V | Nutzer bestätigt Windows v0.1.2. Unverändertes kanonisches v1-Format in 16 KiB Blöcken hashen, Dump ohne Bytepuffer, vollständig immutable Frames beibehalten; 1k/10k Bewegung + Relations-Fixture mit realem Step, unabhängige Oracle-Ketten. Kein Performanceversprechen, Restallokationen und reale Gameplay-/Windows-/Threadmessung offen. | REQ-SIM-001–006, REQ-PERF-001–002, REQ-TEST-001–002 |
 
+| D047: 02.1 Rules-Format/Registry und State-Identity | V | Embedded defaults/schema, strict typed JSON, explicit ordered merge mit protected root id/schemaVersion, immutable RulesPackage und Normalisierung; DefinitionBootstrap in produktiver World, DefinitionId erhalten, Rules-StateHash schema 2 (legacy 1 unverändert). Nur Fixture-Typen und Schutzlimits; keine public Mod API, Migration oder Gameplay-Festlegung. Nutzer v0.1.3 Windows-Hashes und Bench bestätigt. | REQ-RULE-001–004, REQ-ECS-001–005, REQ-SIM-004/005, REQ-TEST-001/002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.
