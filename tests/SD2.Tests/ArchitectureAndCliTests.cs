@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: Apache-2.0
+using System.Globalization;
+using System.Xml.Linq;
+using SD2.Core.Numerics;
+
+namespace SD2.Tests;
+
+public sealed class ArchitectureAndCliTests
+{
+    [Fact]
+    public void CoreHasOnlyFrameworkDependenciesAndIsolatedProject()
+    {
+        string[] dependencies = typeof(Fixed6).Assembly.GetReferencedAssemblies()
+            .Select(reference => reference.Name!).ToArray();
+        Assert.All(dependencies, name =>
+        {
+            Assert.True(name.StartsWith("System.", StringComparison.Ordinal) || name is "System" or "netstandard" or "mscorlib", name);
+            Assert.False(name.StartsWith("System.Net", StringComparison.Ordinal), name);
+        });
+        var root = FindRoot();
+        var core = XDocument.Load(Path.Combine(root, "src/SD2.Core/SD2.Core.csproj"));
+        Assert.Empty(core.Descendants("PackageReference"));
+        Assert.Empty(core.Descendants("ProjectReference"));
+        var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
+        Assert.Equal("../SD2.Core/SD2.Core.csproj", Assert.Single(headless.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.Empty(headless.Descendants("PackageReference"));
+        var solution = File.ReadAllText(Path.Combine(root, "SupremeDefense2.sln"));
+        Assert.DoesNotContain("experiments", solution, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Godot", solution, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void DemoProducesRepeatableGoldenOutputUnderDifferentCultures()
+    {
+        var first = Invoke("--demo");
+        var old = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+            Assert.Equal(first, Invoke("--demo"));
+        }
+        finally { CultureInfo.CurrentCulture = old; }
+        Assert.Equal(0, first.Exit);
+        Assert.Empty(first.Error);
+        Assert.Contains("ticks=30", first.Output);
+        Assert.Contains("energy_100_per_second=100", first.Output);
+        Assert.Contains("fractional_1.000001_per_second=1.000001", first.Output);
+        Assert.Contains("negative_rate=-1.000001", first.Output);
+        Assert.Contains("grid_cells=16777216", first.Output);
+        Assert.Contains("pcg_vector=a15c02b7 7b47f409 ba1d3330 83d2f293 bfa4784b cbed606e", first.Output);
+        Assert.Contains("pcg_restore=ok", first.Output);
+        Assert.EndsWith("SD2_FOUNDATION_PASS" + Environment.NewLine, first.Output);
+        Assert.Equal(first, Invoke());
+    }
+
+    [Fact]
+    public void AlternateSeedIsRepeatableAndChangesVector()
+    {
+        var a = Invoke("--demo", "--seed", "99");
+        Assert.Equal(a, Invoke("--demo", "--seed", "99"));
+        Assert.Equal(0, a.Exit);
+        Assert.NotEqual(Invoke("--demo").Output, a.Output);
+        Assert.Contains("pcg_seed=99", a.Output);
+    }
+
+    [Fact]
+    public void VersionHelpAndInvalidInputHaveExplicitExitStatus()
+    {
+        var help = Invoke("--help");
+        Assert.Equal(0, help.Exit);
+        Assert.Contains("Usage:", help.Output);
+        var version = Invoke("--version");
+        Assert.Equal(0, version.Exit);
+        Assert.Equal(File.ReadAllText(Path.Combine(FindRoot(), "VERSION")).Trim(), version.Output.Trim());
+        foreach (string[] args in new string[][] { ["foo"], ["--demo", "--seed", "-1"], ["--demo", "--seed", "18446744073709551616"], ["--demo", "--seed", "1 "] })
+        {
+            var failure = Invoke(args);
+            Assert.Equal(2, failure.Exit);
+            Assert.NotEmpty(failure.Error);
+            Assert.DoesNotContain("SD2_FOUNDATION_PASS", failure.Output);
+        }
+    }
+
+    private static (int Exit, string Output, string Error) Invoke(params string[] args)
+    {
+        using var output = new StringWriter(CultureInfo.InvariantCulture);
+        using var error = new StringWriter(CultureInfo.InvariantCulture);
+        int exit = Headless.Program.Run(args, output, error);
+        return (exit, output.ToString(), error.ToString());
+    }
+
+    private static string FindRoot()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
+            if (File.Exists(Path.Combine(dir.FullName, "SupremeDefense2.sln")))
+                return dir.FullName;
+        throw new InvalidOperationException("Run the tests from a repository build.");
+    }
+}

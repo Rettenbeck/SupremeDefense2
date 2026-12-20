@@ -59,3 +59,5 @@ Startformat v1 Arbeitsvertrag:
 
 ## 6. Beispiel für Lebensdauer (Fixture 01)
 Player #1, Team #2, Tower #3 owner #1, Weapon #4 Parent=#3, Projectile #5 sourceSnapshot=#4 ohne Parent; zweite Player-Entity #6. Transfer #3 → #6, #4 wirksamer Owner #6, Projectile #5 Attribution bleibt #1. Destroy #3: #3/#4 weg, #5 lebendig, Player #1/#6 lebendig, neue Entity #7; Save/Restore in 02 bewahrt nextId. Umgekehrte Insert-/Archetype-Reihenfolge bei identischen IDs/state (Test-only restore loader) muss denselben Hash ergeben. Negativfälle: Self-/Cycle-Parent, Versuch eines World-übergreifenden Handle-Zugriffs (keine öffentlichen Handles; reine IDs immer im Kontext der aktuellen World auflösen – gleichlautende numerische IDs tragen keine World-Identität), fehlendes live target, Duplicate IDs, fehlender/overflow allocator, unauthorisierte/ungültige Operation ohne Sideeffects.
+
+**01.1 umgesetzt:** Fixed6/Vec2/GridBounds, EntityId/Tick, RateAccumulator und PCG32 in SD2.Core. Details, Parser-Grammatik und API-Abgrenzung im [Implementierungsbericht](../development/implementation/PHASE_011_FOUNDATION.md); Allocator-/Lifecycle-/Tick-/Hashvertrag erst in 01.2/01.3.

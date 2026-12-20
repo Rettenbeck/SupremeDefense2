@@ -65,14 +65,19 @@ internal static class Program
             Archive.Check(Archive.FileDigest(Path.Combine(Root,f))==Archive.FileDigest(Path.Combine(payload,"LICENSES","SD2",f)),"project notice copy differs: "+f);
         Console.WriteLine("T09_PROJECT_NOTICE_PASS files=2");
     }
-    private static void AddNotices(string payload,string rid)
+    private static void AddDotnetNotices(string payload,string rid)
     {
-        string godot=Path.Combine(payload,"LICENSES","Godot"),dotnet=Path.Combine(payload,"LICENSES","dotnet");
-        foreach(var f in new[]{"LICENSE.txt","COPYRIGHT.txt","ORIGIN.md"})Notice(Path.Combine(Root,"licenses","Godot",f),Path.Combine(godot,f));
-        AddProjectNotices(payload);
+        string dotnet=Path.Combine(payload,"LICENSES","dotnet");
         var pack=Path.Combine(Cache(),"microsoft.netcore.app.runtime."+rid,Runtime);
         foreach(var f in new[]{"LICENSE.TXT","THIRD-PARTY-NOTICES.TXT"})Notice(Path.Combine(pack,f),Path.Combine(dotnet,f));
         File.WriteAllText(Path.Combine(dotnet,"ORIGIN.txt"),$"Microsoft.NETCore.App.Runtime.{rid} {Runtime}, exact upstream package notices.\nhttps://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.{rid}/{Runtime}\n");
+    }
+    private static void AddNotices(string payload,string rid)
+    {
+        string godot=Path.Combine(payload,"LICENSES","Godot");
+        foreach(var f in new[]{"LICENSE.txt","COPYRIGHT.txt","ORIGIN.md"})Notice(Path.Combine(Root,"licenses","Godot",f),Path.Combine(godot,f));
+        AddProjectNotices(payload);
+        AddDotnetNotices(payload,rid);
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
           Supreme Defense 2 – Rendering Lab (private technical test)
           Not the final game. Original SD2 program code is Apache-2.0; scope and license under LICENSES/SD2. No public release or Steam integration has been performed.
@@ -122,6 +127,46 @@ internal static class Program
         var m=Archive.Pack(payload,path,new(1,"rendering-lab",version,commit,rid,sdk,engine,Runtime,"private technical test; export+static validation only; platform runtime test separate",[]));
         Console.WriteLine($"T09_EXPORT_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
     }
+    private static async Task Headless(string rid,string outPath)
+    {
+        Archive.Check(rid is "win-x64" or "linux-x64","unsupported headless target");
+        var (version,commit)=await CleanRepo();string outDir=NewOutput(outPath);
+        string sdk=CheckedResult(await Run(Dotnet,["--version"],Root),"dotnet version");
+        Archive.Check(sdk==Sdk,"release SDK must be "+Sdk);
+        string payload=Path.Combine(outDir,"payload");
+        string project=Path.Combine(Root,"src","SD2.Headless","SD2.Headless.csproj");
+        async Task Step(string name,string[] args)
+        {
+            var r=await Run(Dotnet,args,Root);
+            File.WriteAllText(Path.Combine(outDir,name+".log"),"STDOUT\n"+r.Stdout+"\nSTDERR\n"+r.Stderr);
+            CheckedResult(r,name);Console.WriteLine("BUILD_PASS "+name);
+        }
+        await Step("restore",["restore",project,"-p:RuntimeIdentifier="+rid,"-p:SelfContained=true","--locked-mode","-m:1","/nodeReuse:false"]);
+        await Step("publish",["publish",project,"-c","Release","--no-restore","-p:RuntimeIdentifier="+rid,"-p:SelfContained=true",
+            "-p:DebugType=None","-p:DebugSymbols=false","-o",payload,"-m:1","/nodeReuse:false"]);
+        AddProjectNotices(payload);AddDotnetNotices(payload,rid);
+        File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
+          Supreme Defense 2 {version} - Foundation (01.1)
+          Private technical build, not a playable game or the Rendering Lab.
+          Platform {rid}, bundled .NET {Runtime}; no SDK or Godot required.
+          Extract the entire ZIP into one directory. Keep all files together.
+          Windows: double-click Run Demo.cmd (keeps the console open).
+          PowerShell in extracted directory: .\SD2.Headless.exe --demo
+          Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --demo
+          Expected last line: SD2_FOUNDATION_PASS with exit code 0.
+          Alternate seed: --demo --seed 99; --help for options.
+          This ZIP is unsigned. Windows launch needs user verification; no sandbox or security guarantee.
+          CODE LICENSE: Apache-2.0; scope and upstream notices in LICENSES.
+          Manifest SHA-256 integrity is not a signature.
+          """);
+        if(rid=="win-x64")File.WriteAllText(Path.Combine(payload,"Run Demo.cmd"),
+          "@echo off\r\nsetlocal\r\n\"%~dp0SD2.Headless.exe\" --demo\r\nset \"result=%errorlevel%\"\r\necho Exit code: %result%\r\npause\r\nexit /b %result%\r\n");
+        Archive.Check((await Git("status","--porcelain","--untracked-files=normal")).Length==0,"publish changed repo");
+        string path=Path.Combine(outDir,$"SupremeDefense2-Headless-v{version}-{rid}.zip");
+        var m=Archive.Pack(payload,path,new(1,"headless",version,commit,rid,sdk,"none",Runtime,"private foundation numeric demo; static validation; runtime separately tested",[]));
+        Console.WriteLine($"T09_HEADLESS_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
+    }
+
     private static async Task Source(string tag,string output)
     {
         var (version,commit)=await CleanRepo();Archive.Check(tag=="v"+version&&await Git("rev-list","-n","1",tag)==commit,"tag must match clean checkout");
@@ -142,7 +187,7 @@ internal static class Program
     private static void Audit(string path)
     {
         var packages=new Dictionary<(string,string),(string hash,SortedSet<string> files)>();
-        foreach(var file in Directory.GetFiles(Path.Combine(Root,"experiments"),"packages*.lock.json",SearchOption.AllDirectories)
+        foreach(var file in new[]{"experiments","src","tests"}.SelectMany(folder=>Directory.Exists(Path.Combine(Root,folder))?Directory.GetFiles(Path.Combine(Root,folder),"packages*.lock.json",SearchOption.AllDirectories):Array.Empty<string>())
             .Where(x=>!x.Split(Path.DirectorySeparatorChar).Any(y=>y is "obj" or "bin" or ".godot")))
         {
             using var j=JsonDocument.Parse(File.ReadAllText(file));
@@ -184,9 +229,10 @@ internal static class Program
             else if(args is ["verify",var path])
             {var m=Archive.Verify(path);Console.WriteLine($"T09_VERIFY_PASS kind={m.Kind} target={m.Target} files={m.Files.Length} sha256={Archive.FileDigest(path)}");}
             else if(args is ["export",var rid,var godot,var dir])await Export(rid,godot,dir);
+            else if(args is ["headless",var target,var directory])await Headless(target,directory);
             else if(args is ["source",var tag,var dir2])await Source(tag,dir2);
             else if(args is ["audit",var report])Audit(Path.GetFullPath(report));
-            else throw new ArgumentException("commands: selftest <new-dir> | verify <zip> | export <win-x64|linux-x64> <Godot-exe> <new-dir> | source <version-tag> <new-dir> | audit <json-path>");
+            else throw new ArgumentException("commands: selftest <new-dir> | verify <zip> | export <win-x64|linux-x64> <Godot-exe> <new-dir> | headless <win-x64|linux-x64> <new-dir> | source <version-tag> <new-dir> | audit <json-path>");
             return 0;
         }catch(Exception e){Console.Error.WriteLine(e);return 1;}
     }

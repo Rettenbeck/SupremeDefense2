@@ -16,3 +16,5 @@ T08 Harness liefert strukturierte Prozessreports, Exit-Code, Timeouts, erwartete
 Update T09: Release-Tool und gepinnte Presets vorhanden ([Build-Anleitung](release/BUILD_AND_DISTRIBUTION.md)); Windows-Cross-Export und Linux-Release-Smoke ausgeführt. Als CI-Schritt nach Regression: sauberer Checkout, locked RID restore, Release-Presets, ZIP-Verify, Artefakte pro Target, Headless-Run auf passender Plattform, manueller Windows-GUI-Gate, optional signierte Veröffentlichung erst nach Lizenzentscheidung. CI nicht eingerichtet.
 
 Stand 00.4: v0.0.5 Windows-Start vom Nutzer bestätigt. Production-Solution und Tests ab 01.1, xUnit Kandidat; [Engineering](../specification/06_ENGINEERING.md). Kein realer CI-Runner eingerichtet.
+
+**01.1:** Root-Solution/locked restore/Debug+Release und native xUnit XML-Reports vorhanden, erste produktive Testmatrix. MTP dotnet test in Sandbox IPC-blockiert, alternative native Runner verifiziert; Windows/CI weiterhin offen.

@@ -32,3 +32,5 @@ Alle vier sind OSI-anerkannte Open-Source-Lizenzen. Kommerzielle Nutzung ist mö
 ## Befund T09
 
 16 gelockte NuGet-Pakete im gesamten Experimentrepo, nicht notwendigerweise im Export. Arch/Arch.LowLevel/ZeroAllocJobScheduler: Apache-2.0; GodotSharp(-Editor), Godot.SourceGenerators, CommunityToolkit.HighPerformance, Microsoft.Extensions.ObjectPool, Flecs.NET-Pakete, Friflo.Engine.ECS: MIT gemäß Paketmetadaten. Collections.Pooled enthält LICENSE.txt (MIT). Drei transitive Friflo.Json-Pakete deklarieren LGPL-3.0-only; nur vergleichende Probe T02, keine geplante Produktionsabhängigkeit. Rendering Lab exportiert nur sein Model und Godot/.NET, nicht ECS-Vergleichsprobes. Source-ZIP enthält Referenzen/Lockfiles, nicht heruntergeladene NuGet-Archive. Upstream-Herkunft und Pflichten verteilter Binärdateien vor öffentlichem Release separat vollständig prüfen.
+
+**01.1:** T09-Inventar erweitert auf src/tests; [33 Pakete](../../../experiments/results/PHASE-011/dependency-audit.json), 17 zusätzliche Testabhängigkeiten xUnit/Microsoft MIT/Apache-2.0 laut NuGet-Metadaten. Nicht mitgeliefert im Headless-Binary; keine vollständige Compliance-Freigabe.

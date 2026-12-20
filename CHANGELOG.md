@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.0 – 2026-12-20
+
+- Phase 01.1: erster produktiver C#-Core und Headless CLI. Fixed6, Vec2/GridBounds, EntityId/Tick, RateAccumulator, PCG32 mit expliziter numerischer/Rest-/Stream-Semantik.
+- Klassische Root-Solution, scoped production props, xUnit v3 4.0.4 (native Runner), portable/RID Lockfiles, PowerShell-Wrapper. 73/73 Tests je Debug/Release, 42/42 historische Regression. MTP CLI in Sandbox IPC-beschränkt.
+- Headless Self-contained Packaging mit Runtime-/Notice-/Binary-Prüfung, separater Source-ZIP. Keine neue Rendering-Demo, keine World oder Gameplay.
+- Nächster Schritt 01.2 ECS und Lifecycle F07–F11.
+
 ## v0.0.6 – 2026-12-19
 
 - Phase 00.4: technische Spezifikation aus T01–T09, Modul-/Dependencygraph, Entity-/Lifecycle-/Tick-/Command-/Hashverträge, Subsystemgrenzen und priorisierte Phase-01-Gates F01–F20. Alle 119 Anforderungs-IDs zugeordnet.

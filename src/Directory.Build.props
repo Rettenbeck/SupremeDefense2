@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="../build/Production.props" />
+  <!-- Self-contained RID restore graphs must not overwrite portable lockfiles. -->
+  <PropertyGroup Condition="'$(SelfContained)' == 'true' and '$(RuntimeIdentifier)' != ''">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+</Project>

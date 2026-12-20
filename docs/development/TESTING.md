@@ -26,3 +26,5 @@ Prüfungen werden erst mit den entsprechenden Features aktiviert; offene Details
 T09 ergänzt Package-/Manifest-Negativtests (fünf manipulierte Archive abgelehnt), echte Exporte mit Log- und Payload-Checks, Linux-Release-Smoke und sauber getaggten Source-Clone. 42/42 T08 Release-Regression. [T09](evaluation/T09_BUILD_DISTRIBUTION.md).
 
 **00.4:** Neue [Akzeptanzkriterien F01–F20](../specification/04_IMPLEMENTATION_PLAN.md) für produktive Foundation. Noch kein Produktionscode. v0.0.5 Windows-Paket vom Nutzer erfolgreich gestartet; vollständige Windows-Automation weiterhin offen.
+
+**v0.1.0:** Produktivsuite 73 Fälle per xUnit v3 Native Runner, Debug und Release je 73/73. 42/42 bisherige Probe-Regression. [F01–F06](implementation/PHASE_011_FOUNDATION.md). Keine Produktions-Gameplaytests. Optionales MTP / Windows IDE noch nicht validiert.

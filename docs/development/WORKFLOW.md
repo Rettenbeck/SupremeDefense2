@@ -17,3 +17,5 @@ Versionierung v0.0.x für frühe Iterationen (konkrete Regeln bei Implementierun
 Zukünftig Skripte passend zu Windows/VS Code: setup.ps1, build.ps1, test.ps1, run-client.ps1, run-server.ps1, package.ps1 (noch nicht vorhanden); gepinnte SDK-/Package-Versionen, reproduzierbarer Build, klare Anweisungen. Lizenz und Abhängigkeitslizenzen vor öffentlichem Repo/Distribution klären. Wenn Steam später gewünscht, optionale Layer für Lobby/Relay/Cloud/Workshop/Achievements; Spielstart ohne Steam muss möglich bleiben. Keine Zeitversprechen ohne Evidenz.
 
 **Versionsvorschlag ab 00.4:** v0.0.6 (Spezifikation), v0.1.0–v0.1.3 (Foundation-Tranchen), folgende Phase minor, Unteriteration patch, kein eingefrorener Kompatibilitätsvertrag. [Engineering](../specification/06_ENGINEERING.md). Code-Lizenz Apache-2.0 ab v0.0.6; weitere Rechte/Veröffentlichung separat.
+
+**v0.1.0:** Root-Solution, scopes src/tests, SDK-pinned, PowerShell-Wrapper für Build/Test/CLI, T09 headless self-contained plus Source-Packaging. Native Testcommand in Root-README; experimentelle Tools getrennt.

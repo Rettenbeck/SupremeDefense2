@@ -49,6 +49,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 | D041: Windows Rendering-Lab v0.0.5 Run | A | Nutzer berichtet ausführbare Dateien laufen problemlos; informeller Laufzeitnachweis, keine vollständige Plattformtestmatrix. | REQ-PROJ-003/005, REQ-TEST-001 |
 | D042: Produktions-Arbeitsbaseline 00.4 (ADR 0010) | V | Aus T01–T09; konkrete Module, monotone IDs, single-writer Tick, Fixed6/PCG32, canonical Batch/Hash, Subsystemgrenzen. Technische Details reversibel, Produktionsgates offen. | REQ-ECS-001–005, REQ-SIM-001–006, REQ-CMD-001–004 |
 
+| D043: 01.1 produktive primitive Semantik und xUnit v3 | V | Fixed6 strikte ASCII-Parse-Grammatik, signed Rate-Rest als immutable State, checked Tick/Index, PCG32; xUnit v3 4.0.4 nativer Runner geprüft; keine stabile öffentliche API. 73 Tests Debug/Release. | REQ-SIM-002–005, REQ-TEST-001 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

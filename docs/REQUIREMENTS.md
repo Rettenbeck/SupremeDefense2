@@ -1,6 +1,6 @@
 # Anforderungskatalog
 
-Stand v0.0.6. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.0.6 enthält technische T01–T09-Experimente und Spezifikation, keine Produktionsengine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
+Stand v0.1.0. Jede ID identifiziert eine Anforderung oder eine explizit dokumentierte Zielvorstellung; IDs bleiben stabil. **Status:** A = abgestimmt (konzeptionell, noch kein Nachweis), V = Vorschlag zur technischen Umsetzung oder Priorisierung, Z = vorläufiges Ziel, X = experimentelle Option, O = offene Entscheidung. **Priorität:** F = Fundament, P = First Playable, E = spätere Erweiterung, L = langfristig. Prioritäten sind Roadmap-Vorschläge, nicht endgültige Releaseverpflichtungen. **Implementierungsstatus aller Anforderungen:** nicht als Gameplay implementiert (v0.1.0 enthält erste produktive Foundation-Primitive und T01–T09-Experimente, keine spielbare Engine). Fachdetails und Ausnahmen stehen in den verlinkten Dokumenten; bei folgenreichen Details gelten die offenen Fragen.
 
 ## Projekt und Spielkern
 
@@ -185,3 +185,5 @@ Siehe [UI-Steuerung](ui/CONTROLS.md), [Command Panel](ui/COMMAND_PANEL.md), [Ent
 Siehe [Performance](development/PERFORMANCE_TARGETS.md), [Tests](development/TESTING.md).
 
 Technische Umsetzungszuordnung aller 119 IDs: [Spezifikation / Traceability](specification/05_TRACEABILITY.md). Keine Gameplayanforderung ist bereits implementiert.
+
+Teilnachweis v0.1.0: F01–F06, insbesondere REQ-SIM-003/004 (numerischer Kern), PROJ-002/005 und TEST-001 (Build/Tests) sowie SIM-002/005 (Tickwerttyp/headless Core, noch keine Simulationspipeline). Konzeptstatus und Prioritäten bleiben unverändert. [Implementierungsbericht](development/implementation/PHASE_011_FOUNDATION.md).

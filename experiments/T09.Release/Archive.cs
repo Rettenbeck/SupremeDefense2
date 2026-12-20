@@ -46,7 +46,7 @@ internal static class Archive
     }
     private static void ValidateMetadata(Manifest m)
     {
-        Check(m.Schema==1&&m.Kind is "rendering-lab" or "source" or "test","manifest schema/kind");
+        Check(m.Schema==1&&m.Kind is "rendering-lab" or "headless" or "source" or "test","manifest schema/kind");
         Check(!string.IsNullOrWhiteSpace(m.Version)&&!string.IsNullOrWhiteSpace(m.Commit)&&!string.IsNullOrWhiteSpace(m.Target)&&!string.IsNullOrWhiteSpace(m.Scope),"manifest metadata");
         Check(m.Files is not null&&m.Files.Length>0&&m.Files.Length<=4096,"manifest file count");
         var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
@@ -70,6 +70,7 @@ internal static class Archive
         var manifest=metadata with{Files=files};
         ValidateMetadata(manifest);
         if(manifest.Kind=="rendering-lab")ValidatePayload(stage,manifest.Target,manifest.Runtime);
+        if(manifest.Kind=="headless")ValidateHeadlessPayload(stage,manifest.Target,manifest.Runtime);
         if(manifest.Kind=="source")Check(files.Any(x=>x.Path=="SupremeDefense2/.git/HEAD")&&files.Any(x=>x.Path=="SupremeDefense2/VERSION")&&files.Any(x=>x.Path.StartsWith("SupremeDefense2/.git/refs/",StringComparison.Ordinal)),"source archive lacks Git repo or loose ref");
         Directory.CreateDirectory(Path.GetDirectoryName(zipPath)!);
         string temporary=zipPath+".tmp";
@@ -82,7 +83,7 @@ internal static class Archive
                 {
                     var ze=zip.CreateEntry(name,CompressionLevel.Optimal);ze.LastWriteTime=Stamp;
                     // Linux executable smoke, regular files elsewhere; deterministic archive metadata.
-                    int mode=name.EndsWith(".x86_64",StringComparison.Ordinal)?0x81ed:0x81a4;
+                    int mode=name.EndsWith(".x86_64",StringComparison.Ordinal)||name=="SD2.Headless"?0x81ed:0x81a4;
                     ze.ExternalAttributes=unchecked(mode<<16);
                     using var input=File.OpenRead(path);using var dest=ze.Open();input.CopyTo(dest);
                 }
@@ -134,6 +135,28 @@ internal static class Archive
         Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
         foreach(var p in new[]{"LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/Godot/LICENSE.txt","LICENSES/Godot/COPYRIGHT.txt","LICENSES/dotnet/LICENSE.TXT","LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
             Check(File.Exists(Path.Combine(stage,p))&&new FileInfo(Path.Combine(stage,p)).Length>0,"missing notice/instructions "+p);
+    }
+    public static void ValidateHeadlessPayload(string stage,string target,string version)
+    {
+        bool win=target=="win-x64";Check(win||target=="linux-x64","unsupported headless target");
+        string exe=Path.Combine(stage,win?"SD2.Headless.exe":"SD2.Headless");
+        using(var file=File.OpenRead(exe))
+        {
+            if(win){using var pe=new PEReader(file);Check(pe.PEHeaders.CoffHeader.Machine==Machine.Amd64&&pe.PEHeaders.PEHeader?.Magic==PEMagic.PE32Plus,"headless not PE x64");}
+            else {Span<byte> h=stackalloc byte[20];file.ReadExactly(h);Check(h[0]==0x7f&&h[1]=='E'&&h[2]=='L'&&h[3]=='F'&&h[4]==2&&h[5]==1&&h[18]==62&&h[19]==0,"headless not ELF x64");}
+        }
+        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
+            win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so",
+            "LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/dotnet/LICENSE.TXT",
+            "LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
+            Check(File.Exists(Path.Combine(stage,f))&&new FileInfo(Path.Combine(stage,f)).Length>0,"headless missing "+f);
+        if(win)Check(File.Exists(Path.Combine(stage,"Run Demo.cmd")),"Windows demo launcher missing");
+        using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(stage,"SD2.Headless.runtimeconfig.json")));
+        Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
+        Check(!Directory.EnumerateFiles(stage,"*.dll",SearchOption.AllDirectories).Any(f=>
+          Path.GetFileName(f).StartsWith("Godot",StringComparison.OrdinalIgnoreCase)||
+          Path.GetFileName(f).StartsWith("xunit",StringComparison.OrdinalIgnoreCase)||
+          Path.GetFileName(f)=="SD2.Tests.dll"),"test or Godot assemblies in headless release");
     }
     public static void SelfTest(string root)
     {

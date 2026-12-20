@@ -74,3 +74,5 @@ Work toward playable feature early; order among 04.2/04.3/04.4 may vary if depen
 | 09 | optional Steam adapter, Workshop/relay/achievements etc per user, rights/notices/security/publishing; offline build remains independently playable. |
 
 Project may reorder substeps after user feedback; not freeze content or target date. Requirements traceability and limitations updated at every tranche. Next deliverable 01.1 **Simulation Foundation – numerische und organisatorische Basis**, with precise commands and expected outputs, before ECS/world composition.
+
+**Stand v0.1.0:** F01–F06 implementiert und auf Linux geprüft ([Bericht](../development/implementation/PHASE_011_FOUNDATION.md)); Windows-Praxistest/PowerShell und optionales MTP-IPC offen. Nächste 01.2/F07–F11. Keine anderen Gates vorzeitig bestanden.
