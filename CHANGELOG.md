@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2 – 2026-12-20
+
+- Phase 01.3: SimulationMatch mit privater World und immutable Frame, fester next-Tick Batch-Vertrag, typed Sample-Commands DeployMarker/RemoveMarker, ownership permission, deterministische validate-plan-apply Sequenz, PCG32 plan copy.
+- MotionState mit per-axis signed RateAccumulator rest, Arch Movement, Echo-intents erst t+1, revalidation; last committed frame/fault-stop.
+- CanonicalState SHA-256 schema v1 mit expliziter LE/string/type/field encoding, Field Dump/Diff, independent Python oracle (Seeds 42/99), 104/104 Tests je Debug/Release.
+- Neues Headless-Szenario --sim, alte --ecs und --demo exakt unverändert; Windows-Praxistest v0.1.1 vom Nutzer bestätigt. Keine Rules/Save/Replay/Session/Gameplay. Nächster Meilenstein 01.4 F17–F20.
+
 ## v0.1.1 – 2026-12-20
 
 - Phase 01.2 ECS Foundation: produktive SD2.Simulation mit Arch 3.2.0 und stabiler world-lokaler ID-Vergabe, explicit-ID-Restore, typed relation/position components, Parent-Wald, reverse indices, deterministic child-first cascade. Ownership/Team/Target und historischer SourceSnapshot separat.

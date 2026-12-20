@@ -24,3 +24,5 @@ T03 prüfte 600 Tickhashes zwischen zwei Instanzen, Snapshot 217 und Replay in s
 Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleichen. Variationen: Entity-Erzeugungs-/Serialisierungsreihenfolge, Save/Load in Tick N, Replay, unterschiedliche FPS/Threading, Paketverzug (gleiche Batches), RNG-Isolation, Build/Navigation. In Windows x64 nachweisen; Plattformübergreifende Garantie nicht voraussetzen. Mod-Determinismus separat prüfen.
 
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/02_SIMULATION_CONTRACT.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
+
+**01.3 produktiv:** SimulationMatch.Step kontrolliert Tick-/Batchshape und Phase; PCG32 Plan-Kopie erst bei Erfolg commit, MotionState signed remainders, System-Echo-Intent t+1, CanonicalState v1 + immutable boundary Frame. Independent Python oracle und 600 Ticklauf geprüft. Vollständige Hashkette/Stress erst 01.4, Rule/Mod Identity/Save-Format erst 02. [Nachweis 01.3](../development/implementation/PHASE_013_SIMULATION.md).

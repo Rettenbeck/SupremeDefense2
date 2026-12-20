@@ -1,0 +1,13 @@
+Supreme Defense 2 - Foundation (01.1)
+Numeric demonstration only; no ECS or gameplay yet.
+entity_id=1
+ticks=30
+energy_100_per_second=100
+fractional_1.000001_per_second=1.000001
+negative_rate=-1.000001
+grid_cells=16777216
+last_cell_index=16777215
+pcg_seed=42 stream=54
+pcg_vector=a15c02b7 7b47f409 ba1d3330 83d2f293 bfa4784b cbed606e
+pcg_restore=ok
+SD2_FOUNDATION_PASS

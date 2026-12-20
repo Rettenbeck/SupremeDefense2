@@ -21,3 +21,5 @@ Zukünftig Skripte passend zu Windows/VS Code: setup.ps1, build.ps1, test.ps1, r
 **v0.1.0:** Root-Solution, scopes src/tests, SDK-pinned, PowerShell-Wrapper für Build/Test/CLI, T09 headless self-contained plus Source-Packaging. Native Testcommand in Root-README; experimentelle Tools getrennt.
 
 **01.2:** produktive World-/Lifecycle-Tests sind Teil derselben SD2.Tests-Suite; `--ecs` ist neuer CLI-Smoke, `--demo` prüft weiterhin 01.1. Nutzer bestätigte 01.1 Windows-Smoke. Vollständiges Repo mit exakt gepinnten Arch-/RID-Locks und Drittanbieter-Notices, keine öffentlichen Mod-APIs.
+
+**01.3:** `--sim` ist neuer CLI-Smoke; `--sim --seed 99` alternatives Sample, alte `--ecs`/`--demo` weiterhin identisch. Native Test-Suite plus unabhängiger Python-Oracle für kleine Golden-Fixture (kein Produktionsdependency). F17–F20 erst 01.4.

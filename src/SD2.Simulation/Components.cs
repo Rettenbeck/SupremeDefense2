@@ -13,3 +13,4 @@ internal readonly record struct TeamComponent(EntityId Team);
 internal readonly record struct TargetComponent(EntityId Target);
 internal readonly record struct AttributionComponent(SourceSnapshot Value);
 internal readonly record struct PositionComponent(Vec2 Value);
+internal readonly record struct MotionComponent(MotionState Value);

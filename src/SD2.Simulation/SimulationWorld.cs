@@ -8,7 +8,7 @@ namespace SD2.Simulation;
 /// <summary>One authoritative match-local world. Single writer, no public Arch handles.
 /// Future systems and the trusted simulation/command layer own mutations; this is not a UI API.
 /// </summary>
-public sealed class SimulationWorld : IDisposable
+public sealed partial class SimulationWorld : IDisposable
 {
     private readonly World world = World.Create();
     private readonly Dictionary<EntityId, Entity> entities = [];
@@ -150,7 +150,19 @@ public sealed class SimulationWorld : IDisposable
     public void SetPosition(EntityId id, Vec2? position)
     {
         EnsureWritable();
-        SetOptional<PositionComponent>(Require(id), position is { } p ? new(p) : null);
+        var entity = Require(id);
+        if (position is null && world.Has<MotionComponent>(entity))
+            throw WorldValidation.Fail(WorldError.InvalidMotion, "Remove motion before removing position.");
+        SetOptional<PositionComponent>(entity, position is { } p ? new(p) : null);
+    }
+
+    public void SetMotion(EntityId id, MotionState? motion)
+    {
+        EnsureWritable();
+        var entity = Require(id);
+        var previous = Read(entity).Spec;
+        WorldValidation.ValidateSpec(id, previous with { Motion = motion }, nextId, LookupKind);
+        SetOptional<MotionComponent>(entity, motion is { } m ? new(m) : null);
     }
 
     public EntityId EffectiveOwner(EntityId id)
@@ -314,6 +326,7 @@ public sealed class SimulationWorld : IDisposable
         if (!spec.Target.IsNone) world.Add(entity, new TargetComponent(spec.Target));
         if (spec.Attribution is { } source) world.Add(entity, new AttributionComponent(source));
         if (spec.Position is { } position) world.Add(entity, new PositionComponent(position));
+        if (spec.Motion is { } motion) world.Add(entity, new MotionComponent(motion));
         entities.Add(id, entity);
         children.Add(spec.Parent, id);
         owners.Add(spec.Ownership.Owner, id);
@@ -331,7 +344,8 @@ public sealed class SimulationWorld : IDisposable
             Optional<TeamComponent>(entity)?.Team ?? EntityId.None,
             Optional<TargetComponent>(entity)?.Target ?? EntityId.None,
             Optional<AttributionComponent>(entity)?.Value,
-            Optional<PositionComponent>(entity)?.Value));
+            Optional<PositionComponent>(entity)?.Value,
+            Optional<MotionComponent>(entity)?.Value));
     }
 
     private T? Optional<T>(Entity entity) where T : struct => world.Has<T>(entity) ? world.Get<T>(entity) : null;

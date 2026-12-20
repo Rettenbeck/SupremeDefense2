@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.1.1 · Phase 01.2 · 20.12.2026**
+**Supreme Defense 2 · v0.1.2 · Phase 01.3 · 20.12.2026**
 
 ## Auftrag
 
@@ -50,7 +50,11 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 **Phase 01.2 / v0.1.1**: produktive SD2.Simulation integriert Arch 3.2.0 (Core bleibt BCL-only). IDs pro World monoton ab 1, checked exhaustion, validierter zweiphasiger explicit-ID-Restore; keine native Handle-Persistenz. Typed optionale Parent/Ownership/Team/Target/Attribution/Position components; Parent-Wald und stabile post-order Cascade nicht-rekursiv, Owner geerbt oder explizit (neutral möglich); Player/Team als strukturelle Roots, keine Ownership-Cascade; bei explizitem Low-Level-Destroy live Owner/Team/Target neutralisieren/clearen, historische Snapshots bleiben. Niederlage ist künftig kein Player-Destroy. Reverse-Indizes reconstructible. ECS-Query read-only copy; deferred Spawn/Destroy an Barriere nach (sourceId, localSeq), bei Callback-Exception ganze Queue verwerfen, bei regelwidrigem Intent nur einzelne Ablehnung ohne ID-Verbrauch. Invariant-Checks und restore order comparison; 86/86 xUnit-Fälle in Debug/Release, inkl. 4000 tiefer Parent-Kette. Headless `--ecs`, numerische `--demo` unverändert. Kein Tick/Commands/Hash/Datei-Format oder Gameplay; aktuelle API nur trusted Foundation. [Nachweise](docs/development/implementation/PHASE_012_ECS.md).
 
-**Nächster Schritt 01.3 / v0.1.2**: F12–F16, feste Tickpipeline, sample Commands/Movement, typed Reject, immutable Read Model, kanonischer Test-State-Hash. Danach 01.4 Repeatability und Stress. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
+**Windows-Rückmeldung 20.12.2026:** Nutzer bestätigte v0.1.1 ECS-Demo: Konsolenausgabe 1:1 wie angekündigt; positiver Praxistest. Keine vollständige Windows-Testmatrix oder PowerShell-/IDE-Prüfung. Fortsetzung 01.3.
+
+**Phase 01.3 / v0.1.2**: SimulationMatch owns private World, immutable S0 bootstrap, single-writer Step (strict next tick, positive ascending unique seq, typed closed sample actions, malformed batch rejects whole before mutation). DeployMarker/RemoveMarker sample, effective owner-only permission, one successful deploy/source/tick, seed PCG stream 1 plan on copy; typed per-command rejects no allocator/RNG mutation beyond normal Tick. Fixed6 movement per-axis RateAccumulator signed remainders in MotionState, actual Arch query local writes only; spawn visible same tick; emitted Echo intents sorted and authoritative pending at t+1, external before due system inputs, source revalidate. Immutable SimulationFrame and StepResult, fault-stop unexpected internal error last committed frame. CanonicalState SHA-256 schema v1 + compatibility ID sd2.foundation.tick.v1, LE explicit widths, UTF8 lengths, sorted IDs/type keys, all authoritative fields/seed/rng/allocator/pending including motion; shared field Dump/Diff, no presentation/walltime/hash handles. 104/104 xUnit Debug/Release, 600 ticks, golden independent Python closed-form oracle matches five hashes for seeds 42/99. Headless `--sim [--seed n]`, both old demos exact. No complete gameplay/Session Auth/Rules/Persistence/Network/Mods or performance claim. [Nachweise](docs/development/implementation/PHASE_013_SIMULATION.md).
+
+**Nächster Schritt 01.4 / v0.1.3**: F17–F20 volle 600-Tick-Hashkette mit verschiedenen Arch-Insertorders, unabhängigen Prozessen und Builds, gezielter Desync-Diff, Stress 1k/10k simple Agents mit warmup/allocation/timing/WS, Foundation-Abschlussreview und Windows-Abnahmepunkt. Kein First Playable. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
 
 ## Orientierung im Repository
 

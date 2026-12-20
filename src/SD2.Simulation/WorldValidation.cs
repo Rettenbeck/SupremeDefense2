@@ -32,6 +32,10 @@ internal static class WorldValidation
         if (!spec.Target.IsNone && lookup(spec.Target) is null)
             throw Fail(WorldError.InvalidTarget, "Target must be live or None.");
 
+        if (spec.Motion is { } motion &&
+            (spec.Position is null || (motion.EmitEcho && spec.Kind != EntityKind.Marker)))
+            throw Fail(WorldError.InvalidMotion, "Motion requires a position; echo is a Marker-only sample flag.");
+
         if (spec.Attribution is { } source)
         {
             if (source.Source.IsNone || source.Source.Value >= nextId ||

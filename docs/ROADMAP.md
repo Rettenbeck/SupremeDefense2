@@ -13,7 +13,7 @@ Meilensteine, nicht starrer Wasserfall; Reihenfolge und Teilumfänge bei Iterati
 | 00.3.4 / v0.0.4 | T07 Rendering und T08 Test-/Benchmark-Infrastruktur | durchgeführt; Nutzer-GUI v0.0.4 erfolgreich, integrierte Last/CI offen |
 | 00.3.5 / v0.0.5 | T09 Build, Distribution und Lizenz | durchgeführt; v0.0.5 Windows-Start und Code-Lizenz vom Nutzer bestätigt, CI offen |
 | 00.4 / v0.0.6 | technische Spezifikation, ADRs, priorisierte Akzeptanzkriterien | durchgeführt; [Spezifikation](specification/README.md) |
-| 01 / v0.1.x | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | in Arbeit; 01.1 v0.1.0 abgeschlossen (Linux F01–F06, Nutzer-Windows-Smoke bestätigt); 01.2 v0.1.1 ECS F07–F11 Linux geprüft, 01.3 als nächstes; [F01–F20](specification/04_IMPLEMENTATION_PLAN.md) |
+| 01 / v0.1.x | Simulation Foundation (ECS, IDs/Relations, Tick, Mathematik/RNG, Headless) | in Arbeit; 01.1 v0.1.0 und 01.2 v0.1.1 Linux geprüft + Nutzer-Windows-Smoke bestätigt; 01.3 v0.1.2 F12–F16 Linux geprüft, 01.4 als nächstes; [F01–F20](specification/04_IMPLEMENTATION_PLAN.md) |
 | 02 | Rules, Commands, Persistence, Replay, State Hash | geplant |
 | 03 | einfacher grafischer Prototyp, Karte, Kamera/Zoom, Auswahl/Inspector | geplant |
 | 04 | Tower Defense Vertical Slice mit beiden Pfadmodi, Waves, Kampf, Ökonomie/Bauen, Sieg/Niederlage | geplant |
@@ -42,4 +42,4 @@ Nicht First Playable: mehrere ausgereifte Fraktionen, komplexes PvP, vollständi
 
 01.1 v0.1.0 – Core/Headless/Test-Solution, numerische Typen und RNG. 01.2 v0.1.1 – Arch World/IDs/Relationen/Lifecycle. 01.3 v0.1.2 – Tick/Sample-Commands/Hash/immutable Views. 01.4 v0.1.3 – Repeatability-/Stress-/Cross-Process-Gates. Detaillierte Nichtziele und Kriterien im [Implementierungsplan](specification/04_IMPLEMENTATION_PLAN.md). Keine leeren Architekturprojekte auf Vorrat.
 
-**v0.1.0 geliefert:** [Foundation 01.1](development/implementation/PHASE_011_FOUNDATION.md), Windows vom Nutzer bestätigt. **v0.1.1 geliefert:** [ECS Foundation 01.2](development/implementation/PHASE_012_ECS.md) F07–F11. Kein Tick-Loop oder Gameplay. Nächster Stand 01.3 F12–F16.
+**v0.1.0 geliefert:** [Foundation 01.1](development/implementation/PHASE_011_FOUNDATION.md). **v0.1.1 geliefert:** [ECS Foundation 01.2](development/implementation/PHASE_012_ECS.md); beide Windows-Smokes Nutzer bestätigt. **v0.1.2 geliefert:** [Simulation Loop 01.3](development/implementation/PHASE_013_SIMULATION.md) F12–F16. Kein Tower-Defense-Gameplay oder Persistence. Nächster Stand 01.4 F17–F20.

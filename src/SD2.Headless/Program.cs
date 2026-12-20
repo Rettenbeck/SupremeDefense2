@@ -16,9 +16,9 @@ public static class Program
     {
         if (args is ["--help"] or ["-h"])
         {
-            output.WriteLine("Supreme Defense 2 - Foundation (01.1)");
-            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --help | --version]");
-            output.WriteLine("Deterministic numeric and ECS lifecycle demonstrations, not a playable game.");
+            output.WriteLine("Supreme Defense 2 - Foundation (01.3)");
+            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --help | --version]");
+            output.WriteLine("Deterministic numeric, ECS lifecycle and fixed-tick marker demonstrations, not a playable game.");
             return 0;
         }
 
@@ -34,11 +34,22 @@ public static class Program
             catch (Exception ex) { error.WriteLine("ECS demo failed: " + ex.Message); return 1; }
         }
 
+        if (args is ["--sim"] or ["--sim", "--seed", _])
+        {
+            ulong simSeed = 42;
+            if (args.Length == 3 && !TrySeed(args[2], out simSeed))
+            {
+                error.WriteLine("Invalid seed. Expected unsigned 64-bit decimal text.");
+                return 2;
+            }
+            try { SimulationDemo.Run(simSeed, output); return 0; }
+            catch (Exception ex) { error.WriteLine("Simulation demo failed: " + ex.Message); return 1; }
+        }
+
         ulong seed = 42;
         if (args is ["--demo", "--seed", var seedText])
         {
-            if (seedText.Length == 0 || !seedText.All(c => c >= '0' && c <= '9') ||
-                !ulong.TryParse(seedText, NumberStyles.None, CultureInfo.InvariantCulture, out seed))
+            if (!TrySeed(seedText, out seed))
             {
                 error.WriteLine("Invalid seed. Expected unsigned 64-bit decimal text.");
                 return 2;
@@ -60,6 +71,13 @@ public static class Program
             error.WriteLine("Foundation demo failed: " + ex.Message);
             return 1;
         }
+    }
+
+    private static bool TrySeed(string text, out ulong seed)
+    {
+        seed = 0;
+        return text.Length != 0 && text.All(c => c >= '0' && c <= '9') &&
+            ulong.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out seed);
     }
 
     private static void Demonstrate(ulong seed, TextWriter output)
