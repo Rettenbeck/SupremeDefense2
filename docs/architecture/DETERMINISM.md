@@ -26,3 +26,5 @@ Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleiche
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/02_SIMULATION_CONTRACT.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
 
 **01.3 produktiv:** SimulationMatch.Step kontrolliert Tick-/Batchshape und Phase; PCG32 Plan-Kopie erst bei Erfolg commit, MotionState signed remainders, System-Echo-Intent t+1, CanonicalState v1 + immutable boundary Frame. Independent Python oracle und 600 Ticklauf geprüft. Vollständige Hashkette/Stress erst 01.4, Rule/Mod Identity/Save-Format erst 02. [Nachweis 01.3](../development/implementation/PHASE_013_SIMULATION.md).
+
+**01.4:** v0.1.2 Windows-Ausgaben identisch (Nutzer). 16 Debug-/Release-CLI-Prozesse mit 601 Zustands-Hashes je Seed/Order/Wiederholung; 1k/10k-Lastketten mit einem unabhängigen Oracle abgesichert. Desync-Injektion bei Tick 31 zeigt nur ein Feld. Streaming SHA-256 behält v1 Vertrag unverändert; keine pauschale Plattform-/Versionsgarantie. [Nachweis 01.4](../development/implementation/PHASE_014_VALIDATION.md).

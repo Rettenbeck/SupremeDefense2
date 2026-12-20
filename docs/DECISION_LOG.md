@@ -54,6 +54,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D045: 01.3 Step-/Marker-/StateHash-Vertrag | V | Nutzer bestätigt v0.1.1 Windows-CLI. S0 bootstrap, nächste Ticks versiegelter Batch, positive unique ascending seq, typed batch vs command rejection; one deploy/source/tick, PCG copy-plan-apply, per-axis signed movement rest. Echo deferred to t+1; immutable last committed frame, fault-stop. SHA-256 v1 namespaced type/order, shared field diff; sample-only, Version nicht öffentliche API. | REQ-SIM-001–006, REQ-CMD-001/003/004, REQ-GFX-002, REQ-TEST-001 |
 
+| D046: 01.4 vollständige Hashketten, Streaming-Hash und Last-Baseline | V | Nutzer bestätigt Windows v0.1.2. Unverändertes kanonisches v1-Format in 16 KiB Blöcken hashen, Dump ohne Bytepuffer, vollständig immutable Frames beibehalten; 1k/10k Bewegung + Relations-Fixture mit realem Step, unabhängige Oracle-Ketten. Kein Performanceversprechen, Restallokationen und reale Gameplay-/Windows-/Threadmessung offen. | REQ-SIM-001–006, REQ-PERF-001–002, REQ-TEST-001–002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

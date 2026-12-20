@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3 – 2026-12-20
+
+- Phase 01.4: vollständige S0–S600 Hashketten mit umgekehrtem Insert, zwei Seeds, interleaved Worlds, Debug/Release und frischen Prozessen; unabhängiger Python-Oracle für vier Last-/Determinismus-Fixtures. Gezielte Abweichung bei Tick 31, exakter Feld-Diff.
+- Reproduzierbare 1k/10k-Benchmarks des produktiven Loops, warmup + 300 Steps, dreifach vor/nach Optimierung; unveränderter kanonischer SHA-256 v1 Stream in 16 KiB Blöcken, Dump ohne Bytepuffer. 10k 6,08 → 1,90 MB Thread-Allokationen/Tick, p95 17,60 → 11,53ms (Linux, synthetisch).
+- Neue CLI --verify, --chain, --bench, --validate; Run Demo.cmd startet --validate. 118/118 Unit-Tests, keine neue Package-Version, alte CLI-Ausgaben identisch. v0.1.2 Windows-Praxistest vollständig bestätigt.
+- Foundation lokal abgeschlossen, neue Windows-Nutzerabnahme offen; nächste Phase 02.1 Rules (v0.2.0), kein Gameplay/Rules/Save/Replay vorgezogen.
+
 ## v0.1.2 – 2026-12-20
 
 - Phase 01.3: SimulationMatch mit privater World und immutable Frame, fester next-Tick Batch-Vertrag, typed Sample-Commands DeployMarker/RemoveMarker, ownership permission, deterministische validate-plan-apply Sequenz, PCG32 plan copy.

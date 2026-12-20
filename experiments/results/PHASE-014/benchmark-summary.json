@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "1000": {
+      "samples": 900,
+      "p50Ms": 1.6988,
+      "p95Ms": 4.6925,
+      "p99Ms": 10.3472,
+      "maxMs": 82.0304,
+      "meanMs": 2.2822258888888887,
+      "over33_333ms": 3,
+      "meanAllocatedBytes": 715193.2444444444,
+      "gcTotals": [
+        150,
+        150,
+        150
+      ],
+      "workingSetAfterMiBRange": [
+        58.375,
+        63.390625
+      ],
+      "processPeakMiBMax": 63.390625,
+      "processCpuMsRange": [
+        834.046,
+        1371.803
+      ],
+      "perRunP95Ms": [
+        3.423,
+        5.3062,
+        4.8692
+      ],
+      "chainSha256": "2381306a8dac6743d670851dc9876d658ae1fbe57456a7a4956d34ddbe4f6a0a",
+      "finalStateHash": "19c1c7865348533291655698c260f64845e25b99cfec6617df3f5f2cf7951695"
+    },
+    "10000": {
+      "samples": 900,
+      "p50Ms": 8.5403,
+      "p95Ms": 17.6035,
+      "p99Ms": 28.4623,
+      "maxMs": 47.8078,
+      "meanMs": 9.791861888888889,
+      "over33_333ms": 4,
+      "meanAllocatedBytes": 6083046.96,
+      "gcTotals": [
+        782,
+        724,
+        724
+      ],
+      "workingSetAfterMiBRange": [
+        81.875,
+        108.6484375
+      ],
+      "processPeakMiBMax": 113.5390625,
+      "processCpuMsRange": [
+        3165.471,
+        4366.337
+      ],
+      "perRunP95Ms": [
+        20.454,
+        16.7928,
+        15.8914
+      ],
+      "chainSha256": "6bd4dbe4a34bbd23dae469a60dcd6d2586af0abf8c6b272d4e0087f6b5969590",
+      "finalStateHash": "1d10fdfbff069aa56d63ceb7baa80a452b617ded4951a0e3c1be059c8436e4f0"
+    }
+  },
+  "optimized": {
+    "1000": {
+      "samples": 900,
+      "p50Ms": 0.9478,
+      "p95Ms": 4.8604,
+      "p99Ms": 10.0538,
+      "maxMs": 37.5026,
+      "meanMs": 1.6812963333333333,
+      "over33_333ms": 1,
+      "meanAllocatedBytes": 207294.02666666667,
+      "gcTotals": [
+        42,
+        42,
+        42
+      ],
+      "workingSetAfterMiBRange": [
+        58.97265625,
+        62.4921875
+      ],
+      "processPeakMiBMax": 62.4921875,
+      "processCpuMsRange": [
+        696.647,
+        911.627
+      ],
+      "perRunP95Ms": [
+        7.2093,
+        2.4097,
+        4.8077
+      ],
+      "chainSha256": "2381306a8dac6743d670851dc9876d658ae1fbe57456a7a4956d34ddbe4f6a0a",
+      "finalStateHash": "19c1c7865348533291655698c260f64845e25b99cfec6617df3f5f2cf7951695"
+    },
+    "10000": {
+      "samples": 900,
+      "p50Ms": 5.7794,
+      "p95Ms": 11.5334,
+      "p99Ms": 15.0968,
+      "maxMs": 20.8185,
+      "meanMs": 6.480953777777778,
+      "over33_333ms": 0,
+      "meanAllocatedBytes": 1901242.3733333333,
+      "gcTotals": [
+        267,
+        235,
+        235
+      ],
+      "workingSetAfterMiBRange": [
+        75.54296875,
+        76.6875
+      ],
+      "processPeakMiBMax": 112.66015625,
+      "processCpuMsRange": [
+        2222.209,
+        2491.726
+      ],
+      "perRunP95Ms": [
+        11.4699,
+        12.7954,
+        9.7947
+      ],
+      "chainSha256": "6bd4dbe4a34bbd23dae469a60dcd6d2586af0abf8c6b272d4e0087f6b5969590",
+      "finalStateHash": "1d10fdfbff069aa56d63ceb7baa80a452b617ded4951a0e3c1be059c8436e4f0"
+    }
+  }
+}

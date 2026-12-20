@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-using System.Buffers;
 using System.Buffers.Binary;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -21,15 +20,15 @@ public static class CanonicalState
     public static string Hash(SimulationFrame frame)
     {
         ArgumentNullException.ThrowIfNull(frame);
-        var encoder = new Encoder(captureFields: false);
+        using var encoder = new Encoder(captureFields: false);
         Walk(frame, encoder);
-        return Convert.ToHexString(SHA256.HashData(encoder.Bytes)).ToLowerInvariant();
+        return encoder.FinishHash();
     }
 
     public static IReadOnlyList<StateField> Dump(SimulationFrame frame)
     {
         ArgumentNullException.ThrowIfNull(frame);
-        var encoder = new Encoder(captureFields: true);
+        using var encoder = new Encoder(captureFields: true);
         Walk(frame, encoder);
         return Array.AsReadOnly(encoder.Fields!.ToArray());
     }
@@ -147,12 +146,52 @@ public static class CanonicalState
         }
     }
 
-    private sealed class Encoder(bool captureFields)
+    // Hash the identical canonical byte stream in bounded blocks. Previously an
+    // ArrayBufferWriter grew to several MiB per 10k-agent tick. Field dumps need
+    // no binary buffer at all. The walker and v1 byte contract remain unchanged.
+    private sealed class Encoder : IDisposable
     {
-        private readonly ArrayBufferWriter<byte> bytes = new();
+        private const int BlockSize = 16 * 1024;
+        private readonly IncrementalHash? hash;
+        private readonly byte[]? bytes;
+        private int written;
         private string prefix = "", entityPrefix = "";
-        public List<StateField>? Fields { get; } = captureFields ? [] : null;
-        public ReadOnlySpan<byte> Bytes => bytes.WrittenSpan;
+        public List<StateField>? Fields { get; }
+
+        public Encoder(bool captureFields)
+        {
+            if (captureFields) Fields = [];
+            else
+            {
+                bytes = new byte[BlockSize];
+                hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            }
+        }
+
+        private void Flush()
+        {
+            if (written == 0) return;
+            hash!.AppendData(bytes.AsSpan(0, written));
+            written = 0;
+        }
+
+        // All fixed-width values fit; Text handles a potentially larger UTF8
+        // value separately, retaining the same prefix and exact byte order.
+        private Span<byte> Reserve(int length)
+        {
+            if (length > bytes!.Length - written) Flush();
+            Span<byte> destination = bytes.AsSpan(written, length);
+            written += length;
+            return destination;
+        }
+
+        public string FinishHash()
+        {
+            Flush();
+            return Convert.ToHexStringLower(hash!.GetHashAndReset());
+        }
+
+        public void Dispose() => hash?.Dispose();
         public void Root() { if (Fields is not null) prefix = ""; }
         public void Rng(ulong id) { if (Fields is not null) prefix = "rng[" + Format(id) + "]."; }
         public void Pending(int index) { if (Fields is not null) prefix = "pending[" + Format(index) + "]."; }
@@ -166,43 +205,46 @@ public static class CanonicalState
             Text("type", type);
             U32("version", 1);
         }
-        private void Record(string key, string value) => Fields?.Add(new(prefix + key, value));
+        private void Record(string key, string value) => Fields!.Add(new(prefix + key, value));
         private static string Format<T>(T value) where T : IFormattable =>
             value.ToString(null, CultureInfo.InvariantCulture);
 
         public void Text(string key, string value)
         {
+            if (Fields is not null) { Record(key, value); return; }
             int length = Encoding.UTF8.GetByteCount(value);
-            BinaryPrimitives.WriteUInt32LittleEndian(bytes.GetSpan(4), checked((uint)length));
-            bytes.Advance(4);
-            Encoding.UTF8.GetBytes(value, bytes.GetSpan(length));
-            bytes.Advance(length);
-            if (Fields is not null) Record(key, value);
+            BinaryPrimitives.WriteUInt32LittleEndian(Reserve(4), checked((uint)length));
+            if (length > bytes!.Length)
+            {
+                Flush();
+                hash!.AppendData(Encoding.UTF8.GetBytes(value));
+            }
+            else Encoding.UTF8.GetBytes(value, Reserve(length));
         }
         public void U32(string key, uint value)
         {
-            BinaryPrimitives.WriteUInt32LittleEndian(bytes.GetSpan(4), value); bytes.Advance(4);
             if (Fields is not null) Record(key, Format(value));
+            else BinaryPrimitives.WriteUInt32LittleEndian(Reserve(4), value);
         }
         public void I32(string key, int value)
         {
-            BinaryPrimitives.WriteInt32LittleEndian(bytes.GetSpan(4), value); bytes.Advance(4);
             if (Fields is not null) Record(key, Format(value));
+            else BinaryPrimitives.WriteInt32LittleEndian(Reserve(4), value);
         }
         public void U64(string key, ulong value)
         {
-            BinaryPrimitives.WriteUInt64LittleEndian(bytes.GetSpan(8), value); bytes.Advance(8);
             if (Fields is not null) Record(key, Format(value));
+            else BinaryPrimitives.WriteUInt64LittleEndian(Reserve(8), value);
         }
         public void I64(string key, long value)
         {
-            BinaryPrimitives.WriteInt64LittleEndian(bytes.GetSpan(8), value); bytes.Advance(8);
             if (Fields is not null) Record(key, Format(value));
+            else BinaryPrimitives.WriteInt64LittleEndian(Reserve(8), value);
         }
         public void Bool(string key, bool value)
         {
-            bytes.GetSpan(1)[0] = value ? (byte)1 : (byte)0; bytes.Advance(1);
             if (Fields is not null) Record(key, value ? "true" : "false");
+            else Reserve(1)[0] = value ? (byte)1 : (byte)0;
         }
     }
 }

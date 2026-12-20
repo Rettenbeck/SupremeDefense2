@@ -1,0 +1,31 @@
+Phase 01.4 Linux environment (before/after measurements)
+model name	: AMD EPYC 9V74 80-Core Processor
+MemTotal:       10206448 kB
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+Linux 6.18.64 x86_64
+.NET SDK:
+ Version:           10.0.405
+ Commit:            13555f31c6
+ Workload version:  10.0.400-manifests.66f4e42f
+ MSBuild version:   18.9.25+13555f31c
+
+Runtime Environment:
+ OS Name:     debian
+ OS Version:  13
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /workspace/scratch/664c6a135392/.toolchain/dotnet/sdk/10.0.405/
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      10.0.16
+  Architecture: x64
+  Commit:       70751fcf86
+
+.NET SDKs installed:
+  10.0.405 [/workspace/scratch/664c6a135392/.toolchain/dotnet/sdk]
+Raw runtime reports include process architecture, logical processor count, GC mode and config.

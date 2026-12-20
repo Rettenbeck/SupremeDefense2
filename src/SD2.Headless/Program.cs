@@ -4,6 +4,7 @@ using SD2.Core.Identity;
 using SD2.Core.Numerics;
 using SD2.Core.Random;
 using SD2.Core.Time;
+using SD2.Headless.Validation;
 
 namespace SD2.Headless;
 
@@ -16,9 +17,9 @@ public static class Program
     {
         if (args is ["--help"] or ["-h"])
         {
-            output.WriteLine("Supreme Defense 2 - Foundation (01.3)");
-            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --help | --version]");
-            output.WriteLine("Deterministic numeric, ECS lifecycle and fixed-tick marker demonstrations, not a playable game.");
+            output.WriteLine("Supreme Defense 2 - Foundation (01.4)");
+            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --chain [--seed <uint64>] [--reverse] | --verify | --bench [--json] [--reverse] | --validate | --help | --version]");
+            output.WriteLine("Deterministic numeric, ECS, fixed-tick, hash-chain and synthetic load diagnostics, not a playable game.");
             return 0;
         }
 
@@ -26,6 +27,48 @@ public static class Program
         {
             output.WriteLine(typeof(Program).Assembly.GetName().Version!.ToString(3));
             return 0;
+        }
+
+        if (args is ["--verify"] or ["--validate"])
+        {
+            try
+            {
+                FoundationValidation.Verify(output);
+                if (args[0] == "--validate")
+                {
+                    FoundationBenchmark.Run(output, json: false, reverse: false);
+                    output.WriteLine("SD2_PHASE01_PASS");
+                }
+                return 0;
+            }
+            catch (Exception ex) { error.WriteLine("Foundation validation failed: " + ex.Message); return 1; }
+        }
+
+        if (args.Length > 0 && args[0] == "--chain")
+        {
+            // Fixed grammar; optional --reverse always follows the optional seed.
+            bool reverse = args[^1] == "--reverse";
+            var chainArgs = reverse ? args[..^1] : args;
+            ulong chainSeed = 42;
+            if (chainArgs is not (["--chain"] or ["--chain", "--seed", _]) ||
+                (chainArgs.Length == 3 && !TrySeed(chainArgs[2], out chainSeed)))
+            {
+                error.WriteLine("Invalid chain arguments. Use --chain [--seed <uint64>] [--reverse].");
+                return 2;
+            }
+            try { FoundationValidation.Chain(chainSeed, reverse, output); return 0; }
+            catch (Exception ex) { error.WriteLine("Hash chain failed: " + ex.Message); return 1; }
+        }
+
+        if (args is ["--bench"] or ["--bench", "--json"] or ["--bench", "--reverse"] or
+            ["--bench", "--json", "--reverse"])
+        {
+            try
+            {
+                FoundationBenchmark.Run(output, args.Contains("--json"), args.Contains("--reverse"));
+                return 0;
+            }
+            catch (Exception ex) { error.WriteLine("Benchmark failed: " + ex.Message); return 1; }
         }
 
         if (args is ["--ecs"])

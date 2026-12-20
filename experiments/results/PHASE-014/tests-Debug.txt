@@ -1,0 +1,9 @@
+The '-xml' switch has been deprecated in favor of '-result-xml' and will be removed in the next major version
+
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 10.0.16)
+  Discovering: SD2.Tests
+  Discovered:  SD2.Tests
+  Starting:    SD2.Tests
+  Finished:    SD2.Tests (ID = '43b6d53d88e8f2f336bd0b6c7453237c1f67171f4a6816ec0d991087cd44eae2')
+=== TEST EXECUTION SUMMARY ===
+   SD2.Tests  Total: 118, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 3.724s

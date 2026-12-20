@@ -10,7 +10,7 @@ Notation: jedes Gate ist geplanter Nachweis, kein bereits bestandener Produktion
 | 01.1 / v0.1.0 (geliefert) | produktive Solution, Core, Headless CLI, Unit-Testprojekt, Scripts/locked dependencies; EntityId/Tick/Fixed6/Vec2/RateAccumulator/PCG32; Architektur-Checks | F01–F06 |
 | 01.2 / v0.1.1 (geliefert) | SD2.Simulation mit Arch; World-Factory/dispose, stable allocator/registry, typed components und Parent/Ownership/Target/Attribution, lifecycle/deferred mutations/queries; Headless-Szenario | F07–F11 |
 | 01.3 / v0.1.2 (geliefert) | fester Single-writer Tick, sample marker/movement system, init/tick state, kanonischer Test-Batch + typed rejection, resource-free sample action, immutable read model/canonical hash | F12–F16 |
-| 01.4 / v0.1.3 | Repeatability/Isolation, separate Prozess-/Build-Konfiguration, Hash-Diff, Stress 10k simple Agents, automatisierte Regression und Nutzer-Headless-Run; Phase-01 Review | F17–F20 |
+| 01.4 / v0.1.3 (lokal geliefert, Nutzerabnahme offen) | Repeatability/Isolation, separate Prozess-/Build-Konfiguration, Hash-Diff, Stress 10k simple Agents, automatisierte Regression und Nutzer-Headless-Run; Phase-01 Review | F17–F20 |
 
 ### Phase 01: konkrete Tests
 | Gate | Nachweis (MUSS) | Req |
@@ -80,3 +80,5 @@ Project may reorder substeps after user feedback; not freeze content or target d
 **Stand v0.1.1:** v0.1.0 Windows-CLI-Smoke vom Nutzer bestätigt. F07–F11 implementiert und auf Linux in Debug/Release geprüft ([Bericht](../development/implementation/PHASE_012_ECS.md)); separate v0.1.1 Windows-Abnahme offen. Nächste 01.3/F12–F16; F17–F20 danach.
 
 **Stand v0.1.2:** v0.1.1 Windows-CLI-Wertausgabe vom Nutzer exakt bestätigt. F12–F16 implementiert und auf Linux in Debug/Release geprüft ([Bericht 01.3](../development/implementation/PHASE_013_SIMULATION.md)); v0.1.2 Windows offen. Nächste 01.4/F17–F20; volle Cross-Process-Hashkette und Lastmessung nicht vorgezogen.
+
+**Stand v0.1.3:** v0.1.2 CLI-Ausgaben inkl. Hashes unter Windows durch Nutzer vollständig bestätigt. F17–F20 Linux-/lokale Gates geprüft; F18/F20 Nutzer-Windows-Praxistest des neuen Pakets angefragt, keine Garantie für weitere Plattformen. [01.4](../development/implementation/PHASE_014_VALIDATION.md). Nächster Schritt 02.1 nach Nutzerfreigabe. Kein neues Gameplay/Rules/Persistence in 01.4.

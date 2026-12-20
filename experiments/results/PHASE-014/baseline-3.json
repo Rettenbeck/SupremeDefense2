@@ -1,0 +1,3065 @@
+{
+  "Runtime": ".NET 10.0.16",
+  "Os": "Debian GNU/Linux 13 (trixie)",
+  "Architecture": "X64",
+  "LogicalProcessors": 9,
+  "ServerGc": false,
+  "Configuration": "Release",
+  "ReverseInsertion": false,
+  "Seed": 42,
+  "TicksPerSecond": 30,
+  "Cases": [
+    {
+      "Agents": 1000,
+      "BaseEntities": 1007,
+      "PeakEntities": 1009,
+      "WarmupTicks": 90,
+      "MeasuredTicks": 300,
+      "ChainSha256": "2381306a8dac6743d670851dc9876d658ae1fbe57456a7a4956d34ddbe4f6a0a",
+      "FinalStateHash": "19c1c7865348533291655698c260f64845e25b99cfec6617df3f5f2cf7951695",
+      "P50Ms": 1.8298,
+      "P95Ms": 4.8692,
+      "P99Ms": 9.5734,
+      "MaxMs": 82.0304,
+      "MeanMs": 2.5098273333333334,
+      "MeanAllocatedBytes": 715201.8133333334,
+      "TotalAllocatedBytes": 214560544,
+      "Gen0": 50,
+      "Gen1": 50,
+      "Gen2": 50,
+      "WorkingSetBeforeBytes": 57044992,
+      "WorkingSetAfterBytes": 66469888,
+      "ProcessPeakWorkingSetBytes": 66469888,
+      "ProcessCpuMs": 1314.508,
+      "SampleLoopElapsedMs": 757.5491,
+      "Samples": [
+        {
+          "Tick": 91,
+          "Milliseconds": 2.2364,
+          "AllocatedBytes": 722528
+        },
+        {
+          "Tick": 92,
+          "Milliseconds": 3.7806,
+          "AllocatedBytes": 715744
+        },
+        {
+          "Tick": 93,
+          "Milliseconds": 3.7331,
+          "AllocatedBytes": 716152
+        },
+        {
+          "Tick": 94,
+          "Milliseconds": 6.329,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 95,
+          "Milliseconds": 3.5634,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 96,
+          "Milliseconds": 2.1633,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 97,
+          "Milliseconds": 9.5734,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 98,
+          "Milliseconds": 5.3921,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 99,
+          "Milliseconds": 11.597,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 100,
+          "Milliseconds": 2.7019,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 101,
+          "Milliseconds": 3.4946,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 102,
+          "Milliseconds": 2.2439,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 103,
+          "Milliseconds": 3.7472,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 104,
+          "Milliseconds": 3.4252,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 105,
+          "Milliseconds": 3.3406,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 106,
+          "Milliseconds": 4.1317,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 107,
+          "Milliseconds": 3.4712,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 108,
+          "Milliseconds": 2.4797,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 109,
+          "Milliseconds": 1.9077,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 110,
+          "Milliseconds": 3.2071,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 111,
+          "Milliseconds": 1.8644,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 112,
+          "Milliseconds": 2.3086,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 113,
+          "Milliseconds": 3.012,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 114,
+          "Milliseconds": 2.4317,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 115,
+          "Milliseconds": 1.5704,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 116,
+          "Milliseconds": 2.0192,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 117,
+          "Milliseconds": 2.9907,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 118,
+          "Milliseconds": 2.7538,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 119,
+          "Milliseconds": 3.8627,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 120,
+          "Milliseconds": 2.0071,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 121,
+          "Milliseconds": 1.7319,
+          "AllocatedBytes": 716336
+        },
+        {
+          "Tick": 122,
+          "Milliseconds": 2.4158,
+          "AllocatedBytes": 715744
+        },
+        {
+          "Tick": 123,
+          "Milliseconds": 3.5571,
+          "AllocatedBytes": 716152
+        },
+        {
+          "Tick": 124,
+          "Milliseconds": 3.0549,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 125,
+          "Milliseconds": 2.9667,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 126,
+          "Milliseconds": 1.4944,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 127,
+          "Milliseconds": 1.6928,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 128,
+          "Milliseconds": 3.0228,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 129,
+          "Milliseconds": 2.9161,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 130,
+          "Milliseconds": 3.1955,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 131,
+          "Milliseconds": 1.7478,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 132,
+          "Milliseconds": 2.9954,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 133,
+          "Milliseconds": 1.5598,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 134,
+          "Milliseconds": 2.5133,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 135,
+          "Milliseconds": 1.8964,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 136,
+          "Milliseconds": 2.3342,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 137,
+          "Milliseconds": 1.8298,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 138,
+          "Milliseconds": 2.197,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 139,
+          "Milliseconds": 1.8102,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 140,
+          "Milliseconds": 4.1532,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 141,
+          "Milliseconds": 5.9967,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 142,
+          "Milliseconds": 4.3864,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 143,
+          "Milliseconds": 4.6925,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 144,
+          "Milliseconds": 6.1445,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 145,
+          "Milliseconds": 3.8214,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 146,
+          "Milliseconds": 4.8969,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 147,
+          "Milliseconds": 4.3826,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 148,
+          "Milliseconds": 4.6479,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 149,
+          "Milliseconds": 2.7629,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 150,
+          "Milliseconds": 2.617,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 151,
+          "Milliseconds": 3.4735,
+          "AllocatedBytes": 716336
+        },
+        {
+          "Tick": 152,
+          "Milliseconds": 3.5094,
+          "AllocatedBytes": 715744
+        },
+        {
+          "Tick": 153,
+          "Milliseconds": 2.7204,
+          "AllocatedBytes": 716152
+        },
+        {
+          "Tick": 154,
+          "Milliseconds": 7.0762,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 155,
+          "Milliseconds": 2.3409,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 156,
+          "Milliseconds": 6.4782,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 157,
+          "Milliseconds": 6.5227,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 158,
+          "Milliseconds": 3.6133,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 159,
+          "Milliseconds": 2.0929,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 160,
+          "Milliseconds": 3.4483,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 161,
+          "Milliseconds": 2.9087,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 162,
+          "Milliseconds": 1.7826,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 163,
+          "Milliseconds": 2.3016,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 164,
+          "Milliseconds": 1.0604,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 165,
+          "Milliseconds": 3.9191,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 166,
+          "Milliseconds": 10.3472,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 167,
+          "Milliseconds": 2.2277,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 168,
+          "Milliseconds": 1.6176,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 169,
+          "Milliseconds": 82.0304,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 170,
+          "Milliseconds": 4.4143,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 171,
+          "Milliseconds": 1.2537,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 172,
+          "Milliseconds": 6.404,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 173,
+          "Milliseconds": 0.9867,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 174,
+          "Milliseconds": 2.7342,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 175,
+          "Milliseconds": 1.0661,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 176,
+          "Milliseconds": 0.8874,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 177,
+          "Milliseconds": 4.6712,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 178,
+          "Milliseconds": 3.6561,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 179,
+          "Milliseconds": 3.2983,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 180,
+          "Milliseconds": 1.2063,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 181,
+          "Milliseconds": 1.8308,
+          "AllocatedBytes": 716336
+        },
+        {
+          "Tick": 182,
+          "Milliseconds": 2.8536,
+          "AllocatedBytes": 715744
+        },
+        {
+          "Tick": 183,
+          "Milliseconds": 3.3497,
+          "AllocatedBytes": 716152
+        },
+        {
+          "Tick": 184,
+          "Milliseconds": 2.5616,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 185,
+          "Milliseconds": 3.4904,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 186,
+          "Milliseconds": 1.5448,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 187,
+          "Milliseconds": 1.4231,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 188,
+          "Milliseconds": 4.408,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 189,
+          "Milliseconds": 1.1694,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 190,
+          "Milliseconds": 4.7231,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 191,
+          "Milliseconds": 1.6091,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 192,
+          "Milliseconds": 3.3121,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 193,
+          "Milliseconds": 3.3655,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 194,
+          "Milliseconds": 1.9606,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 195,
+          "Milliseconds": 4.8692,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 196,
+          "Milliseconds": 4.3906,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 197,
+          "Milliseconds": 1.619,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 198,
+          "Milliseconds": 3.3175,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 199,
+          "Milliseconds": 2.2989,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 200,
+          "Milliseconds": 3.2289,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 201,
+          "Milliseconds": 2.9038,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 202,
+          "Milliseconds": 2.9072,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 203,
+          "Milliseconds": 2.2335,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 204,
+          "Milliseconds": 1.3756,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 205,
+          "Milliseconds": 1.0006,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 206,
+          "Milliseconds": 2.4265,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 207,
+          "Milliseconds": 1.124,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 208,
+          "Milliseconds": 2.1648,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 209,
+          "Milliseconds": 1.2055,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 210,
+          "Milliseconds": 1.1716,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 211,
+          "Milliseconds": 1.432,
+          "AllocatedBytes": 716336
+        },
+        {
+          "Tick": 212,
+          "Milliseconds": 1.3016,
+          "AllocatedBytes": 715744
+        },
+        {
+          "Tick": 213,
+          "Milliseconds": 1.5295,
+          "AllocatedBytes": 716152
+        },
+        {
+          "Tick": 214,
+          "Milliseconds": 2.1084,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 215,
+          "Milliseconds": 0.9124,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 216,
+          "Milliseconds": 3.2592,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 217,
+          "Milliseconds": 2.2004,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 218,
+          "Milliseconds": 1.0485,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 219,
+          "Milliseconds": 2.3262,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 220,
+          "Milliseconds": 3.1363,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 221,
+          "Milliseconds": 1.6848,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 222,
+          "Milliseconds": 4.9289,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 223,
+          "Milliseconds": 1.1924,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 224,
+          "Milliseconds": 3.3301,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 225,
+          "Milliseconds": 1.959,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 226,
+          "Milliseconds": 3.4339,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 227,
+          "Milliseconds": 1.8263,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 228,
+          "Milliseconds": 2.9705,
+          "AllocatedBytes": 715120
+        },
+        {
+          "Tick": 229,
+          "Milliseconds": 0.868,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 230,
+          "Milliseconds": 1.0544,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 231,
+          "Milliseconds": 1.8592,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 232,
+          "Milliseconds": 3.8576,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 233,
+          "Milliseconds": 1.1227,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 234,
+          "Milliseconds": 1.0556,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 235,
+          "Milliseconds": 0.8511,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 236,
+          "Milliseconds": 0.8165,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 237,
+          "Milliseconds": 3.5788,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 238,
+          "Milliseconds": 2.0991,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 239,
+          "Milliseconds": 2.4164,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 240,
+          "Milliseconds": 0.8136,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 241,
+          "Milliseconds": 3.4183,
+          "AllocatedBytes": 716272
+        },
+        {
+          "Tick": 242,
+          "Milliseconds": 2.6656,
+          "AllocatedBytes": 715680
+        },
+        {
+          "Tick": 243,
+          "Milliseconds": 1.1367,
+          "AllocatedBytes": 716088
+        },
+        {
+          "Tick": 244,
+          "Milliseconds": 6.1383,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 245,
+          "Milliseconds": 0.8973,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 246,
+          "Milliseconds": 1.6256,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 247,
+          "Milliseconds": 1.669,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 248,
+          "Milliseconds": 3.9612,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 249,
+          "Milliseconds": 2.1753,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 250,
+          "Milliseconds": 2.9324,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 251,
+          "Milliseconds": 0.8578,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 252,
+          "Milliseconds": 1.9509,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 253,
+          "Milliseconds": 0.8419,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 254,
+          "Milliseconds": 2.8683,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 255,
+          "Milliseconds": 2.7898,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 256,
+          "Milliseconds": 1.6343,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 257,
+          "Milliseconds": 0.9936,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 258,
+          "Milliseconds": 0.8789,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 259,
+          "Milliseconds": 4.2429,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 260,
+          "Milliseconds": 2.269,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 261,
+          "Milliseconds": 1.0091,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 262,
+          "Milliseconds": 2.9599,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 263,
+          "Milliseconds": 2.0042,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 264,
+          "Milliseconds": 1.3852,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 265,
+          "Milliseconds": 3.5752,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 266,
+          "Milliseconds": 0.8348,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 267,
+          "Milliseconds": 1.0124,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 268,
+          "Milliseconds": 4.609,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 269,
+          "Milliseconds": 0.8228,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 270,
+          "Milliseconds": 0.9271,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 271,
+          "Milliseconds": 1.1434,
+          "AllocatedBytes": 716272
+        },
+        {
+          "Tick": 272,
+          "Milliseconds": 1.4437,
+          "AllocatedBytes": 715680
+        },
+        {
+          "Tick": 273,
+          "Milliseconds": 1.5558,
+          "AllocatedBytes": 716088
+        },
+        {
+          "Tick": 274,
+          "Milliseconds": 4.0513,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 275,
+          "Milliseconds": 0.8824,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 276,
+          "Milliseconds": 2.4536,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 277,
+          "Milliseconds": 0.8883,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 278,
+          "Milliseconds": 1.6471,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 279,
+          "Milliseconds": 3.6924,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 280,
+          "Milliseconds": 2.1143,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 281,
+          "Milliseconds": 0.8745,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 282,
+          "Milliseconds": 1.7414,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 283,
+          "Milliseconds": 0.7977,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 284,
+          "Milliseconds": 1.1931,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 285,
+          "Milliseconds": 1.7864,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 286,
+          "Milliseconds": 3.9835,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 287,
+          "Milliseconds": 0.7944,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 288,
+          "Milliseconds": 0.9323,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 289,
+          "Milliseconds": 1.3684,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 290,
+          "Milliseconds": 1.7547,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 291,
+          "Milliseconds": 3.3183,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 292,
+          "Milliseconds": 2.3429,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 293,
+          "Milliseconds": 1.188,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 294,
+          "Milliseconds": 2.4499,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 295,
+          "Milliseconds": 1.9291,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 296,
+          "Milliseconds": 1.5371,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 297,
+          "Milliseconds": 0.9081,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 298,
+          "Milliseconds": 4.2957,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 299,
+          "Milliseconds": 2.019,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 300,
+          "Milliseconds": 2.9406,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 301,
+          "Milliseconds": 1.3569,
+          "AllocatedBytes": 716272
+        },
+        {
+          "Tick": 302,
+          "Milliseconds": 1.0769,
+          "AllocatedBytes": 715680
+        },
+        {
+          "Tick": 303,
+          "Milliseconds": 0.9638,
+          "AllocatedBytes": 716088
+        },
+        {
+          "Tick": 304,
+          "Milliseconds": 2.7828,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 305,
+          "Milliseconds": 0.8827,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 306,
+          "Milliseconds": 1.7421,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 307,
+          "Milliseconds": 1.718,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 308,
+          "Milliseconds": 1.9528,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 309,
+          "Milliseconds": 0.97,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 310,
+          "Milliseconds": 3.6952,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 311,
+          "Milliseconds": 1.4483,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 312,
+          "Milliseconds": 0.8642,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 313,
+          "Milliseconds": 1.0593,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 314,
+          "Milliseconds": 0.9151,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 315,
+          "Milliseconds": 1.5066,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 316,
+          "Milliseconds": 2.8976,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 317,
+          "Milliseconds": 0.9192,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 318,
+          "Milliseconds": 0.8689,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 319,
+          "Milliseconds": 2.9919,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 320,
+          "Milliseconds": 0.8232,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 321,
+          "Milliseconds": 0.9296,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 322,
+          "Milliseconds": 1.7651,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 323,
+          "Milliseconds": 0.7381,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 324,
+          "Milliseconds": 0.7808,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 325,
+          "Milliseconds": 1.9572,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 326,
+          "Milliseconds": 0.5348,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 327,
+          "Milliseconds": 1.8427,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 328,
+          "Milliseconds": 2.0012,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 329,
+          "Milliseconds": 0.7926,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 330,
+          "Milliseconds": 0.7744,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 331,
+          "Milliseconds": 3.5377,
+          "AllocatedBytes": 716272
+        },
+        {
+          "Tick": 332,
+          "Milliseconds": 1.097,
+          "AllocatedBytes": 715680
+        },
+        {
+          "Tick": 333,
+          "Milliseconds": 2.0344,
+          "AllocatedBytes": 716088
+        },
+        {
+          "Tick": 334,
+          "Milliseconds": 2.7698,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 335,
+          "Milliseconds": 1.0138,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 336,
+          "Milliseconds": 0.8904,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 337,
+          "Milliseconds": 0.7681,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 338,
+          "Milliseconds": 0.9287,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 339,
+          "Milliseconds": 0.9348,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 340,
+          "Milliseconds": 1.6499,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 341,
+          "Milliseconds": 1.2043,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 342,
+          "Milliseconds": 0.9398,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 343,
+          "Milliseconds": 0.9935,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 344,
+          "Milliseconds": 1.0092,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 345,
+          "Milliseconds": 0.9012,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 346,
+          "Milliseconds": 1.6637,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 347,
+          "Milliseconds": 1.1404,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 348,
+          "Milliseconds": 1.1512,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 349,
+          "Milliseconds": 0.8399,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 350,
+          "Milliseconds": 0.8686,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 351,
+          "Milliseconds": 0.9753,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 352,
+          "Milliseconds": 1.5315,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 353,
+          "Milliseconds": 0.7453,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 354,
+          "Milliseconds": 0.764,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 355,
+          "Milliseconds": 1.0198,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 356,
+          "Milliseconds": 0.7997,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 357,
+          "Milliseconds": 1.0932,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 358,
+          "Milliseconds": 1.9455,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 359,
+          "Milliseconds": 0.781,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 360,
+          "Milliseconds": 1.1308,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 361,
+          "Milliseconds": 0.8643,
+          "AllocatedBytes": 716272
+        },
+        {
+          "Tick": 362,
+          "Milliseconds": 0.8109,
+          "AllocatedBytes": 715680
+        },
+        {
+          "Tick": 363,
+          "Milliseconds": 1.0466,
+          "AllocatedBytes": 716088
+        },
+        {
+          "Tick": 364,
+          "Milliseconds": 1.9411,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 365,
+          "Milliseconds": 1.3185,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 366,
+          "Milliseconds": 0.5663,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 367,
+          "Milliseconds": 0.7975,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 368,
+          "Milliseconds": 0.7031,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 369,
+          "Milliseconds": 0.7548,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 370,
+          "Milliseconds": 1.798,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 371,
+          "Milliseconds": 0.7781,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 372,
+          "Milliseconds": 0.6994,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 373,
+          "Milliseconds": 0.7172,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 374,
+          "Milliseconds": 0.6584,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 375,
+          "Milliseconds": 0.6879,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 376,
+          "Milliseconds": 3.9093,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 377,
+          "Milliseconds": 0.9996,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 378,
+          "Milliseconds": 1.276,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 379,
+          "Milliseconds": 0.7403,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 380,
+          "Milliseconds": 0.574,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 381,
+          "Milliseconds": 0.9793,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 382,
+          "Milliseconds": 1.72,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 383,
+          "Milliseconds": 0.6616,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 384,
+          "Milliseconds": 0.5718,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 385,
+          "Milliseconds": 0.5346,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 386,
+          "Milliseconds": 0.6566,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 387,
+          "Milliseconds": 0.9462,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 388,
+          "Milliseconds": 1.7302,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 389,
+          "Milliseconds": 1.0174,
+          "AllocatedBytes": 715056
+        },
+        {
+          "Tick": 390,
+          "Milliseconds": 1.0651,
+          "AllocatedBytes": 715056
+        }
+      ]
+    },
+    {
+      "Agents": 10000,
+      "BaseEntities": 10007,
+      "PeakEntities": 10009,
+      "WarmupTicks": 90,
+      "MeasuredTicks": 300,
+      "ChainSha256": "6bd4dbe4a34bbd23dae469a60dcd6d2586af0abf8c6b272d4e0087f6b5969590",
+      "FinalStateHash": "1d10fdfbff069aa56d63ceb7baa80a452b617ded4951a0e3c1be059c8436e4f0",
+      "P50Ms": 6.5322,
+      "P95Ms": 15.8914,
+      "P99Ms": 28.4114,
+      "MaxMs": 36.7541,
+      "MeanMs": 8.289860333333335,
+      "MeanAllocatedBytes": 6082657.04,
+      "TotalAllocatedBytes": 1824797112,
+      "Gen0": 248,
+      "Gen1": 229,
+      "Gen2": 229,
+      "WorkingSetBeforeBytes": 83824640,
+      "WorkingSetAfterBytes": 85852160,
+      "ProcessPeakWorkingSetBytes": 119054336,
+      "ProcessCpuMs": 3165.471,
+      "SampleLoopElapsedMs": 2495.1104,
+      "Samples": [
+        {
+          "Tick": 91,
+          "Milliseconds": 10.5631,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 92,
+          "Milliseconds": 17.6538,
+          "AllocatedBytes": 6085760
+        },
+        {
+          "Tick": 93,
+          "Milliseconds": 13.1937,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 94,
+          "Milliseconds": 28.4114,
+          "AllocatedBytes": 6081112
+        },
+        {
+          "Tick": 95,
+          "Milliseconds": 17.0464,
+          "AllocatedBytes": 6081224
+        },
+        {
+          "Tick": 96,
+          "Milliseconds": 6.0601,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 97,
+          "Milliseconds": 9.2152,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 98,
+          "Milliseconds": 5.727,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 99,
+          "Milliseconds": 5.8019,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 100,
+          "Milliseconds": 5.4157,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 101,
+          "Milliseconds": 5.5191,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 102,
+          "Milliseconds": 5.4148,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 103,
+          "Milliseconds": 7.5199,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 104,
+          "Milliseconds": 6.1146,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 105,
+          "Milliseconds": 6.481,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 106,
+          "Milliseconds": 5.726,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 107,
+          "Milliseconds": 5.7673,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 108,
+          "Milliseconds": 8.2555,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 109,
+          "Milliseconds": 6.3597,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 110,
+          "Milliseconds": 6.7326,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 111,
+          "Milliseconds": 6.2123,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 112,
+          "Milliseconds": 6.4077,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 113,
+          "Milliseconds": 6.396,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 114,
+          "Milliseconds": 6.6299,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 115,
+          "Milliseconds": 12.4032,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 116,
+          "Milliseconds": 14.3178,
+          "AllocatedBytes": 6084416
+        },
+        {
+          "Tick": 117,
+          "Milliseconds": 11.2006,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 118,
+          "Milliseconds": 15.3095,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 119,
+          "Milliseconds": 24.0832,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 120,
+          "Milliseconds": 27.7167,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 121,
+          "Milliseconds": 16.1167,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 122,
+          "Milliseconds": 28.4623,
+          "AllocatedBytes": 6077768
+        },
+        {
+          "Tick": 123,
+          "Milliseconds": 17.8802,
+          "AllocatedBytes": 6086256
+        },
+        {
+          "Tick": 124,
+          "Milliseconds": 7.5641,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 125,
+          "Milliseconds": 7.8401,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 126,
+          "Milliseconds": 6.0882,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 127,
+          "Milliseconds": 5.7009,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 128,
+          "Milliseconds": 6.3165,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 129,
+          "Milliseconds": 6.1688,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 130,
+          "Milliseconds": 6.011,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 131,
+          "Milliseconds": 15.2611,
+          "AllocatedBytes": 6085136
+        },
+        {
+          "Tick": 132,
+          "Milliseconds": 11.572,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 133,
+          "Milliseconds": 10.8289,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 134,
+          "Milliseconds": 7.0685,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 135,
+          "Milliseconds": 6.5322,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 136,
+          "Milliseconds": 7.9227,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 137,
+          "Milliseconds": 7.3058,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 138,
+          "Milliseconds": 7.246,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 139,
+          "Milliseconds": 6.399,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 140,
+          "Milliseconds": 7.4447,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 141,
+          "Milliseconds": 7.1387,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 142,
+          "Milliseconds": 11.6012,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 143,
+          "Milliseconds": 5.8862,
+          "AllocatedBytes": 6077472
+        },
+        {
+          "Tick": 144,
+          "Milliseconds": 6.1901,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 145,
+          "Milliseconds": 6.6476,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 146,
+          "Milliseconds": 10.142,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 147,
+          "Milliseconds": 10.1845,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 148,
+          "Milliseconds": 10.5129,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 149,
+          "Milliseconds": 9.5271,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 150,
+          "Milliseconds": 31.9518,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 151,
+          "Milliseconds": 10.7553,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 152,
+          "Milliseconds": 36.7541,
+          "AllocatedBytes": 6077768
+        },
+        {
+          "Tick": 153,
+          "Milliseconds": 15.8914,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 154,
+          "Milliseconds": 12.7391,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 155,
+          "Milliseconds": 8.9043,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 156,
+          "Milliseconds": 9.8661,
+          "AllocatedBytes": 6081112
+        },
+        {
+          "Tick": 157,
+          "Milliseconds": 8.9687,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 158,
+          "Milliseconds": 7.2618,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 159,
+          "Milliseconds": 6.0117,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 160,
+          "Milliseconds": 6.5475,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 161,
+          "Milliseconds": 5.5052,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 162,
+          "Milliseconds": 11.0417,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 163,
+          "Milliseconds": 7.6688,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 164,
+          "Milliseconds": 7.6211,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 165,
+          "Milliseconds": 10.2287,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 166,
+          "Milliseconds": 6.0728,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 167,
+          "Milliseconds": 9.1882,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 168,
+          "Milliseconds": 11.7755,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 169,
+          "Milliseconds": 14.9225,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 170,
+          "Milliseconds": 12.4917,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 171,
+          "Milliseconds": 9.6699,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 172,
+          "Milliseconds": 9.8153,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 173,
+          "Milliseconds": 7.6797,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 174,
+          "Milliseconds": 6.8512,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 175,
+          "Milliseconds": 8.4342,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 176,
+          "Milliseconds": 8.4855,
+          "AllocatedBytes": 6077296
+        },
+        {
+          "Tick": 177,
+          "Milliseconds": 8.4242,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 178,
+          "Milliseconds": 9.4075,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 179,
+          "Milliseconds": 9.4559,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 180,
+          "Milliseconds": 10.1854,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 181,
+          "Milliseconds": 8.5919,
+          "AllocatedBytes": 6086328
+        },
+        {
+          "Tick": 182,
+          "Milliseconds": 14.6594,
+          "AllocatedBytes": 6086168
+        },
+        {
+          "Tick": 183,
+          "Milliseconds": 12.1286,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 184,
+          "Milliseconds": 7.6688,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 185,
+          "Milliseconds": 11.5518,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 186,
+          "Milliseconds": 9.5626,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 187,
+          "Milliseconds": 8.1476,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 188,
+          "Milliseconds": 11.6373,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 189,
+          "Milliseconds": 11.7339,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 190,
+          "Milliseconds": 9.7961,
+          "AllocatedBytes": 6084472
+        },
+        {
+          "Tick": 191,
+          "Milliseconds": 11.2598,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 192,
+          "Milliseconds": 8.0243,
+          "AllocatedBytes": 6084136
+        },
+        {
+          "Tick": 193,
+          "Milliseconds": 8.5403,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 194,
+          "Milliseconds": 9.6012,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 195,
+          "Milliseconds": 7.5818,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 196,
+          "Milliseconds": 9.3699,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 197,
+          "Milliseconds": 5.6801,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 198,
+          "Milliseconds": 12.5225,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 199,
+          "Milliseconds": 7.7126,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 200,
+          "Milliseconds": 8.3786,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 201,
+          "Milliseconds": 12.9419,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 202,
+          "Milliseconds": 9.7188,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 203,
+          "Milliseconds": 14.6137,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 204,
+          "Milliseconds": 13.5205,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 205,
+          "Milliseconds": 13.2852,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 206,
+          "Milliseconds": 7.5126,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 207,
+          "Milliseconds": 6.9566,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 208,
+          "Milliseconds": 10.3072,
+          "AllocatedBytes": 6084192
+        },
+        {
+          "Tick": 209,
+          "Milliseconds": 9.9089,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 210,
+          "Milliseconds": 6.5402,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 211,
+          "Milliseconds": 9.1692,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 212,
+          "Milliseconds": 6.2869,
+          "AllocatedBytes": 6077768
+        },
+        {
+          "Tick": 213,
+          "Milliseconds": 7.3194,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 214,
+          "Milliseconds": 5.7511,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 215,
+          "Milliseconds": 7.7273,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 216,
+          "Milliseconds": 5.524,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 217,
+          "Milliseconds": 6.3445,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 218,
+          "Milliseconds": 4.8996,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 219,
+          "Milliseconds": 5.9447,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 220,
+          "Milliseconds": 5.9603,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 221,
+          "Milliseconds": 6.1302,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 222,
+          "Milliseconds": 5.4315,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 223,
+          "Milliseconds": 5.965,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 224,
+          "Milliseconds": 5.4243,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 225,
+          "Milliseconds": 5.3881,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 226,
+          "Milliseconds": 9.7217,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 227,
+          "Milliseconds": 5.5409,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 228,
+          "Milliseconds": 5.394,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 229,
+          "Milliseconds": 6.3965,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 230,
+          "Milliseconds": 9.137,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 231,
+          "Milliseconds": 10.7682,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 232,
+          "Milliseconds": 11.5925,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 233,
+          "Milliseconds": 7.0331,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 234,
+          "Milliseconds": 9.8999,
+          "AllocatedBytes": 6084200
+        },
+        {
+          "Tick": 235,
+          "Milliseconds": 6.045,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 236,
+          "Milliseconds": 8.4276,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 237,
+          "Milliseconds": 11.4292,
+          "AllocatedBytes": 6084712
+        },
+        {
+          "Tick": 238,
+          "Milliseconds": 11.8397,
+          "AllocatedBytes": 6081112
+        },
+        {
+          "Tick": 239,
+          "Milliseconds": 9.0235,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 240,
+          "Milliseconds": 13.7745,
+          "AllocatedBytes": 6084136
+        },
+        {
+          "Tick": 241,
+          "Milliseconds": 7.4672,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 242,
+          "Milliseconds": 6.1957,
+          "AllocatedBytes": 6077768
+        },
+        {
+          "Tick": 243,
+          "Milliseconds": 6.0321,
+          "AllocatedBytes": 6084624
+        },
+        {
+          "Tick": 244,
+          "Milliseconds": 5.8387,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 245,
+          "Milliseconds": 6.2866,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 246,
+          "Milliseconds": 5.3211,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 247,
+          "Milliseconds": 5.9858,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 248,
+          "Milliseconds": 5.417,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 249,
+          "Milliseconds": 5.5853,
+          "AllocatedBytes": 6084048
+        },
+        {
+          "Tick": 250,
+          "Milliseconds": 5.4271,
+          "AllocatedBytes": 6077672
+        },
+        {
+          "Tick": 251,
+          "Milliseconds": 5.3456,
+          "AllocatedBytes": 6084688
+        },
+        {
+          "Tick": 252,
+          "Milliseconds": 5.9112,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 253,
+          "Milliseconds": 5.6701,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 254,
+          "Milliseconds": 6.2121,
+          "AllocatedBytes": 6079824
+        },
+        {
+          "Tick": 255,
+          "Milliseconds": 5.4242,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 256,
+          "Milliseconds": 5.5508,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 257,
+          "Milliseconds": 5.4985,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 258,
+          "Milliseconds": 5.5311,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 259,
+          "Milliseconds": 6.0508,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 260,
+          "Milliseconds": 5.5071,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 261,
+          "Milliseconds": 5.4849,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 262,
+          "Milliseconds": 5.6242,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 263,
+          "Milliseconds": 5.3903,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 264,
+          "Milliseconds": 5.5679,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 265,
+          "Milliseconds": 5.2876,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 266,
+          "Milliseconds": 5.4731,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 267,
+          "Milliseconds": 5.5167,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 268,
+          "Milliseconds": 5.7545,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 269,
+          "Milliseconds": 11.2084,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 270,
+          "Milliseconds": 5.7919,
+          "AllocatedBytes": 6083984
+        },
+        {
+          "Tick": 271,
+          "Milliseconds": 7.6648,
+          "AllocatedBytes": 6086496
+        },
+        {
+          "Tick": 272,
+          "Milliseconds": 5.8025,
+          "AllocatedBytes": 6086168
+        },
+        {
+          "Tick": 273,
+          "Milliseconds": 7.3914,
+          "AllocatedBytes": 6086312
+        },
+        {
+          "Tick": 274,
+          "Milliseconds": 5.6629,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 275,
+          "Milliseconds": 5.4947,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 276,
+          "Milliseconds": 5.2604,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 277,
+          "Milliseconds": 6.093,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 278,
+          "Milliseconds": 5.4568,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 279,
+          "Milliseconds": 5.5217,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 280,
+          "Milliseconds": 5.575,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 281,
+          "Milliseconds": 5.3735,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 282,
+          "Milliseconds": 5.5868,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 283,
+          "Milliseconds": 5.3764,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 284,
+          "Milliseconds": 5.615,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 285,
+          "Milliseconds": 6.0416,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 286,
+          "Milliseconds": 5.4736,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 287,
+          "Milliseconds": 5.503,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 288,
+          "Milliseconds": 5.4765,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 289,
+          "Milliseconds": 5.4663,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 290,
+          "Milliseconds": 5.4945,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 291,
+          "Milliseconds": 5.4039,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 292,
+          "Milliseconds": 5.4944,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 293,
+          "Milliseconds": 8.2792,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 294,
+          "Milliseconds": 6.026,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 295,
+          "Milliseconds": 5.5834,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 296,
+          "Milliseconds": 7.4316,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 297,
+          "Milliseconds": 8.3965,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 298,
+          "Milliseconds": 9.895,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 299,
+          "Milliseconds": 6.623,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 300,
+          "Milliseconds": 8.0692,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 301,
+          "Milliseconds": 19.7471,
+          "AllocatedBytes": 6078360
+        },
+        {
+          "Tick": 302,
+          "Milliseconds": 10.7857,
+          "AllocatedBytes": 6084320
+        },
+        {
+          "Tick": 303,
+          "Milliseconds": 8.3041,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 304,
+          "Milliseconds": 10.077,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 305,
+          "Milliseconds": 10.5542,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 306,
+          "Milliseconds": 9.2017,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 307,
+          "Milliseconds": 6.5884,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 308,
+          "Milliseconds": 7.6004,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 309,
+          "Milliseconds": 6.6367,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 310,
+          "Milliseconds": 6.0725,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 311,
+          "Milliseconds": 5.5479,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 312,
+          "Milliseconds": 5.7548,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 313,
+          "Milliseconds": 5.5456,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 314,
+          "Milliseconds": 5.6893,
+          "AllocatedBytes": 6077176
+        },
+        {
+          "Tick": 315,
+          "Milliseconds": 9.0338,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 316,
+          "Milliseconds": 5.5898,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 317,
+          "Milliseconds": 5.6123,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 318,
+          "Milliseconds": 6.0619,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 319,
+          "Milliseconds": 5.7272,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 320,
+          "Milliseconds": 7.0203,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 321,
+          "Milliseconds": 5.7335,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 322,
+          "Milliseconds": 6.0564,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 323,
+          "Milliseconds": 5.7327,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 324,
+          "Milliseconds": 8.8925,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 325,
+          "Milliseconds": 13.1499,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 326,
+          "Milliseconds": 17.0503,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 327,
+          "Milliseconds": 7.7731,
+          "AllocatedBytes": 6082696
+        },
+        {
+          "Tick": 328,
+          "Milliseconds": 4.8237,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 329,
+          "Milliseconds": 5.0791,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 330,
+          "Milliseconds": 5.9109,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 331,
+          "Milliseconds": 6.4075,
+          "AllocatedBytes": 6086496
+        },
+        {
+          "Tick": 332,
+          "Milliseconds": 5.7926,
+          "AllocatedBytes": 6086112
+        },
+        {
+          "Tick": 333,
+          "Milliseconds": 19.4068,
+          "AllocatedBytes": 6086312
+        },
+        {
+          "Tick": 334,
+          "Milliseconds": 9.1437,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 335,
+          "Milliseconds": 5.6931,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 336,
+          "Milliseconds": 6.0261,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 337,
+          "Milliseconds": 5.6809,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 338,
+          "Milliseconds": 5.6538,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 339,
+          "Milliseconds": 5.8911,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 340,
+          "Milliseconds": 5.8611,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 341,
+          "Milliseconds": 5.2794,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 342,
+          "Milliseconds": 5.7248,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 343,
+          "Milliseconds": 5.2693,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 344,
+          "Milliseconds": 5.4076,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 345,
+          "Milliseconds": 5.7372,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 346,
+          "Milliseconds": 5.6398,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 347,
+          "Milliseconds": 5.8972,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 348,
+          "Milliseconds": 5.7721,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 349,
+          "Milliseconds": 5.8283,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 350,
+          "Milliseconds": 5.5458,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 351,
+          "Milliseconds": 5.8944,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 352,
+          "Milliseconds": 5.3252,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 353,
+          "Milliseconds": 5.6386,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 354,
+          "Milliseconds": 5.4217,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 355,
+          "Milliseconds": 5.4543,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 356,
+          "Milliseconds": 7.352,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 357,
+          "Milliseconds": 6.3593,
+          "AllocatedBytes": 6085136
+        },
+        {
+          "Tick": 358,
+          "Milliseconds": 5.086,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 359,
+          "Milliseconds": 5.8423,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 360,
+          "Milliseconds": 6.092,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 361,
+          "Milliseconds": 6.93,
+          "AllocatedBytes": 6086496
+        },
+        {
+          "Tick": 362,
+          "Milliseconds": 6.5492,
+          "AllocatedBytes": 6086112
+        },
+        {
+          "Tick": 363,
+          "Milliseconds": 4.9037,
+          "AllocatedBytes": 6078176
+        },
+        {
+          "Tick": 364,
+          "Milliseconds": 7.0713,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 365,
+          "Milliseconds": 9.1131,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 366,
+          "Milliseconds": 5.2466,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 367,
+          "Milliseconds": 5.987,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 368,
+          "Milliseconds": 5.9921,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 369,
+          "Milliseconds": 5.4855,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 370,
+          "Milliseconds": 5.4686,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 371,
+          "Milliseconds": 5.671,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 372,
+          "Milliseconds": 5.3958,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 373,
+          "Milliseconds": 5.5923,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 374,
+          "Milliseconds": 5.684,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 375,
+          "Milliseconds": 5.3114,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 376,
+          "Milliseconds": 6.0757,
+          "AllocatedBytes": 6083328
+        },
+        {
+          "Tick": 377,
+          "Milliseconds": 5.6532,
+          "AllocatedBytes": 6085224
+        },
+        {
+          "Tick": 378,
+          "Milliseconds": 6.0496,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 379,
+          "Milliseconds": 14.3314,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 380,
+          "Milliseconds": 11.9713,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 381,
+          "Milliseconds": 14.3597,
+          "AllocatedBytes": 6083840
+        },
+        {
+          "Tick": 382,
+          "Milliseconds": 8.5617,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 383,
+          "Milliseconds": 8.7362,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 384,
+          "Milliseconds": 8.2251,
+          "AllocatedBytes": 6085280
+        },
+        {
+          "Tick": 385,
+          "Milliseconds": 7.4308,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 386,
+          "Milliseconds": 16.7439,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 387,
+          "Milliseconds": 10.71,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 388,
+          "Milliseconds": 5.2486,
+          "AllocatedBytes": 6077144
+        },
+        {
+          "Tick": 389,
+          "Milliseconds": 17.7387,
+          "AllocatedBytes": 6085192
+        },
+        {
+          "Tick": 390,
+          "Milliseconds": 6.817,
+          "AllocatedBytes": 6077144
+        }
+      ]
+    }
+  ]
+}

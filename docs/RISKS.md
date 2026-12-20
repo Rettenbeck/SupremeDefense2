@@ -4,7 +4,7 @@ Konzeptionelle Einschätzung, ergänzt durch T03–T09-Messungen. Risiko = techn
 
 | Risiko | Einschätzung | Minderung / Nachweis |
 |---|---|---|
-| Determinismus (Zahlen, Order, Mods, Parallelität) | sehr hoch | T03 Fixed-Point/RNG/600-Tick-Hashkette bestanden; Windows/Mods/Parallelität/Vollsimulation offen |
+| Determinismus (Zahlen, Order, Mods, Parallelität) | sehr hoch | T03 und produktive 01.4 volle Hashketten Linux bestanden; Windows v0.1.2 Nutzer-Hashes exakt, v0.1.3 Vollkette/Mods/Parallelität/Vollsimulation offen |
 | Dynamische Navigation bei 4096² | sehr hoch | T04: 230 ms globaler Rebuild und ca. 208 MiB Arrays; regionale isolierte Felder günstig. Deterministische Budgetierung/Hierarchie/Profiles weiter evaluieren |
 | ECS und dynamische Mod-Typen | hoch | T02/T05 Registrierung/Codec-Roundtrip erprobt; Lifecycle, vollständige Mod-API, Trust/Dependency-Manager weiter offen |
 | Multiplayer Lockstep/Desync, hoher RTT, Hostverlust | hoch | T06 8 TCP-Clients auf Loopback, Save-Neulobby/Fault/Hash-Diff bestanden, high Delay Barrier > Tickbudget. Pipeline/Input-Delay, Auth/TLS/LAN-WAN/Host-Abbruch offen |
@@ -21,3 +21,5 @@ Konzeptionelle Einschätzung, ergänzt durch T03–T09-Messungen. Risiko = techn
 | Lizenz/Distribution | offen | Apache-2.0 für Code bestätigt, Dependencies/Assets/Docs/Distribution vor öffentlicher Freigabe prüfen |
 
 Siehe [Performance](development/PERFORMANCE_TARGETS.md), [Evaluation](development/TECHNICAL_EVALUATION.md), [Offene Fragen](OPEN_QUESTIONS.md).
+
+01.4: Hashbuffer-Allokationen durch Streaming um ~69 % im 10k-Foundation-Step reduziert, p95 11,53ms. Full-frame Snapshot, Sortierung, restliche ~1,90 MB/Tick und GC, Map-/Combat-Latenzen/Clusterlast sowie Hardwarevariation bleiben Risiken. Keine neue verbindliche Lastgrenze; Profiling vor weiterem Optimieren.

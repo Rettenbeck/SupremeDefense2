@@ -1,0 +1,23 @@
+Supreme Defense 2 - Simulation Loop (01.3)
+Fixed-tick marker simulation; no tower defense gameplay yet.
+seed=42
+ticks_per_second=30
+state_hash_0=94b4e2a8a53c2f3d15f61ef23f76154494f97eaaeaff0fd59d9ffc80f305be8d
+malformed_batch=WrongTick,state_unchanged
+commands_tick_1=Unauthorized,Applied:6,SourceAlreadyUsed,Applied:7
+marker_6_after_tick_1=11.033334,19.966667
+pending_tick_2=echo:6
+state_hash_1=a9c3765e74b9984174a654fbdd40b2e386c3db7deb2e32c68f9ec36d282ee7e4
+system_tick_2=echo:6,spawned:8
+state_hash_2=ff7c9eea454491181d9d597af52e3ba0ae374f1eb56f3731b16b854ed3ab0ff2
+state_hash_30=cf3286f230b66e2ccb1e69101737f759e0f8956db8f6e423bcf1d6fddaa3a6ac
+completed_ticks=600
+simulated_seconds=20
+entities=8
+next_entity_id=9
+marker_6_after_tick_600=31.00044,-0.00002
+remainder=0,0
+immutable_frame=ok
+field_diff=entities[6].sd2.position.x.raw
+state_hash_600=f48fb4c2bc7a32e0a6f565016e77af5d874b214e1ad4bbfd76ae742af2c8d423
+SD2_SIM_PASS

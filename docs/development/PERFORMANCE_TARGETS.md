@@ -23,3 +23,7 @@ REQ-PERF-001–002, REQ-SIM-002. Nutzer hat ausdrücklich als Diskussionsgrundla
 Baseline Hardware: OS, CPU, RAM, GPU, Treiber/.NET/Godot-/Engine-Version, Build-Konfiguration, Testdauer, Warm-up, Seed und Datensatz notieren. Benchmark-Tickzeit ohne Render getrennt von FPS, Debug/Release getrennt. Korrektheit vor Durchsatz. Nutzerhardware noch erfragen, wenn Tests anstehen.
 
 **00.4:** [Engineering-Vertrag](../specification/06_ENGINEERING.md) konkretisiert workload gates. Keine feste TPS/FPS-Garantie; 30 TPS Kandidat, Nutzerzielwerte 4096²/10k/8 vorläufig. v0.0.5 Launch bestätigt, keine neue Messung.
+
+## Produktiver Foundation-Step 01.4
+
+[Messbericht und Rohsamples](implementation/PHASE_014_VALIDATION.md): 1k/10k bewegte generische Agents plus 7–9 relationale Entities, echte Commands/Movement/Frame/Hash. 3×300 Samples nach je 90 Warmup, Release Linux x64; 10k vor/nach Streaming-Hash p50 8,54/5,78ms, p95 17,60/11,53ms, p99 28,46/15,10ms; 6,08/1,90 MB managed Thread-Allokationen je Tick. 0/900 optimierte 10k-Messwerte >33,33ms, 1k weiterhin ein Ausreißer. Keine Garantie, keine 4096² Navigation oder Kampf; Restallokationen, größere Replays, realistische Query-/Combat-/Terrainlast und Nutzerhardware später. Kein vorgeschriebener FPS/TPS-Grenzwert.

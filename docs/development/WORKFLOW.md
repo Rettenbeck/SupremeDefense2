@@ -23,3 +23,5 @@ Zukünftig Skripte passend zu Windows/VS Code: setup.ps1, build.ps1, test.ps1, r
 **01.2:** produktive World-/Lifecycle-Tests sind Teil derselben SD2.Tests-Suite; `--ecs` ist neuer CLI-Smoke, `--demo` prüft weiterhin 01.1. Nutzer bestätigte 01.1 Windows-Smoke. Vollständiges Repo mit exakt gepinnten Arch-/RID-Locks und Drittanbieter-Notices, keine öffentlichen Mod-APIs.
 
 **01.3:** `--sim` ist neuer CLI-Smoke; `--sim --seed 99` alternatives Sample, alte `--ecs`/`--demo` weiterhin identisch. Native Test-Suite plus unabhängiger Python-Oracle für kleine Golden-Fixture (kein Produktionsdependency). F17–F20 erst 01.4.
+
+**01.4:** Headless-CLI `--validate` für neuen Smoke; Hashvergleich und synthetischer Benchmark getrennt ausführbar, `--bench --json` für Rohsamples. `Run Demo.cmd` startet dies. Unabhängige Python-Skripte im Ergebnisordner optional zur Diagnose, kein Produktionsdependency. [Bericht 01.4](implementation/PHASE_014_VALIDATION.md).
