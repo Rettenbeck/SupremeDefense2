@@ -35,3 +35,22 @@ Linux mit Linux-Godot-Editorpfad und export linux-x64 für unabhängigen Headles
 Quellen: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html · https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html · https://learn.microsoft.com/dotnet/core/deploying/ · https://godotengine.org/license/
 
 **Stand v0.0.6:** Nutzer bestätigte v0.0.5 Windows-Start. Das obige Kommando beschreibt einen möglichen Neu-Export aus v0.0.6 (nicht mitgeliefert oder für diese Dokuiteration ausgeführt); für Nutzer genügt der vorherige v0.0.5 Binary-Stand. Quellarchiv neu; Apache-2.0 für Programmcode, Release-Tool kopiert und prüft Code-Lizenzdateien, ursprüngliche Drittanbieter-Notices unverändert.
+
+## Produktive Headless Foundation ab v0.1.0 (Phase 01.1)
+
+Dieses Paket enthält bewusst weder Godot noch Gameplay. Als Windows x64 ZIP vollständig entpacken und `Run Demo.cmd` doppelklicken oder in PowerShell ` .\SD2.Headless.exe --demo` ausführen. Erwartet: `SD2_FOUNDATION_PASS`, Exit code 0. Kein installiertes .NET SDK und kein Godot notwendig; OS-Voraussetzungen bleiben, nicht signiert. `--help`, `--version`, `--demo --seed 123` werden unterstützt. Das alte Rendering-Lab bleibt ein getrenntes Experiment.
+
+Erstellen ohne Godot aus sauberem Git-Checkout (SDK 10.0.405, Runtime 10.0.16, NuGet-Zugang, RID-Lockfiles; pro Paket frisches Ausgabeverzeichnis):
+
+```powershell
+dotnet restore experiments/T09.Release/T09.Release.csproj --locked-mode -m:1
+dotnet build experiments/T09.Release/T09.Release.csproj -c Release --no-restore -m:1
+$tool = "experiments/T09.Release/bin/Release/net10.0/T09.Release.dll"
+dotnet $tool headless win-x64 artifacts/headless-win-local
+dotnet $tool verify artifacts/headless-win-local/SupremeDefense2-Headless-v0.1.0-win-x64.zip
+dotnet $tool headless linux-x64 artifacts/headless-linux-local
+dotnet $tool verify artifacts/headless-linux-local/SupremeDefense2-Headless-v0.1.0-linux-x64.zip
+dotnet $tool source v0.1.0 artifacts/source-local
+```
+
+Der Archive-Validator prüft zusätzlich PE/ELF x64, Core/Headless-Assemblies und .NET-Runtime-Konfiguration, keine Test-/Godot-Assemblies, eigene Lizenz und Runtime-Notices. Vollständige Quellen und Testdokumentation gehören in das Source-ZIP, nicht in das Runtime-ZIP. Windows-Run bleibt manuelles Gate, Linux-Smoke separat. Ergebnisse: [Phase 01.1](../implementation/PHASE_011_FOUNDATION.md).
