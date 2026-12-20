@@ -1,0 +1,22 @@
+{
+  "win-x64": {
+    "file": "SupremeDefense2-Headless-v0.1.1-win-x64.zip",
+    "size": 37439456,
+    "sha256": "8c1f198e5f58612262df0b6bfe1727019ae98ec34ec14022a5341bf0e54d8be7",
+    "commit": "a5f2bd78f7e1e3ed6a952d1776ad83987b2ddc07",
+    "files": 220,
+    "archive_verification": "pass",
+    "ecs_notices_byte_equality": "pass",
+    "execution": "not run (Windows not available); PE32+ x86-64 console"
+  },
+  "linux-x64": {
+    "file": "SupremeDefense2-Headless-v0.1.1-linux-x64.zip",
+    "size": 37521269,
+    "sha256": "36d266f34ce1722efb3d230038c33215741277057aab2cd7dfceb8df1dd8e14d",
+    "commit": "a5f2bd78f7e1e3ed6a952d1776ad83987b2ddc07",
+    "files": 219,
+    "archive_verification": "pass",
+    "ecs_notices_byte_equality": "pass",
+    "execution": "pass, extracted native launcher; SDK removed from PATH, DOTNET_ROOT and DOTNET_CLI_HOME unset; ECS and numeric demo byte-identical to Release"
+  }
+}

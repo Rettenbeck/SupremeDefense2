@@ -1,0 +1,3 @@
+BUILD_PASS restore
+BUILD_PASS publish
+T09_HEADLESS_PASS target=win-x64 files=220 bytes=37439456 sha256=8c1f198e5f58612262df0b6bfe1727019ae98ec34ec14022a5341bf0e54d8be7 archive=/workspace/scratch/664c6a135392/SupremeDefense2/artifacts/phase012/final-win/SupremeDefense2-Headless-v0.1.1-win-x64.zip

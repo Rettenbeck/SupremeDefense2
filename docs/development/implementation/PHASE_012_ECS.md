@@ -29,3 +29,7 @@ T08 volle historische Regression: 42/42 (inkl. tatsächlicher TCP-Probe, Godot H
 Keine Aussage über 10k vollständige Gegner, 4096² Map-Simulation, Netz-Determinismus, integrierte ECS-Performance oder Thread-Sicherheit. Native xUnit Runner wie 01.1; Windows-PowerShell/optional MTP nicht neu geprüft. Tests der 01.3/01.4 nicht vorziehen.
 
 Nächster Meilenstein 01.3: F12–F16 Tick, Commands, sample Movement, immutable Read Model, kanonischer Hash.
+
+## Release-Gates
+
+Sauberer Implementierungscommit a5f2bd7 (vollständige Revision in Manifesten) als Basis zweier self-contained .NET 10.0.16 Headless-Pakete. Gepinnte RID Lockfiles, Restore/Publish erfolgreich, PE32+ AMD64 / ELF64 x86-64 und Runtime, SD2.Simulation und alle sechs Runtime-NuGet-Assemblies und 14 ECS-Notice-/Origin-Dateien geprüft; keine Godot-/Test-DLLs. Windows ZIP 220 Payload-Dateien, 37.439.456 Byte; Linux ZIP 219 Payload-Dateien, 37.521.269 Byte. ZIP-Manifeste mit jedem SHA-256, separat verifiziert. Linux-EXE aus entpacktem ZIP ohne SDK im PATH und ohne DOTNET_ROOT/DOTNET_CLI_HOME: --ecs und --demo exakt gleich der Release-Build-Ausgabe, --version 0.1.1; numerische Ausgabe auch byte-identisch zu v0.1.0. Windows-Cross-Publish plus statische Prüfung erfolgreich; nativer Windows-Lauf beim Nutzer offen. Source-Archiv enthält komplettes Git-Repo mit Historie/Tag, keine SDK-/NuGet-/Build-Binaries. Paketergebnisse und Manifeste in experiments/results/PHASE-012; Dokumentationscommit nach Binary-Build, keine produktiven Quellcodeänderungen zwischen diesen Commits.
