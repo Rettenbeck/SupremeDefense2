@@ -1,0 +1,21 @@
+Supreme Defense 2 - Rules Foundation (02.1)
+default_definitions=6
+default_rules_sha256=da0e91b36c534228a4527af473ceeb9b2723065c04b298196b17028787d4664d
+patch_AB_rules_sha256=eb0ada4f49dd3871ed1be638b7064e63c1920440afe10ec07cfde26e6619c239
+patch_BA_rules_sha256=b291a4b2bbdda1215b3a03c34e4773dda7412dd8830a9a03ee9ebdb803f6ddc6
+export_roundtrip=identical
+velocity_x_default=1.000001
+velocity_x_AB=3.25
+velocity_x_BA=2.5
+tower_children_default=1,AB=2
+removed_definition=core:fixture_unused
+added_definition=lab:secondary_weapon
+entities_at_start=7
+child_5=lab:secondary_weapon,parent:3,owner:inherited
+rules_state_hash_0=8d183c33ee82b4034e0dcf4eb3c095044e4dcda51ebbf9b1f97c469d04603690
+agent_default_x_after_30=101.000001
+agent_patched_x_after_30=103.25
+second_instance_x_after_30=113.25
+rules_state_hash_30=af3785c119497df49ad2971a4e6d8a8c50e913e39c97946d2a91ffe9b0e138c6
+roundtrip_tick_hashes=31/31
+SD2_RULES_PASS
