@@ -17,8 +17,8 @@ public static class Program
         if (args is ["--help"] or ["-h"])
         {
             output.WriteLine("Supreme Defense 2 - Foundation (01.1)");
-            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --help | --version]");
-            output.WriteLine("A deterministic numeric demonstration, not a game simulation.");
+            output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --help | --version]");
+            output.WriteLine("Deterministic numeric and ECS lifecycle demonstrations, not a playable game.");
             return 0;
         }
 
@@ -26,6 +26,12 @@ public static class Program
         {
             output.WriteLine(typeof(Program).Assembly.GetName().Version!.ToString(3));
             return 0;
+        }
+
+        if (args is ["--ecs"])
+        {
+            try { EcsDemo.Run(output); return 0; }
+            catch (Exception ex) { error.WriteLine("ECS demo failed: " + ex.Message); return 1; }
         }
 
         ulong seed = 42;

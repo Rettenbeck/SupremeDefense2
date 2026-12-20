@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="SD2 technical probes" tests="42" failures="0" skipped="0">
+  <testcase name="runner-selftest" classname="SD2.Probes" time="1.360758">
+    <system-out>runner-selftest.log</system-out>
+  </testcase>
+  <testcase name="T01-cli-restore" classname="SD2.Probes" time="2.806076">
+    <system-out>T01-cli-restore.log</system-out>
+  </testcase>
+  <testcase name="T01-cli-build" classname="SD2.Probes" time="2.300372">
+    <system-out>T01-cli-build.log</system-out>
+  </testcase>
+  <testcase name="T01-runtime" classname="SD2.Probes" time="0.183056">
+    <system-out>T01-runtime.log</system-out>
+  </testcase>
+  <testcase name="T02-ecs-restore" classname="SD2.Probes" time="1.924660">
+    <system-out>T02-ecs-restore.log</system-out>
+  </testcase>
+  <testcase name="T02-ecs-build" classname="SD2.Probes" time="1.736978">
+    <system-out>T02-ecs-build.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-restore" classname="SD2.Probes" time="1.938434">
+    <system-out>T02-mod-restore.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-build" classname="SD2.Probes" time="1.498331">
+    <system-out>T02-mod-build.log</system-out>
+  </testcase>
+  <testcase name="T02-candidates" classname="SD2.Probes" time="3.999015">
+    <system-out>T02-candidates.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Arch-before" classname="SD2.Probes" time="0.200524">
+    <system-out>T02-mod-Arch-before.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Arch-after" classname="SD2.Probes" time="0.162319">
+    <system-out>T02-mod-Arch-after.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Friflo-before" classname="SD2.Probes" time="0.228815">
+    <system-out>T02-mod-Friflo-before.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Friflo-after" classname="SD2.Probes" time="0.236164">
+    <system-out>T02-mod-Friflo-after.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Flecs.NET-before" classname="SD2.Probes" time="0.202730">
+    <system-out>T02-mod-Flecs.NET-before.log</system-out>
+  </testcase>
+  <testcase name="T02-mod-Flecs.NET-after" classname="SD2.Probes" time="0.271147">
+    <system-out>T02-mod-Flecs.NET-after.log</system-out>
+  </testcase>
+  <testcase name="T03-restore" classname="SD2.Probes" time="1.280728">
+    <system-out>T03-restore.log</system-out>
+  </testcase>
+  <testcase name="T03-build" classname="SD2.Probes" time="1.420193">
+    <system-out>T03-build.log</system-out>
+  </testcase>
+  <testcase name="T03-determinism" classname="SD2.Probes" time="2.629923">
+    <system-out>T03-determinism.log</system-out>
+  </testcase>
+  <testcase name="T03-replay" classname="SD2.Probes" time="1.519014">
+    <system-out>T03-replay.log</system-out>
+  </testcase>
+  <testcase name="T04-restore" classname="SD2.Probes" time="1.928992">
+    <system-out>T04-restore.log</system-out>
+  </testcase>
+  <testcase name="T04-build" classname="SD2.Probes" time="1.243897">
+    <system-out>T04-build.log</system-out>
+  </testcase>
+  <testcase name="T04-navigation" classname="SD2.Probes" time="10.022842">
+    <system-out>T04-navigation.log</system-out>
+  </testcase>
+  <testcase name="T05-mod-restore" classname="SD2.Probes" time="1.941602">
+    <system-out>T05-mod-restore.log</system-out>
+  </testcase>
+  <testcase name="T05-mod-build" classname="SD2.Probes" time="2.566498">
+    <system-out>T05-mod-build.log</system-out>
+  </testcase>
+  <testcase name="T05-rules-restore" classname="SD2.Probes" time="2.751104">
+    <system-out>T05-rules-restore.log</system-out>
+  </testcase>
+  <testcase name="T05-rules-build" classname="SD2.Probes" time="2.033307">
+    <system-out>T05-rules-build.log</system-out>
+  </testcase>
+  <testcase name="T05-rules-persistence" classname="SD2.Probes" time="0.649213">
+    <system-out>T05-rules-persistence.log</system-out>
+  </testcase>
+  <testcase name="T05-replay" classname="SD2.Probes" time="0.693100">
+    <system-out>T05-replay.log</system-out>
+  </testcase>
+  <testcase name="T05-extract" classname="SD2.Probes" time="0.411185">
+    <system-out>T05-extract.log</system-out>
+  </testcase>
+  <testcase name="T06-restore" classname="SD2.Probes" time="2.532951">
+    <system-out>T06-restore.log</system-out>
+  </testcase>
+  <testcase name="T06-build" classname="SD2.Probes" time="2.192708">
+    <system-out>T06-build.log</system-out>
+  </testcase>
+  <testcase name="T06-network" classname="SD2.Probes" time="21.470530">
+    <system-out>T06-network.log</system-out>
+  </testcase>
+  <testcase name="T06-replay" classname="SD2.Probes" time="0.357277">
+    <system-out>T06-replay.log</system-out>
+  </testcase>
+  <testcase name="T01-godot-restore" classname="SD2.Probes" time="2.954386">
+    <system-out>T01-godot-restore.log</system-out>
+  </testcase>
+  <testcase name="T01-godot-build" classname="SD2.Probes" time="9.336625">
+    <system-out>T01-godot-build.log</system-out>
+  </testcase>
+  <testcase name="T01-godot-import" classname="SD2.Probes" time="8.504027">
+    <system-out>T01-godot-import.log</system-out>
+  </testcase>
+  <testcase name="T01-godot" classname="SD2.Probes" time="0.624029">
+    <system-out>T01-godot.log</system-out>
+  </testcase>
+  <testcase name="T07-model-tests" classname="SD2.Probes" time="1.050358">
+    <system-out>T07-model-tests.log</system-out>
+  </testcase>
+  <testcase name="T07-godot-restore" classname="SD2.Probes" time="3.062180">
+    <system-out>T07-godot-restore.log</system-out>
+  </testcase>
+  <testcase name="T07-godot-build" classname="SD2.Probes" time="9.962565">
+    <system-out>T07-godot-build.log</system-out>
+  </testcase>
+  <testcase name="T07-godot-import" classname="SD2.Probes" time="6.899361">
+    <system-out>T07-godot-import.log</system-out>
+  </testcase>
+  <testcase name="T07-godot" classname="SD2.Probes" time="1.161788">
+    <system-out>T07-godot.log</system-out>
+  </testcase>
+</testsuite>

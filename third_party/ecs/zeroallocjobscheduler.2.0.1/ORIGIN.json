@@ -1,0 +1,16 @@
+{
+  "id": "ZeroAllocJobScheduler",
+  "version": "2.0.1",
+  "authors": "genaray",
+  "license": "Apache-2.0",
+  "projectUrl": "https://github.com/genaray/ZeroAllocJobScheduler",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genaray/ZeroAllocJobScheduler.git",
+    "commit": "71dfca9f3114f9302a1cafdd4594ee9bf0c08772"
+  },
+  "nupkg_sha512": "7d0e3f7cd6b949761a8ba442ebb31f37198552e32d2039fdb871783ec7dd49bc64e595135f064de54bbe3654f08db568c8ea3cfb285452db1cf271ab442170d6",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/zeroallocjobscheduler/2.0.1/zeroallocjobscheduler.2.0.1.nupkg",
+  "included_package_notices": [],
+  "upstream_license_url": "https://raw.githubusercontent.com/genaray/Arch.ZeroAllocJobScheduler/71dfca9f3114f9302a1cafdd4594ee9bf0c08772/LICENSE.MD"
+}

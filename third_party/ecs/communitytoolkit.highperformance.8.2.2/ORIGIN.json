@@ -1,0 +1,19 @@
+{
+  "id": "CommunityToolkit.HighPerformance",
+  "version": "8.2.2",
+  "authors": "Microsoft",
+  "license": "MIT",
+  "projectUrl": "https://github.com/CommunityToolkit/dotnet",
+  "copyright": "(c) .NET Foundation and Contributors. All rights reserved.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CommunityToolkit/dotnet",
+    "commit": "4c21e0294bd39f307219259b830485f14f5086ce"
+  },
+  "nupkg_sha512": "e8391b19e81f66095fc27af46667d83b504b68ab9f6391dd8984735050a3cc33672dd508c7e268af8a2f88519a663f8931bd4d58d0f03e81b34c2046b84d5022",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/communitytoolkit.highperformance/8.2.2/communitytoolkit.highperformance.8.2.2.nupkg",
+  "included_package_notices": [
+    "License.md",
+    "ThirdPartyNotices.txt"
+  ]
+}

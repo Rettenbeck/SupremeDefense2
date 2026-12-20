@@ -1,0 +1,17 @@
+{
+  "id": "Arch.LowLevel",
+  "version": "1.1.5",
+  "authors": "genaray",
+  "license": "Apache-2.0",
+  "projectUrl": "https://github.com/genaray/Arch.Extended",
+  "copyright": "Apache2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genaray/Arch.Extended.git",
+    "commit": "bf59a7af98f43cc6f14506721d71ee4ea803383c"
+  },
+  "nupkg_sha512": "13521c4643d536b9692ded4b77833e013aec1efa015020b27b15bf3e49de40c0b47d00ca60a84daf40bd811389f918073a341baa5d23346d2c249c55579f2b07",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/arch.lowlevel/1.1.5/arch.lowlevel.1.1.5.nupkg",
+  "included_package_notices": [],
+  "upstream_license_url": "https://raw.githubusercontent.com/genaray/Arch.Extended/bf59a7af98f43cc6f14506721d71ee4ea803383c/LICENSE.MD"
+}

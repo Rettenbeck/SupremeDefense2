@@ -7,7 +7,7 @@ Notation: jedes Gate ist geplanter Nachweis, kein bereits bestandener Produktion
 
 | Teiliteration | Lieferumfang | Gate |
 |---|---|---|
-| 01.1 / v0.1.0 (nächster Stand) | produktive Solution, Core, Headless CLI, Unit-Testprojekt, Scripts/locked dependencies; EntityId/Tick/Fixed6/Vec2/RateAccumulator/PCG32; Architektur-Checks | F01–F06 |
+| 01.1 / v0.1.0 (geliefert) | produktive Solution, Core, Headless CLI, Unit-Testprojekt, Scripts/locked dependencies; EntityId/Tick/Fixed6/Vec2/RateAccumulator/PCG32; Architektur-Checks | F01–F06 |
 | 01.2 / v0.1.1 | SD2.Simulation mit Arch; World-Factory/dispose, stable allocator/registry, typed components und Parent/Ownership/Target/Attribution, lifecycle/deferred mutations/queries; Headless-Szenario | F07–F11 |
 | 01.3 / v0.1.2 | fester Single-writer Tick, sample marker/movement system, init/tick state, kanonischer Test-Batch + typed rejection, resource-free sample action, immutable read model/canonical hash | F12–F16 |
 | 01.4 / v0.1.3 | Repeatability/Isolation, separate Prozess-/Build-Konfiguration, Hash-Diff, Stress 10k simple Agents, automatisierte Regression und Nutzer-Headless-Run; Phase-01 Review | F17–F20 |
@@ -76,3 +76,5 @@ Work toward playable feature early; order among 04.2/04.3/04.4 may vary if depen
 Project may reorder substeps after user feedback; not freeze content or target date. Requirements traceability and limitations updated at every tranche. Next deliverable 01.1 **Simulation Foundation – numerische und organisatorische Basis**, with precise commands and expected outputs, before ECS/world composition.
 
 **Stand v0.1.0:** F01–F06 implementiert und auf Linux geprüft ([Bericht](../development/implementation/PHASE_011_FOUNDATION.md)); Windows-Praxistest/PowerShell und optionales MTP-IPC offen. Nächste 01.2/F07–F11. Keine anderen Gates vorzeitig bestanden.
+
+**Stand v0.1.1:** v0.1.0 Windows-CLI-Smoke vom Nutzer bestätigt. F07–F11 implementiert und auf Linux in Debug/Release geprüft ([Bericht](../development/implementation/PHASE_012_ECS.md)); separate v0.1.1 Windows-Abnahme offen. Nächste 01.3/F12–F16; F17–F20 danach.

@@ -22,7 +22,23 @@ public sealed class ArchitectureAndCliTests
         Assert.Empty(core.Descendants("PackageReference"));
         Assert.Empty(core.Descendants("ProjectReference"));
         var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
-        Assert.Equal("../SD2.Core/SD2.Core.csproj", Assert.Single(headless.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+            headless.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
+        var simulation = XDocument.Load(Path.Combine(root, "src/SD2.Simulation/SD2.Simulation.csproj"));
+        Assert.Equal("../SD2.Core/SD2.Core.csproj", Assert.Single(simulation.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        var archPackage = Assert.Single(simulation.Descendants("PackageReference"));
+        Assert.Equal("Arch", archPackage.Attribute("Include")?.Value);
+        Assert.Equal("[3.2.0]", archPackage.Attribute("Version")?.Value);
+        Assert.DoesNotContain(typeof(SD2.Simulation.SimulationWorld).Assembly.GetReferencedAssemblies(),
+            r => r.Name!.StartsWith("Godot", StringComparison.Ordinal) || r.Name!.StartsWith("System.Net", StringComparison.Ordinal));
+        var api = typeof(SD2.Simulation.SimulationWorld).Assembly.GetExportedTypes();
+        Assert.All(api, type =>
+        {
+            Assert.DoesNotContain(type.GetFields(), f => f.FieldType.Namespace?.StartsWith("Arch", StringComparison.Ordinal) == true);
+            Assert.DoesNotContain(type.GetMethods(), m => m.ReturnType.IsByRef ||
+                m.ReturnType.Namespace?.StartsWith("Arch", StringComparison.Ordinal) == true ||
+                m.GetParameters().Any(p => p.ParameterType.Namespace?.StartsWith("Arch", StringComparison.Ordinal) == true));
+        });
         Assert.Empty(headless.Descendants("PackageReference"));
         var solution = File.ReadAllText(Path.Combine(root, "SupremeDefense2.sln"));
         Assert.DoesNotContain("experiments", solution, StringComparison.OrdinalIgnoreCase);

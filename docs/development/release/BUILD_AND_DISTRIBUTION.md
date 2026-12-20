@@ -54,3 +54,5 @@ dotnet $tool source v0.1.0 artifacts/source-local
 ```
 
 Der Archive-Validator prüft zusätzlich PE/ELF x64, Core/Headless-Assemblies und .NET-Runtime-Konfiguration, keine Test-/Godot-Assemblies, eigene Lizenz und Runtime-Notices. Vollständige Quellen und Testdokumentation gehören in das Source-ZIP, nicht in das Runtime-ZIP. Windows-Run bleibt manuelles Gate, Linux-Smoke separat. Ergebnisse: [Phase 01.1](../implementation/PHASE_011_FOUNDATION.md).
+
+**v0.1.1 / 01.2:** derselbe Headless-Releasepfad mit Version v0.1.1, separater Demo `--ecs` (Doppelklick Run Demo.cmd, erwartetes SD2_ECS_PASS), numerische `--demo` unverändert. Zusätzlich SD2.Simulation/Arch und fünf gelockte Transitive, zugehörige Lizenz-/Notice-/Herkunftstexte geprüft und kopiert. Nutzer bestätigte v0.1.0 Windows-Ausgabe; neue Windows-Praxisprüfung separat.

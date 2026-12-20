@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.1.0 · Phase 01.1 · 20.12.2026**
+**Supreme Defense 2 · v0.1.1 · Phase 01.2 · 20.12.2026**
 
 ## Auftrag
 
@@ -44,9 +44,13 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 **Phase 00.4 / v0.0.6**: Nutzer bestätigte am 19.12.2026 erfolgreichen Start der ausführbaren v0.0.5-Dateien auf seinem Windows-Rechner (informelles Run-Gate, keine volle Windows-Testmatrix) und Apache-2.0 als Code-Lizenz. Lizenzumfang/Third-party getrennt, kein öffentliches Repo oder Steam. [Technische Spezifikation](docs/specification/README.md): konkrete Arbeitsbaseline aus T01–T09 mit Modulgrenzen, Lifecycle, Fixed6/PCG32/30 TPS, Batch-/Tick-/Hashvertrag, Subsystem-/Testgates, 119 Requirements zugeordnet. Technische Details sind reversible Vorschläge, keine eingefrorene API. Keine integrierte Produktionsengine, keine weiteren Gameplayentscheidungen.
 
-**Phase 01.1 / v0.1.0**: erstmals produktiver C#-Code in SD2.Core/SD2.Headless, Root-Solution und SD2.Tests. Fixed6 (strict invariant, checked int64/Int128), Vec2/GridBounds (geometrische halb-offene Bounds, kein Terrain), EntityId/Tick, immutable RateAccumulator (signed Rest), PCG32 (rejection sampling, zustandsbasierter Restore). 73/73 xUnit v3 Tests je Debug/Release, 42/42 alte Regression, identische separate CLI-Demo-Ausgabe. Native Runner verifiziert, optionales MTP dotnet test an Umgebung-IPC gescheitert. F01–F06 praktisch Linux geprüft, Windows Headless/PowerShell-Praxistest offen. Kein ECS, tatsächliche Ticks oder gameplay. [Nachweise](docs/development/implementation/PHASE_011_FOUNDATION.md).
+**Phase 01.1 / v0.1.0**: erstmals produktiver C#-Code in SD2.Core/SD2.Headless, Root-Solution und SD2.Tests. Fixed6 (strict invariant, checked int64/Int128), Vec2/GridBounds (geometrische halb-offene Bounds, kein Terrain), EntityId/Tick, immutable RateAccumulator (signed Rest), PCG32 (rejection sampling, zustandsbasierter Restore). 73/73 xUnit v3 Tests je Debug/Release, 42/42 alte Regression, identische separate CLI-Demo-Ausgabe. Native Runner verifiziert, optionales MTP dotnet test an Umgebung-IPC gescheitert. F01–F06 praktisch Linux geprüft; damals Windows Headless/PowerShell-Praxistest offen (Nutzerfeedback siehe unten). Kein ECS, tatsächliche Ticks oder gameplay. [Nachweise](docs/development/implementation/PHASE_011_FOUNDATION.md).
 
-**Nächster Schritt 01.2 / v0.1.1**: SD2.Simulation mit Arch, World, stabile Id-Vergabe, typed Components, Parent/Ownership/Target/Attribution, Lifecycle/Deferred Mutation; F07–F11. Danach 01.3 Tick/Commands/Hash, 01.4 empirische Foundation-Validierung. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
+**Windows-Rückmeldung 20.12.2026:** Nutzer bestätigte v0.1.0 Headless-Demo: Konsolenausgabe exakt wie angekündigt; Test erfolgreich. Keine vollständige Windows-Testmatrix oder PowerShell-/IDE-Prüfung. Fortsetzung 01.2 freigegeben.
+
+**Phase 01.2 / v0.1.1**: produktive SD2.Simulation integriert Arch 3.2.0 (Core bleibt BCL-only). IDs pro World monoton ab 1, checked exhaustion, validierter zweiphasiger explicit-ID-Restore; keine native Handle-Persistenz. Typed optionale Parent/Ownership/Team/Target/Attribution/Position components; Parent-Wald und stabile post-order Cascade nicht-rekursiv, Owner geerbt oder explizit (neutral möglich); Player/Team als strukturelle Roots, keine Ownership-Cascade; bei explizitem Low-Level-Destroy live Owner/Team/Target neutralisieren/clearen, historische Snapshots bleiben. Niederlage ist künftig kein Player-Destroy. Reverse-Indizes reconstructible. ECS-Query read-only copy; deferred Spawn/Destroy an Barriere nach (sourceId, localSeq), bei Callback-Exception ganze Queue verwerfen, bei regelwidrigem Intent nur einzelne Ablehnung ohne ID-Verbrauch. Invariant-Checks und restore order comparison; 86/86 xUnit-Fälle in Debug/Release, inkl. 4000 tiefer Parent-Kette. Headless `--ecs`, numerische `--demo` unverändert. Kein Tick/Commands/Hash/Datei-Format oder Gameplay; aktuelle API nur trusted Foundation. [Nachweise](docs/development/implementation/PHASE_012_ECS.md).
+
+**Nächster Schritt 01.3 / v0.1.2**: F12–F16, feste Tickpipeline, sample Commands/Movement, typed Reject, immutable Read Model, kanonischer Test-State-Hash. Danach 01.4 Repeatability und Stress. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
 
 ## Orientierung im Repository
 

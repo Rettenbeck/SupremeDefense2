@@ -127,6 +127,25 @@ internal static class Program
         var m=Archive.Pack(payload,path,new(1,"rendering-lab",version,commit,rid,sdk,engine,Runtime,"private technical test; export+static validation only; platform runtime test separate",[]));
         Console.WriteLine($"T09_EXPORT_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
     }
+    private static void AddEcsNotices(string payload)
+    {
+        string root=Path.Combine(Root,"third_party","ecs");
+        foreach(var directory in Directory.GetDirectories(root).Order(StringComparer.Ordinal))
+        {
+            string key=Path.GetFileName(directory);
+            using var origin=JsonDocument.Parse(File.ReadAllText(Path.Combine(directory,"ORIGIN.json")));
+            var row=origin.RootElement;
+            string id=row.GetProperty("id").GetString()!.ToLowerInvariant(),version=row.GetProperty("version").GetString()!;
+            Archive.Check(key==id+"."+version,"ECS notice directory mismatch");
+            string pkg=Path.Combine(Cache(),id,version,key+".nupkg");
+            using(var f=File.OpenRead(pkg))
+                Archive.Check(Convert.ToHexString(SHA512.HashData(f)).Equals(row.GetProperty("nupkg_sha512").GetString(),StringComparison.OrdinalIgnoreCase),
+                    "ECS notice package digest mismatch "+key);
+            foreach(var file in Directory.GetFiles(directory))
+                Notice(file,Path.Combine(payload,"LICENSES","ECS",key,Path.GetFileName(file)));
+        }
+    }
+
     private static async Task Headless(string rid,string outPath)
     {
         Archive.Check(rid is "win-x64" or "linux-x64","unsupported headless target");
@@ -144,26 +163,26 @@ internal static class Program
         await Step("restore",["restore",project,"-p:RuntimeIdentifier="+rid,"-p:SelfContained=true","--locked-mode","-m:1","/nodeReuse:false"]);
         await Step("publish",["publish",project,"-c","Release","--no-restore","-p:RuntimeIdentifier="+rid,"-p:SelfContained=true",
             "-p:DebugType=None","-p:DebugSymbols=false","-o",payload,"-m:1","/nodeReuse:false"]);
-        AddProjectNotices(payload);AddDotnetNotices(payload,rid);
+        AddProjectNotices(payload);AddDotnetNotices(payload,rid);AddEcsNotices(payload);
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
-          Supreme Defense 2 {version} - Foundation (01.1)
+          Supreme Defense 2 {version} - ECS Foundation (01.2)
           Private technical build, not a playable game or the Rendering Lab.
           Platform {rid}, bundled .NET {Runtime}; no SDK or Godot required.
           Extract the entire ZIP into one directory. Keep all files together.
           Windows: double-click Run Demo.cmd (keeps the console open).
-          PowerShell in extracted directory: .\SD2.Headless.exe --demo
-          Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --demo
-          Expected last line: SD2_FOUNDATION_PASS with exit code 0.
-          Alternate seed: --demo --seed 99; --help for options.
+          PowerShell in extracted directory: .\SD2.Headless.exe --ecs
+          Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --ecs
+          Expected last line: SD2_ECS_PASS with exit code 0.
+          Previous numeric demo: --demo [--seed 99]; --help for options.
           This ZIP is unsigned. Windows launch needs user verification; no sandbox or security guarantee.
           CODE LICENSE: Apache-2.0; scope and upstream notices in LICENSES.
           Manifest SHA-256 integrity is not a signature.
           """);
         if(rid=="win-x64")File.WriteAllText(Path.Combine(payload,"Run Demo.cmd"),
-          "@echo off\r\nsetlocal\r\n\"%~dp0SD2.Headless.exe\" --demo\r\nset \"result=%errorlevel%\"\r\necho Exit code: %result%\r\npause\r\nexit /b %result%\r\n");
+          "@echo off\r\nsetlocal\r\n\"%~dp0SD2.Headless.exe\" --ecs\r\nset \"result=%errorlevel%\"\r\necho Exit code: %result%\r\npause\r\nexit /b %result%\r\n");
         Archive.Check((await Git("status","--porcelain","--untracked-files=normal")).Length==0,"publish changed repo");
         string path=Path.Combine(outDir,$"SupremeDefense2-Headless-v{version}-{rid}.zip");
-        var m=Archive.Pack(payload,path,new(1,"headless",version,commit,rid,sdk,"none",Runtime,"private foundation numeric demo; static validation; runtime separately tested",[]));
+        var m=Archive.Pack(payload,path,new(1,"headless",version,commit,rid,sdk,"none",Runtime,"private ECS lifecycle demo; static validation; runtime separately tested",[]));
         Console.WriteLine($"T09_HEADLESS_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
     }
 

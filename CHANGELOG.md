@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.1 – 2026-12-20
+
+- Phase 01.2 ECS Foundation: produktive SD2.Simulation mit Arch 3.2.0 und stabiler world-lokaler ID-Vergabe, explicit-ID-Restore, typed relation/position components, Parent-Wald, reverse indices, deterministic child-first cascade. Ownership/Team/Target und historischer SourceSnapshot separat.
+- Deferred Spawn/Destroy während Query; commit sortiert nach Source-ID/Sequenz, invalid intent reject, callback failure discards queue. 86/86 Unit-Tests je Debug/Release.
+- Neues Headless-Szenario --ecs, altes --demo unverändert; Windows-Praxistest v0.1.0 vom Nutzer bestätigt. Third-party ECS-Lizenz-/Notice-Inventar, lockfiles, self-contained packaging. Keine Tick-/Command-/Hash-Pipeline, kein Gameplay.
+- Nächste Iteration 01.3 F12–F16.
+
 ## v0.1.0 – 2026-12-20
 
 - Phase 01.1: erster produktiver C#-Core und Headless CLI. Fixed6, Vec2/GridBounds, EntityId/Tick, RateAccumulator, PCG32 mit expliziter numerischer/Rest-/Stream-Semantik.

@@ -19,3 +19,5 @@ Zukünftig Skripte passend zu Windows/VS Code: setup.ps1, build.ps1, test.ps1, r
 **Versionsvorschlag ab 00.4:** v0.0.6 (Spezifikation), v0.1.0–v0.1.3 (Foundation-Tranchen), folgende Phase minor, Unteriteration patch, kein eingefrorener Kompatibilitätsvertrag. [Engineering](../specification/06_ENGINEERING.md). Code-Lizenz Apache-2.0 ab v0.0.6; weitere Rechte/Veröffentlichung separat.
 
 **v0.1.0:** Root-Solution, scopes src/tests, SDK-pinned, PowerShell-Wrapper für Build/Test/CLI, T09 headless self-contained plus Source-Packaging. Native Testcommand in Root-README; experimentelle Tools getrennt.
+
+**01.2:** produktive World-/Lifecycle-Tests sind Teil derselben SD2.Tests-Suite; `--ecs` ist neuer CLI-Smoke, `--demo` prüft weiterhin 01.1. Nutzer bestätigte 01.1 Windows-Smoke. Vollständiges Repo mit exakt gepinnten Arch-/RID-Locks und Drittanbieter-Notices, keine öffentlichen Mod-APIs.

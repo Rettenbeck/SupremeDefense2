@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "version": "0.1.1",
+  "config": "Release",
+  "godotConfig": "Debug",
+  "suite": "all",
+  "utc": "2026-12-20T10:13:31.9445971Z",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "runtime": ".NET 10.0.16",
+  "passed": 42,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "Name": "runner-selftest",
+      "Status": "passed",
+      "Seconds": 1.3607581,
+      "ExitCode": 0,
+      "Log": "runner-selftest.log",
+      "Detail": "expected nonzero/missing-marker/timeout correctly rejected"
+    },
+    {
+      "Name": "T01-cli-restore",
+      "Status": "passed",
+      "Seconds": 2.8060762,
+      "ExitCode": 0,
+      "Log": "T01-cli-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-cli-build",
+      "Status": "passed",
+      "Seconds": 2.3003724,
+      "ExitCode": 0,
+      "Log": "T01-cli-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-runtime",
+      "Status": "passed",
+      "Seconds": 0.1830562,
+      "ExitCode": 0,
+      "Log": "T01-runtime.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-ecs-restore",
+      "Status": "passed",
+      "Seconds": 1.9246604,
+      "ExitCode": 0,
+      "Log": "T02-ecs-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-ecs-build",
+      "Status": "passed",
+      "Seconds": 1.7369781,
+      "ExitCode": 0,
+      "Log": "T02-ecs-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-restore",
+      "Status": "passed",
+      "Seconds": 1.9384341,
+      "ExitCode": 0,
+      "Log": "T02-mod-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-build",
+      "Status": "passed",
+      "Seconds": 1.4983307,
+      "ExitCode": 0,
+      "Log": "T02-mod-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-candidates",
+      "Status": "passed",
+      "Seconds": 3.9990152,
+      "ExitCode": 0,
+      "Log": "T02-candidates.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Arch-before",
+      "Status": "passed",
+      "Seconds": 0.2005237,
+      "ExitCode": 0,
+      "Log": "T02-mod-Arch-before.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Arch-after",
+      "Status": "passed",
+      "Seconds": 0.1623193,
+      "ExitCode": 0,
+      "Log": "T02-mod-Arch-after.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Friflo-before",
+      "Status": "passed",
+      "Seconds": 0.228815,
+      "ExitCode": 0,
+      "Log": "T02-mod-Friflo-before.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Friflo-after",
+      "Status": "passed",
+      "Seconds": 0.2361644,
+      "ExitCode": 0,
+      "Log": "T02-mod-Friflo-after.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Flecs.NET-before",
+      "Status": "passed",
+      "Seconds": 0.20273,
+      "ExitCode": 0,
+      "Log": "T02-mod-Flecs.NET-before.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T02-mod-Flecs.NET-after",
+      "Status": "passed",
+      "Seconds": 0.2711468,
+      "ExitCode": 0,
+      "Log": "T02-mod-Flecs.NET-after.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T03-restore",
+      "Status": "passed",
+      "Seconds": 1.2807278,
+      "ExitCode": 0,
+      "Log": "T03-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T03-build",
+      "Status": "passed",
+      "Seconds": 1.4201932,
+      "ExitCode": 0,
+      "Log": "T03-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T03-determinism",
+      "Status": "passed",
+      "Seconds": 2.6299234,
+      "ExitCode": 0,
+      "Log": "T03-determinism.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T03-replay",
+      "Status": "passed",
+      "Seconds": 1.519014,
+      "ExitCode": 0,
+      "Log": "T03-replay.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T04-restore",
+      "Status": "passed",
+      "Seconds": 1.9289924,
+      "ExitCode": 0,
+      "Log": "T04-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T04-build",
+      "Status": "passed",
+      "Seconds": 1.243897,
+      "ExitCode": 0,
+      "Log": "T04-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T04-navigation",
+      "Status": "passed",
+      "Seconds": 10.0228419,
+      "ExitCode": 0,
+      "Log": "T04-navigation.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-mod-restore",
+      "Status": "passed",
+      "Seconds": 1.941602,
+      "ExitCode": 0,
+      "Log": "T05-mod-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-mod-build",
+      "Status": "passed",
+      "Seconds": 2.5664975,
+      "ExitCode": 0,
+      "Log": "T05-mod-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-rules-restore",
+      "Status": "passed",
+      "Seconds": 2.7511045,
+      "ExitCode": 0,
+      "Log": "T05-rules-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-rules-build",
+      "Status": "passed",
+      "Seconds": 2.0333071,
+      "ExitCode": 0,
+      "Log": "T05-rules-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-rules-persistence",
+      "Status": "passed",
+      "Seconds": 0.6492135,
+      "ExitCode": 0,
+      "Log": "T05-rules-persistence.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-replay",
+      "Status": "passed",
+      "Seconds": 0.6931,
+      "ExitCode": 0,
+      "Log": "T05-replay.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T05-extract",
+      "Status": "passed",
+      "Seconds": 0.4111852,
+      "ExitCode": 0,
+      "Log": "T05-extract.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T06-restore",
+      "Status": "passed",
+      "Seconds": 2.5329515,
+      "ExitCode": 0,
+      "Log": "T06-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T06-build",
+      "Status": "passed",
+      "Seconds": 2.1927084,
+      "ExitCode": 0,
+      "Log": "T06-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T06-network",
+      "Status": "passed",
+      "Seconds": 21.4705298,
+      "ExitCode": 0,
+      "Log": "T06-network.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T06-replay",
+      "Status": "passed",
+      "Seconds": 0.357277,
+      "ExitCode": 0,
+      "Log": "T06-replay.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-godot-restore",
+      "Status": "passed",
+      "Seconds": 2.9543858,
+      "ExitCode": 0,
+      "Log": "T01-godot-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-godot-build",
+      "Status": "passed",
+      "Seconds": 9.3366253,
+      "ExitCode": 0,
+      "Log": "T01-godot-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-godot-import",
+      "Status": "passed",
+      "Seconds": 8.5040274,
+      "ExitCode": 0,
+      "Log": "T01-godot-import.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T01-godot",
+      "Status": "passed",
+      "Seconds": 0.6240287,
+      "ExitCode": 0,
+      "Log": "T01-godot.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T07-model-tests",
+      "Status": "passed",
+      "Seconds": 1.0503585,
+      "ExitCode": 0,
+      "Log": "T07-model-tests.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T07-godot-restore",
+      "Status": "passed",
+      "Seconds": 3.0621797,
+      "ExitCode": 0,
+      "Log": "T07-godot-restore.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T07-godot-build",
+      "Status": "passed",
+      "Seconds": 9.9625646,
+      "ExitCode": 0,
+      "Log": "T07-godot-build.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T07-godot-import",
+      "Status": "passed",
+      "Seconds": 6.8993609,
+      "ExitCode": 0,
+      "Log": "T07-godot-import.log",
+      "Detail": ""
+    },
+    {
+      "Name": "T07-godot",
+      "Status": "passed",
+      "Seconds": 1.1617881,
+      "ExitCode": 0,
+      "Log": "T07-godot.log",
+      "Detail": ""
+    }
+  ]
+}

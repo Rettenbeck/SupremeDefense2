@@ -1,0 +1,17 @@
+{
+  "id": "Arch",
+  "version": "3.2.0",
+  "authors": "genaray",
+  "license": "Apache-2.0",
+  "projectUrl": "https://github.com/genaray/Arch",
+  "copyright": "Apache2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genaray/Arch.git",
+    "commit": "955d728b141f7687b9790fbbd766d4217d6e0243"
+  },
+  "nupkg_sha512": "c740861d4d38f08cd439a03f2f31d1703cbfb0b70326ca2d510e9221ba063dda33d093f5be43dcce6e550ad8fa61049086758f7339645726530cc8e594950b6c",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/arch/3.2.0/arch.3.2.0.nupkg",
+  "included_package_notices": [],
+  "upstream_license_url": "https://raw.githubusercontent.com/genaray/Arch/955d728b141f7687b9790fbbd766d4217d6e0243/LICENSE.MD"
+}

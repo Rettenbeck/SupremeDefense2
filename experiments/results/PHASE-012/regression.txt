@@ -1,0 +1,41 @@
+PASSED runner-selftest
+PASSED T01-cli-restore (4.27s)
+PASSED T01-cli-build (12.39s)
+PASSED T01-runtime (0.14s)
+PASSED T02-ecs-restore (5.47s)
+PASSED T02-ecs-build (6.72s)
+PASSED T02-mod-restore (1.83s)
+PASSED T02-mod-build (5.53s)
+PASSED T02-candidates (4.06s)
+PASSED T02-mod-Arch-before (0.37s)
+PASSED T02-mod-Arch-after (0.18s)
+PASSED T02-mod-Friflo-before (0.26s)
+PASSED T02-mod-Friflo-after (0.22s)
+PASSED T02-mod-Flecs.NET-before (0.31s)
+PASSED T02-mod-Flecs.NET-after (0.27s)
+PASSED T03-restore (1.79s)
+PASSED T03-build (9.53s)
+PASSED T03-determinism (2.73s)
+PASSED T03-replay (1.61s)
+PASSED T04-restore (2.04s)
+PASSED T04-build (7.90s)
+PASSED T04-navigation (13.79s)
+PASSED T05-mod-restore (1.99s)
+PASSED T05-mod-build (7.55s)
+PASSED T05-rules-restore (2.36s)
+PASSED T05-rules-build (7.40s)
+PASSED T05-rules-persistence (0.44s)
+PASSED T05-replay (0.39s)
+PASSED T05-extract (0.13s)
+PASSED T06-restore (2.03s)
+PASSED T06-build (6.98s)
+PASSED T06-network (18.58s)
+PASSED T06-replay (0.33s)
+FAILED T01-godot-restore (0.97s) exit code 1
+SKIPPED T01-godot-build: restore failed
+SKIPPED T01-godot: build failed
+PASSED T07-model-tests (0.89s)
+FAILED T07-godot-restore (1.12s) exit code 1
+SKIPPED T07-godot-build: restore failed
+SKIPPED T07-godot: build failed
+T08_SUITE_FAIL passed=34 failed=2 skipped=4

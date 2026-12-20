@@ -28,3 +28,5 @@ T09 ergänzt Package-/Manifest-Negativtests (fünf manipulierte Archive abgelehn
 **00.4:** Neue [Akzeptanzkriterien F01–F20](../specification/04_IMPLEMENTATION_PLAN.md) für produktive Foundation. Noch kein Produktionscode. v0.0.5 Windows-Paket vom Nutzer erfolgreich gestartet; vollständige Windows-Automation weiterhin offen.
 
 **v0.1.0:** Produktivsuite 73 Fälle per xUnit v3 Native Runner, Debug und Release je 73/73. 42/42 bisherige Probe-Regression. [F01–F06](implementation/PHASE_011_FOUNDATION.md). Keine Produktions-Gameplaytests. Optionales MTP / Windows IDE noch nicht validiert.
+
+**v0.1.1:** 86 xUnit-Fälle pro Debug/Release (vorher 73), F07–F11. Isolierte Worlds, allocator/restore, 4000 tiefe Parent-Kette, transfer/cascade/history, reverse-index invariants, deferred barrier and rejection, public API checks. Nutzer bestätigte v0.1.0 Windows-Run. Details und Reports [01.2](implementation/PHASE_012_ECS.md).

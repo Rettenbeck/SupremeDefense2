@@ -4,5 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+    <ProjectReference Include="../SD2.Simulation/SD2.Simulation.csproj" />
   </ItemGroup>
 </Project>

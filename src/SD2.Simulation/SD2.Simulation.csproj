@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Arch" Version="[3.2.0]" />
+    <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+  </ItemGroup>
+</Project>

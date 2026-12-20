@@ -145,11 +145,23 @@ internal static class Archive
             if(win){using var pe=new PEReader(file);Check(pe.PEHeaders.CoffHeader.Machine==Machine.Amd64&&pe.PEHeaders.PEHeader?.Magic==PEMagic.PE32Plus,"headless not PE x64");}
             else {Span<byte> h=stackalloc byte[20];file.ReadExactly(h);Check(h[0]==0x7f&&h[1]=='E'&&h[2]=='L'&&h[3]=='F'&&h[4]==2&&h[5]==1&&h[18]==62&&h[19]==0,"headless not ELF x64");}
         }
-        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
+        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Simulation.dll","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
             win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so",
             "LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/dotnet/LICENSE.TXT",
             "LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
             Check(File.Exists(Path.Combine(stage,f))&&new FileInfo(Path.Combine(stage,f)).Length>0,"headless missing "+f);
+        foreach(var (key, files) in new (string,string[])[] {
+            ("arch.3.2.0",["UPSTREAM-LICENSE"]),
+            ("arch.lowlevel.1.1.5",["UPSTREAM-LICENSE"]),
+            ("zeroallocjobscheduler.2.0.1",["UPSTREAM-LICENSE"]),
+            ("collections.pooled.2.0.0-preview.27",["LICENSE.txt"]),
+            ("communitytoolkit.highperformance.8.2.2",["License.md","ThirdPartyNotices.txt"]),
+            ("microsoft.extensions.objectpool.7.0.0",["UPSTREAM-LICENSE","THIRD-PARTY-NOTICES.TXT"]) })
+          foreach(var file in files.Append("ORIGIN.json"))
+          {
+            string p=Path.Combine(stage,"LICENSES","ECS",key,file);
+            Check(File.Exists(p)&&new FileInfo(p).Length>0,"headless missing ECS notice "+key+"/"+file);
+          }
         if(win)Check(File.Exists(Path.Combine(stage,"Run Demo.cmd")),"Windows demo launcher missing");
         using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(stage,"SD2.Headless.runtimeconfig.json")));
         Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");

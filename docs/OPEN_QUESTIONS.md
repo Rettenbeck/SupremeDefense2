@@ -5,7 +5,7 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | ID | Frage | Klärung |
 |---|---|---|
 | Q01 | T01/T02-Basis vom Nutzer bestätigt: .NET 10/C#14, Godot 4.8 .NET, Arch 3.2.0; Linux-Probes bestanden. Nutzer-GUI v0.0.4 erfolgreich; Win64-Cross-Export validiert und Nutzer-Run v0.0.5 bestätigt; weitere Abhängigkeiten/Produkt-Builds offen | 01 ff. |
-| Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; Arbeitsbaseline uint64 monoton, Parent cascade, separate Ownership, SourceSnapshot, stable order; EntityId Value Type 01.1 umgesetzt, Vergabe/Liveness/Component-Registry/Transform-Details offen | 01.2/02 |
+| Q02 | Stabile Spiel-IDs getrennt von ECS-Handle; Arbeitsbaseline uint64 monoton, Parent cascade, separate Ownership, SourceSnapshot, stable order; EntityId Value Type 01.1 und World-Vergabe/Liveness/Parent/Ownership/Team/Target/Attribution 01.2 umgesetzt; Component-Registry/Mod-Relationen, Transform-/Attachment-Details, Lastprofil offen | 01.3/02/04 |
 | Q03 | Arbeitsbaseline Fixed6/PCG32/30 TPS, canonical Batch/Tick-/Hashschema, checked/validation in Spezifikation; Fixed6/RateAccumulator/PCG32/Tick Value Types in 01.1 geprüft, restliche Hash/Tick/Gameplay-Grenzen, Windows/Threads/Mods offen | T05/00.4/T08 |
 | Q04 | T04-Vorschlag Grid/Flow Fields/A*/Spatial Grid, große Rebuilds und Cluster gemessen. Weltmaßstab, Feldgröße, tolerant/inkrementell/hierarchisch, Placement/Rotation, Profile/Clearance/Weights, deterministische Budgets offen | 00.4/Navigation/T08 |
 | Q05 | T05 Merge-Patch-Vorschlag, arrays replace/null delete, stabile IDs, schemaVersion, typed Decimalstrings, Registry und JSON Schema erprobt. Produktionsschema/Provenance/Kompatibilität/Hash/Editor noch offen | 00.4/T08 |

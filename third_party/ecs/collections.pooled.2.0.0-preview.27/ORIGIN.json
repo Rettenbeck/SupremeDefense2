@@ -1,0 +1,17 @@
+{
+  "id": "Collections.Pooled",
+  "version": "2.0.0-preview.27",
+  "authors": "Joel Mueller",
+  "license": "LICENSE.txt",
+  "projectUrl": "https://github.com/jtmueller/Collections.Pooled",
+  "copyright": "Copyright (c) 2018, 2019 Joel Mueller, Dzmitry Lahoda, based on code from the .NET Foundation",
+  "repository": {
+    "type": "Git",
+    "url": "https://github.com/jtmueller/Collections.Pooled.git"
+  },
+  "nupkg_sha512": "2cbb93f16dc590279443dc5a7df601885092d6a41d6a80bc449b4b46fc8c45bd14ec4ce038343a5c3f83cbb2f403a9332778fe185f74395d3f18a98e3e9f8c76",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/collections.pooled/2.0.0-preview.27/collections.pooled.2.0.0-preview.27.nupkg",
+  "included_package_notices": [
+    "LICENSE.txt"
+  ]
+}

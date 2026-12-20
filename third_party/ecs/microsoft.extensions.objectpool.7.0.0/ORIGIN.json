@@ -1,0 +1,19 @@
+{
+  "id": "Microsoft.Extensions.ObjectPool",
+  "version": "7.0.0",
+  "authors": "Microsoft",
+  "license": "MIT",
+  "projectUrl": "https://asp.net/",
+  "copyright": "© Microsoft Corporation. All rights reserved.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dotnet/aspnetcore",
+    "commit": "bb01bbf4433e27289b99001b7de6a582879d1835"
+  },
+  "nupkg_sha512": "ee96a7f7ddda2557def993082c7d7429c25135b37b80df916f0427ee1349778722f10bd284810482662dee5c2f011fdb00e188626e7cde5c10c4b8718fef6639",
+  "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.objectpool/7.0.0/microsoft.extensions.objectpool.7.0.0.nupkg",
+  "included_package_notices": [
+    "THIRD-PARTY-NOTICES.TXT"
+  ],
+  "upstream_license_url": "https://raw.githubusercontent.com/dotnet/aspnetcore/bb01bbf4433e27289b99001b7de6a582879d1835/LICENSE.txt"
+}
