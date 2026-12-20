@@ -1,0 +1,31 @@
+Supreme Defense 2 - Foundation Validation (01.4)
+hashes_compared=601
+insertion_order=forward_vs_reverse,identical
+seed_42_chain_sha256=149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff
+seed_99_chain_sha256=0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b
+different_seed=all_boundaries_differ
+independent_oracle=ok
+first_divergent_tick=31
+field_diff=entities[74].sd2.position.x.raw:101033334->101033335
+SD2_VERIFY_PASS
+Supreme Defense 2 - Foundation Benchmark (01.4)
+Synthetic movement + typed commands + full immutable frame + SHA256 per tick.
+90 warmup ticks; 300 measured ticks; seed=42; target_tick_budget_ms=33.333
+agents=1000 base_entities=1007 peak_entities=1009
+step_ms: p50=0.749 p95=2.855 p99=4.177 max=26.318 mean=1.167
+allocated_bytes_per_tick=207303 gc=14/14/14
+working_set_mib_before=63.2 after=64.3 process_peak=64.3
+sample_loop_cpu_ms=511.9 elapsed_ms=351.4
+chain_sha256=2381306a8dac6743d670851dc9876d658ae1fbe57456a7a4956d34ddbe4f6a0a
+final_state_hash=19c1c7865348533291655698c260f64845e25b99cfec6617df3f5f2cf7951695
+independent_oracle=ok
+agents=10000 base_entities=10007 peak_entities=10009
+step_ms: p50=6.843 p95=13.162 p99=17.758 max=44.796 mean=7.545
+allocated_bytes_per_tick=1901178 gc=88/77/77
+working_set_mib_before=74.5 after=77.4 process_peak=96.7
+sample_loop_cpu_ms=2780.2 elapsed_ms=2266.5
+chain_sha256=6bd4dbe4a34bbd23dae469a60dcd6d2586af0abf8c6b272d4e0087f6b5969590
+final_state_hash=1d10fdfbff069aa56d63ceb7baa80a452b617ded4951a0e3c1be059c8436e4f0
+independent_oracle=ok
+SD2_BENCH_PASS
+SD2_PHASE01_PASS

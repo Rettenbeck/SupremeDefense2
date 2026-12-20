@@ -184,3 +184,28 @@ Mit .NET SDK und beiden gebauten Konfigurationen:
 Rohprotokolle: [PHASE-014](../../../experiments/results/PHASE-014/).
 PowerShell-Wrapper aus 01.1–01.3 und optionaler MTP-Testpfad hier nicht neu
 ausgeführt. Native xUnit-Runner geprüft.
+
+## 6. Regressions- und Auslieferungsnachweis
+
+T08 full Release-Suite 42/42 passed, 0 failed, 0 skipped inkl. TCP-Loopback,
+Godot Headless T01/T07. Erster Harness-Aufruf hatte irrtümlich Godot-Verzeichnis
+statt Executable (38 passed, 2 failed, 2 skipped); vollständig mit korrektem
+Pfad wiederholt, beide Logs aufbewahrt. Kein Code-Fix hierfür erforderlich.
+T09 5 negative Archivtests, repeatable inputs, Projektlizenz-Copy bestanden.
+Audit 33 gelockte NuGet-Pakete, Package-Zeilen byteinhaltlich gleich 01.3,
+beide RID Locked Restore/Publish erfolgreich. 119 Requirements-IDs inkl.
+Status/Prioritäten und Traceability unverändert, alle relativen Markdown-
+Links geprüft. [Evidenz](../../../experiments/results/PHASE-014/).
+
+Self-contained x64 CLI-Zips aus Implementierungscommit
+`568c8c1c8b90deadec123a1402f73ea6f742102d`, Manifestprüfungen erfolgreich
+220 Windows-/219 Linux-Einträge inkl. Manifest. 14 ECS-Lizenz-/Herkunftstexte
+und Projektlizenz byte-identisch; PE32+ bzw. ELF x86-64, CMD startet `--validate`.
+Linux nativ aus extrahiertem Paket ohne SDK im PATH: `--validate` all four
+chain goldens agree, SD2_PHASE01_PASS und Exit 0; `--verify`, `--chain` Seeds
+42/99, `--sim` Seeds 42/99, `--ecs`, `--demo` byte-identisch zu Release;
+`--version` 0.1.3. Zusätzlicher nativer 10k-Smoke (nicht Teil kontrollierter
+900-Sample-Pool) p95 13,16 ms, max 44,80 ms – einzelner Tick über Budget,
+weitere Evidenz gegen pauschale Echtzeitgarantie. Windows-Ausführung vom
+Nutzer zu bestätigen. Linux-Paket als Testbeleg, primäre Auslieferung
+Windows. [Manifeste, Prüfsummen und Smoke-Evidenz](../../../experiments/results/PHASE-014/headless-package-results.json).
