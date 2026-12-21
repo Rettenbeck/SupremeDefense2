@@ -1,0 +1,20 @@
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/SD2.Headless: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=752b2b84656dd5a84f2423028248333416415c81, stripped
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/arch.3.2.0/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/arch.3.2.0/UPSTREAM-LICENSE
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/arch.lowlevel.1.1.5/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/arch.lowlevel.1.1.5/UPSTREAM-LICENSE
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/collections.pooled.2.0.0-preview.27/LICENSE.txt
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/collections.pooled.2.0.0-preview.27/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/communitytoolkit.highperformance.8.2.2/License.md
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/communitytoolkit.highperformance.8.2.2/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/communitytoolkit.highperformance.8.2.2/ThirdPartyNotices.txt
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/microsoft.extensions.objectpool.7.0.0/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/microsoft.extensions.objectpool.7.0.0/THIRD-PARTY-NOTICES.TXT
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/microsoft.extensions.objectpool.7.0.0/UPSTREAM-LICENSE
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/zeroallocjobscheduler.2.0.1/ORIGIN.json
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/ECS/zeroallocjobscheduler.2.0.1/UPSTREAM-LICENSE
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/SD2/LICENSE
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/SD2/LICENSE-SCOPE.md
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/dotnet/LICENSE.TXT
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/dotnet/ORIGIN.txt
+/workspace/scratch/664c6a135392/.toolchain/verify-v021-linux/LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT

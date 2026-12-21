@@ -1,0 +1,9 @@
+STDOUT
+  SD2.Core -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Core/bin/Release/net10.0/SD2.Core.dll
+  SD2.Rules -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Rules/bin/Release/net10.0/SD2.Rules.dll
+  SD2.Simulation -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Simulation/bin/Release/net10.0/SD2.Simulation.dll
+  SD2.Session -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Session/bin/Release/net10.0/SD2.Session.dll
+  SD2.Headless -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Headless/bin/Release/net10.0/win-x64/SD2.Headless.dll
+  SD2.Headless -> /workspace/scratch/664c6a135392/SupremeDefense2/artifacts/phase022/final-win/payload/
+
+STDERR

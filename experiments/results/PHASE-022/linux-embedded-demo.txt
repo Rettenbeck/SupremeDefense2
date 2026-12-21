@@ -1,0 +1,20 @@
+Supreme Defense 2 - Session & Commands (02.2)
+rules_sha256=93dda4be85f5aedd90b5b368d6574fd7beb98d968362687eb8b23b1875082571
+participants=5 players=4 shared_player=3 participants:101,102
+state_hash_0=d589d201d42f7d7d055c11d4f15027ad11e5e4ea64015ab179a43ad832d55269
+shared_wallet_initial=gold:150,energy:7
+session_rejections=UnknownParticipant,PlayerMismatch,WrongTick,InvalidClientSequence
+pause=tick:0,pending:8,state_unchanged
+tick_1_receipts=1:None,2:SourceAlreadyUsed,3:None,4:Unauthorized,5:None,6:None,7:None,8:MissingAbility
+shared_wallet_after_tick_1=gold:70,energy:1
+team_wallet_after_tick_1=gold:110,energy:4
+enemy_wallet_after_tick_1=gold:110,energy:4
+spawned_roots=13,15,17,19,21 children=5
+state_hash_1=e6b71b6f69491080f5557dea6c1a77c1d9769a9d3682227dfd5d317367a3ad44
+tick_2_receipt=InsufficientResources
+rejected_cost_wallet=gold:70,energy:1 next_id=23 rng_unchanged
+state_hash_2=150dd0267808852ec3d5b4628cd298781868e70e188c9c1c91f3a3c029219124
+canonical_batch_hashes=601/601
+state_hash_600=8f8fdd3d2f8e71ffa0e2cc938952ce399efe326d0f41c9a31cb3c619cca16cc2
+chain_sha256=0a57a6402f1dde8d359a6b8e2af49c6b0e586c76f02cca815b70445e62a6056d
+SD2_SESSION_PASS

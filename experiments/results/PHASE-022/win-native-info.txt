@@ -1,0 +1,10 @@
+../.toolchain/verify-v021-win/SD2.Headless.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 6 sections
+19
+@echo off
+setlocal
+"%~dp0SD2.Headless.exe" --session-demo
+set "result=%errorlevel%"
+echo Exit code: %result%
+pause
+exit /b %result%
+session-patch.json

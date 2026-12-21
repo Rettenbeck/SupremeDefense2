@@ -1,0 +1,1 @@
+SD2_SESSION_PROCESS_PASS processes=4 identical_stdout=true

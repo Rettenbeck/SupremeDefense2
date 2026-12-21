@@ -1,0 +1,9 @@
+STDOUT
+  Determining projects to restore...
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Core/SD2.Core.csproj (in 2.39 sec).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Rules/SD2.Rules.csproj (in 2.49 sec).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Session/SD2.Session.csproj (in 2.58 sec).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Simulation/SD2.Simulation.csproj (in 2.55 sec).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Headless/SD2.Headless.csproj (in 2.62 sec).
+
+STDERR
