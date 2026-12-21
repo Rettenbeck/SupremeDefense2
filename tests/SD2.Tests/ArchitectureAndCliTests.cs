@@ -22,7 +22,7 @@ public sealed class ArchitectureAndCliTests
         Assert.Empty(core.Descendants("PackageReference"));
         Assert.Empty(core.Descendants("ProjectReference"));
         var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
-        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Session/SD2.Session.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
             headless.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
         var simulation = XDocument.Load(Path.Combine(root, "src/SD2.Simulation/SD2.Simulation.csproj"));
         Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj" },
@@ -33,6 +33,15 @@ public sealed class ArchitectureAndCliTests
         Assert.DoesNotContain(typeof(SD2.Rules.RulesPackage).Assembly.GetReferencedAssemblies(),
             r => r.Name!.StartsWith("Arch", StringComparison.Ordinal) || r.Name!.StartsWith("Godot", StringComparison.Ordinal) ||
                  r.Name!.StartsWith("SD2.Simulation", StringComparison.Ordinal));
+        var session = XDocument.Load(Path.Combine(root, "src/SD2.Session/SD2.Session.csproj"));
+        Assert.Empty(session.Descendants("PackageReference"));
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+            session.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
+        Assert.DoesNotContain(typeof(SD2.Session.LocalSession).Assembly.GetReferencedAssemblies(),
+            r => r.Name!.StartsWith("Arch", StringComparison.Ordinal) || r.Name!.StartsWith("Godot", StringComparison.Ordinal) ||
+                 r.Name!.StartsWith("System.Net", StringComparison.Ordinal));
+        Assert.DoesNotContain(typeof(SD2.Simulation.SimulationMatch).Assembly.GetReferencedAssemblies(),
+            r => r.Name == "SD2.Session");
         var archPackage = Assert.Single(simulation.Descendants("PackageReference"));
         Assert.Equal("Arch", archPackage.Attribute("Include")?.Value);
         Assert.Equal("[3.2.0]", archPackage.Attribute("Version")?.Value);

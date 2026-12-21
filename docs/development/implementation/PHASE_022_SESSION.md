@@ -1,0 +1,54 @@
+# Phase 02.2 – Session & Commands (v0.2.1)
+
+Stand 21.12.2026. Nutzer hat 02.1 praktisch abgenommen: nach Wechsel ins richtige Programmverzeichnis Rules-Befehle erfolgreich ausprobiert, Konsolenausgabe einschließlich sämtlicher Hashes identisch; keine Probleme entdeckt. Fortsetzung 02.2 freigegeben.
+
+## Scope und Akzeptanzkriterien
+
+Produktive lokale single-writer Session, getrennte Participant-/Player-Identität, kanonische Tickbatches, typed Gameplay-Command, Permission und atomarer Mehrressourcen-Kostenplan, Pause an Tickgrenzen, kleine Rules-basierte Fixture. **Nichtziele:** Transport/Auth/Internet/LAN, automatisches Scheduling, Reconnect/Live Join, Save/Replay-Datei/Migration, komplette Ökonomie/Abilities/Conditions/Modifiers/Buffs, Map/Placement/Combat/UI, Mod-API. Kein zweites Toy-ECS.
+
+| Gate | Kriterium |
+|---|---|
+| C01 | SD2.Session besitzt private SimulationMatch; Teilnehmer-/Spieler-ID-Domänen separat; Shared Player und 8 Teilnehmer im Test |
+| C02 | Unbekannt/spoofed/duplicate/wrong tick/paused/full Request vor Admission abweisen; Sequenz nur bei Admission erhöhen; Queue kopieren/versiegeln |
+| C03 | Gameplay-Revalidation je Command; Owner/Team/Enemy/AnyPlayer; getrennte Session- vs Gameplay-Receipts |
+| C04 | Rules-basierte Child-Expansion, diskrete Kosten aller Accounts, kein Kosten-/ID-/RNG-Teilcommit bei normaler Ablehnung, erste gültige Aktion je Source/Tick gewinnt |
+| C05 | Globale Pause an Tickgrenze bewahrt unversiegelte Queue und State; nur benannte lokale Autorität |
+| C06 | Dieselben versiegelten Commands inkl. Ablehnungen/leerem Batch in direkter Simulation; Hashkette 601 Grenzen, independent oracle; Teilnehmerdaten nicht im State |
+| C07 | Old v1/v2 Hashes unverändert, Debug/Release, T08/T09, Windows-Release/Source-Paket separat geprüft |
+
+## Session-Vertrag
+
+SD2.Session referenziert Core/Rules/Simulation (Rules für Composition Root), keine direkten Arch-, Netz- oder Godot-Abhängigkeiten; Simulation referenziert Session nicht. LocalSession.Start baut private SimulationMatch.StartCommandMatch aus Rules/Roots. ParticipantId eigener ulong-Typ, 0 ungültig. Einmalig validierte Bindings auf existierende Player-Entities, mehrere Teilnehmer pro Player, unbesetzte Player erlaubt. Max 64 Bindings, Max 1024 Commands pro Tick als defensive, reversible lokale Limits (keine finalen Netzwerk-/Gameplaylimits). Keine Rollenverwaltung innerhalb eines gemeinsam gesteuerten Spielers.
+
+Submit(authenticatedParticipant, typed SessionRequest) ist ein **lokaler Trust-Vertrag**, keine Netzwerk-Authentifizierung. Teilnehmer wird separat vom Payload geliefert. Request enthält clientSequence, erwarteten nächsten Tick, actingPlayer, source, typed Offset (DeployRequest). Unbekannte Teilnehmer, Player-Mismatch, unsupported/null, nicht strikt steigende clientSequence (0 verboten), falscher Tick, Pause und volle Queue werden vor Admission abgelehnt. Reihenfolge der Prüfung wie Code; nur angenommene Sequenzen verbraucht, Abstand erlaubt, keine Dedupe-Rückgabe alter Receipts. Ein von Session akzeptierter Request hat noch keinen garantierten Gameplay-Erfolg. Empfangsreihenfolge des single-writer Hosts bestimmt positive seqWithinTick 1..n; keine Sortierung nach Participant/ClientSequence. Queued Commands tragen nur kanonische actingPlayer-ID, nicht Teilnehmer-ID. Keine Rekonstruktion aus UI-Events.
+
+Advance() erzeugt den immutable CommandBatch für genau nächsten Tick, auch leer, ruft Step auf, liefert Batch und StepResult zurück und leert Queue nach Commit. Kein Zeitgeber/Wallclock, keine automatische History-Akkumulation. Pause per SetPaused durch einen explizit gewählten Teilnehmer: an aktueller committed Grenze, keine Step-Ausführung, bereits angenommene Queue bleibt erhalten, keine neuen Requests während Pause. Abgelehnte Requests können nach Resume/korrektem Tick mit derselben Sequenz erneut eingereicht werden. Pause/Bindings/Highwatermarks/Pending sind Sessionzustand und nicht Teil des Spiel-StateHash. Beide Shared-Player-Teilnehmer haben dieselben Gameplayrechte; nur die separate Pauseautorität ist individuell. Pausepolitik, Live-Mapping/Neubelegung beim Laden, Observer, Transport-/Auth-/Epoch-/Input-Delay-Verträge bleiben offen.
+
+## Produktiver Command und ECS-Wallet
+
+Neuer Basistyp SimulationCommand, legacy SampleCommand bleibt getrennt; DeployDefinitionCommand(ActingPlayer, Source, Offset). Source muss live sein und eine Rules-Definition mit core:deploy besitzen. Die Ausführung lädt **keine Kosten oder Zieldefinition vom Request**, sondern liest die immutable Source-Definition. Validierung: lebender Actor-Player, Source, Ability, Relation/Permission, Position, erfolgreiche Nutzung dieser Source in aktuellem Input, sämtliche Kosten, checked Position, vollständiger Subtree/Allocator und erste Movement-Transition. Nur erfolgreiche Commands reservieren Source für diesen Tick. (Kein persistenter Cooldown.) Kontextbezogene Ablehnungsreihenfolge stabil. Effekt: aus target Definition per DefinitionBootstrap.Plan ab aktuellem NextEntityId preorder Root+Children erzeugen, Root besitzt ActingPlayer (Kostenpayer ebenfalls Actor), Position = SourcePosition+Offset, Child-Ownership inherited, keine implizite Transformvererbung. Quelle und erzeugter Root sind nicht strukturell verbunden. Keine beliebige Component-Mutation, keine Gameplay-Geometrie/Footprint, keine ökonomischen Income/Refund-Flows.
+
+Konkrete Rules-Komponenten (optional, Defaults unverändert):
+- core:wallet = {"balances":{"core:gold":"150","core:energy":"7"}} nur Player. Resource-ID namespaced wie DefinitionId; noch keine eigene ResourceDef-Registry. Abwesender Account ≠ explizite Null. Bis 64 Accounts pro Vektor, nonnegative Fixed6.
+- core:deploy = {"definition":"core:fixture_tower","permission":"owner","costs":{"core:gold":"40","core:energy":"3"}}. Source und Target benötigen Position; Zielreferenz muss existieren, kein Player/Team als Deployziel. Kosten positive Fixed6, leeres Objekt kostenlos. Permission: owner (eigener Source), team (owner oder gleiche nicht-None TeamId), enemy (Source hat anderen Owner, nicht gleiches Team), anyPlayer (auch neutraler Source). Player als Source ist eigener ActionPrincipal; andere benutzen EffectiveOwner inkl. struktureller Vererbung. Neutral ohne Owner gilt nicht als Feind. Keine dynamische Diplomatie/Defeat-Mechanik; generische Simulation-Origin-Actions/mehrere Abilities pro Entity erst bei Bedarf.
+- Während Rule-Validierung typed codecs und referenzbasierte Prüfung; Kosten und InitialWallet normalisiert ordinal sortiert und in RulesHash. Keine neuen Defaults erzwungen; Beispielpatch SessionExamples/session-patch.json, auch eingebettet. Bestehende Rules bleiben lesbar und Hash identisch.
+
+WalletComponent ist tatsächliche Arch-Komponente auf Player-Entity, ResourceAmounts immutable, sorted vector. Start kopiert immutable InitialWallet; Mutationen ersetzen gesamten Vektor. Frame.Wallets enthält nach PlayerId sortierte detached PlayerWallet-Snapshots (immutable Vektoren dürfen geteilt werden). Dadurch kein zusätzliches Feld in jeder EntitySpec bzw. zusätzlicher Speicher je Gegner-DTO. Low-level ECS Snapshot allein enthält nicht Wallets; spätere Persistenz **muss** Frame.Wallets vollständig berücksichtigen und validieren. Ressourcen werden ordinal geprüft, vollständiger Plan vor Spawn/Wallet-Commit; bei regulärem Reject weder Kosten/Allocator/RNG verändert noch Teil-Entity erzeugt, andere normale Tickphasen gehen weiter. Unerwarteter Fehler mitten im Commit => bestehender fail-stop, kein generischer Rollback.
+
+Hash: explizite v3 Command-Kompatibilität sd2.commands.tick.v3. StartCommandMatch immer v3, StartFromRules wählt v3 wenn mindestens eine neue Wallet/Deploy-Definition im Paket enthalten, sonst v2; Legacy Start v1 ohne Rules. V3 kodiert Wallet unter sd2.wallet als zusätzliche Entity-Komponente, count U32 und ordinal sortiert UTF8-ID + Fixed6.raw I64. RulesHash bindet Definition/Kosten/Permission; Teilnehmer, Receiptlogs, Pause nicht gehasht. V1/V2 bytes unverändert. Kein produktives Snapshotformat oder Replaylog in 02.2; für 02.3 muss v3 Restore-Semantik ergänzt werden.
+
+## Demo
+
+Doppelklick Run Demo.cmd oder aus entpacktem Win-x64-Verzeichnis .\SD2.Headless.exe --session-demo. Aus Source-Repo: dotnet run --project src/SD2.Headless -c Release -- --session-demo. Kein SDK für Self-contained ZIP erforderlich. Die bisherigen --rules-* / --verify / --validate / --sim / --ecs / --demo bleiben vorhanden.
+
+5 Teilnehmer, 4 Player, 2 Teams; Teilnehmer 101 und 102 steuern Player 3. Gemeinsam 150 Gold / 7 Energie. 8 angenommene Requests zu Tick 1, vier vorgelagerte Session-Rejects und Pause bei Tick 0, Queue bleibt. Erfolgreich: zwei gemeinsame Deploys (40 Gold/3 Energie je), Team- und Feindaktion (je eigener Payer) und kostenlose neutrale AnyPlayer-Aktion. Konflikt SourceAlreadyUsed, Unauthorized und MissingAbility sind Gameplay-Rejects im Batch. 5 Roots plus 5 Waffen-Children erzeugt. Wallet von Player 3: 70 Gold/1 Energie; Tick 2 erneuter Deploy abgelehnt (InsufficientResources), kein Teilabzug oder ID-/RNG-Verbrauch. Bis Tick 600 dieselben versiegelten Batches an zweite direkte Simulation, 601/601 Hashes. Kein echtes Combat-/Turm-Gameplay.
+
+Hashes siehe [Evidenz](../../../experiments/results/PHASE-022/) und unabhängigen Python-Oracle: drei neue Rules-/Component-Mechanismen (ResourceAmounts als Value-Vector plus zwei Codecs); 601 unabhängige Statehashes als SHA256-Kette und vier Einzelgrenzen. Nur repräsentative Fixture.
+
+## Nächster Schritt
+
+02.3 / v0.2.2: vollständiges Snapshot/Restore mit Rules, SimIdentity, Seed/RNG, Allocator, Component-State einschließlich Wallets, Motion-Resten/Pending, Hashprüfung in neu aufgebauter World, Fehler lässt vorherige Instanz unangetastet, atomisches Staging. Neubelegung der Teilnehmer beim Resume, unversiegelte Requests nicht heimlich übernehmen. Exakte Tests bis 600 mit Restore an 217; fehlende Mod-/Formatidentity klar ablehnen. 02.4 Replay-Dateien separat.
+
+## Lokaler Teststand
+
+C01–C06: 208/208 xUnit-Fälle je Debug und Release (44 neue), Builds ohne Warnungen/Fehler. 8-Teilnehmer-/Shared-Player-Test, Rules-Negativfälle, Session-Admission/Dedupe/Queue-Limit/Pause, Permission-Matrix, Mehrressourcen-Reject (zu wenig zweiter Account/fehlender Account/Overflow), Child-Spawn und immutable Frames, direkte 600-Tick-Wiederausführung inkl. anderer Teilnehmer-IDs. Unabhängiger Python-Oracle für vier Einzelhashes + gesamte 601-Grenzen-Hashkette, Rules-Hash und JSON-Schema/Normalisierungsvergleich, erfolgreich. Legacy --rules-demo, --verify, --sim, --ecs und --demo bytegleich in beiden Build-Konfigurationen. Keine neue externe Paketversion; 32 alte Lockfiles nicht-Project-Einträge identisch. T09 Archive-Selftest und Audit bestanden. C07: Release-Nachweise unten. [Nutzerabnahme 02.1 im Wortlaut](../../../experiments/results/PHASE-022/windows-user-acceptance-021.txt).

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "lab:controller": {
+      "components": {
+        "core:kind": {
+          "value": "player"
+        },
+        "core:wallet": {
+          "balances": {
+            "core:gold": "150",
+            "core:energy": "7"
+          }
+        }
+      },
+      "children": []
+    },
+    "lab:owner_gate": {
+      "components": {
+        "core:kind": {
+          "value": "tower"
+        },
+        "core:position": {
+          "x": "10",
+          "y": "20"
+        },
+        "core:deploy": {
+          "definition": "core:fixture_tower",
+          "permission": "owner",
+          "costs": {
+            "core:gold": "40",
+            "core:energy": "3"
+          }
+        }
+      },
+      "children": []
+    },
+    "lab:team_gate": {
+      "components": {
+        "core:kind": {
+          "value": "tower"
+        },
+        "core:position": {
+          "x": "10",
+          "y": "20"
+        },
+        "core:deploy": {
+          "definition": "core:fixture_tower",
+          "permission": "team",
+          "costs": {
+            "core:gold": "40",
+            "core:energy": "3"
+          }
+        }
+      },
+      "children": []
+    },
+    "lab:enemy_gate": {
+      "components": {
+        "core:kind": {
+          "value": "tower"
+        },
+        "core:position": {
+          "x": "10",
+          "y": "20"
+        },
+        "core:deploy": {
+          "definition": "core:fixture_tower",
+          "permission": "enemy",
+          "costs": {
+            "core:gold": "40",
+            "core:energy": "3"
+          }
+        }
+      },
+      "children": []
+    },
+    "lab:any_gate": {
+      "components": {
+        "core:kind": {
+          "value": "tower"
+        },
+        "core:position": {
+          "x": "10",
+          "y": "20"
+        },
+        "core:deploy": {
+          "definition": "core:fixture_tower",
+          "permission": "anyPlayer",
+          "costs": {}
+        }
+      },
+      "children": []
+    }
+  }
+}

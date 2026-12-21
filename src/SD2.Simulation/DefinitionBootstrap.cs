@@ -13,7 +13,7 @@ public readonly record struct DefinitionSpawn(DefinitionId Definition, Vec2? Pos
 
 internal static class DefinitionBootstrap
 {
-    internal static EntityState[] Plan(RulesPackage rules, IEnumerable<DefinitionSpawn> roots)
+    internal static EntityState[] Plan(RulesPackage rules, IEnumerable<DefinitionSpawn> roots, ulong firstId = 1)
     {
         ArgumentNullException.ThrowIfNull(roots);
         var rows = new List<EntityState>();
@@ -32,7 +32,8 @@ internal static class DefinitionBootstrap
         {
             if (rows.Count >= RulesLoader.MaxExpandedEntities)
                 throw new ArgumentException("Diagnostic bootstrap exceeds expanded entity limit.", nameof(roots));
-            var id = new EntityId(checked((ulong)rows.Count + 1));
+            var id = new EntityId(checked(firstId + (ulong)rows.Count));
+            if (id.Value == ulong.MaxValue) throw new OverflowException("Entity ID allocator exhausted.");
             // No implicit parent transform. A child gets its own initial data;
             // inherited ownership is independent of positional data.
             var owner = parent.IsNone ? Ownership.Explicit(request.Owner) : Ownership.Inherited;

@@ -87,10 +87,19 @@ public static class RulesLoader
                 string p = Pointer(childrenPath, i.ToString(CultureInfo.InvariantCulture));
                 refs[i] = Id(Text(children[i], p), p);
             }
-            definitions.Add(definitionId, new(definitionId, builder.Kind!.Value, builder.Position, builder.Velocity, refs));
+            definitions.Add(definitionId, new(definitionId, builder.Kind!.Value, builder.Position, builder.Velocity, refs, builder.Wallet, builder.Deploy));
         }
 
         ValidateGraph(definitions);
+        foreach (var definition in definitions.Values)
+        {
+            if (definition.Deploy is not { } deploy) continue;
+            string path = Pointer(Pointer(Pointer(Pointer("/entities", definition.Id.ToString()), "components"), "core:deploy"), "definition");
+            if (!definitions.TryGetValue(deploy.Definition, out var target))
+                throw Fail(RulesError.UnknownDefinition, path, "Unknown deploy definition.");
+            if (target.Kind is DefinitionKind.Player or DefinitionKind.Team || target.InitialPosition is null)
+                throw Fail(RulesError.InvalidValue, path, "Deploy target must be a non-player/team with position.");
+        }
         // Reconstruct from only validated typed fields. Canonical and readable
         // exports use the same normalized model and ordinal object sorting.
         var normalized = new JsonObject();

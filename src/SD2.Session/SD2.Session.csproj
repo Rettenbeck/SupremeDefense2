@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SD2.Core/SD2.Core.csproj" />
+    <ProjectReference Include="../SD2.Rules/SD2.Rules.csproj" />
+    <ProjectReference Include="../SD2.Simulation/SD2.Simulation.csproj" />
+  </ItemGroup>
+</Project>

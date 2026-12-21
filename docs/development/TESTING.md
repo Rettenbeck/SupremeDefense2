@@ -36,3 +36,5 @@ T09 ergänzt Package-/Manifest-Negativtests (fünf manipulierte Archive abgelehn
 **v0.1.3:** 118 xUnit-Fälle je Debug/Release. F17–F20 lokale Gates: `--chain` exportiert S0 bis S600; 16 separate Prozesse, 9616 Hashvergleiche mit unabhängiger Python-Referenz; `--verify` drei interleaved Worlds und kontrollierter First-Diff; `--bench [--json] [--reverse]` 90+300 Ticks 1k/10k echte SimulationMatch Agents, Hashkette jedes Falls unabhängig geprüft. Kein absolutes Timing-Gate. Alte Demos unverändert. Nutzer v0.1.2 Windows-Ausgabe exakt; neue Nutzerabnahme offen. [01.4](implementation/PHASE_014_VALIDATION.md).
 
 **v0.2.0:** 164/164 Testfälle je Debug/Release, strict loader/merge/validation/definitions/CLI, Regeln- und State-Hashes durch unabhängigen Python-Oracle, 31/31 Ticks nach Export/Import, alte 01.x Demos/Verify bytegleich. v0.1.3 Nutzer-Windows-Abnahme positiv. [Bericht](implementation/PHASE_021_RULES.md).
+
+**v0.2.1:** neue Session-, Permission-, Wallet-, Planungs-/Reject-/Batch-/Pause-/8-Teilnehmer-Tests; unabhängiger v3 Rules-/Hashketten-Oracle und bytegleiche CLI-Regression. Nutzer v0.2.0 Windows bestätigt. [02.2](implementation/PHASE_022_SESSION.md).

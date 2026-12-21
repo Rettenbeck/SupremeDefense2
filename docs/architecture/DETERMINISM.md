@@ -30,3 +30,5 @@ Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleiche
 **01.4:** v0.1.2 Windows-Ausgaben identisch (Nutzer). 16 Debug-/Release-CLI-Prozesse mit 601 Zustands-Hashes je Seed/Order/Wiederholung; 1k/10k-Lastketten mit einem unabhängigen Oracle abgesichert. Desync-Injektion bei Tick 31 zeigt nur ein Feld. Streaming SHA-256 behält v1 Vertrag unverändert; keine pauschale Plattform-/Versionsgarantie. [Nachweis 01.4](../development/implementation/PHASE_014_VALIDATION.md).
 
 **02.1:** Für Rules-Matches neuer versionierter Hash-Header (schema 2, sd2.rules.tick.v2, RulesHash) und DefinitionId je definierter Entity. Kein Wechsel für legacy 01.x; kein Mod-Hash oder Persistenzvertrag. [Nachweis](../development/implementation/PHASE_021_RULES.md).
+
+**02.2:** Command-Match v3 bindet Rules und ECS-Wallet je Player, Sessionzustand (Pause/Bindings/ClientSeq/ungefrorene Requests) bleibt außen. Batch-Wiederausführung 601 Grenzen, v1/v2 unverändert. [02.2](../development/implementation/PHASE_022_SESSION.md).

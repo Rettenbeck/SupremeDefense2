@@ -18,6 +18,8 @@ public static class CanonicalState
     public const string SimulationCompatibilityId = "sd2.foundation.tick.v1";
     public const uint RulesSchemaVersion = 2;
     public const string RulesCompatibilityId = "sd2.rules.tick.v2";
+    public const uint CommandSchemaVersion = 3;
+    public const string CommandCompatibilityId = "sd2.commands.tick.v3";
 
     public static string Hash(SimulationFrame frame)
     {
@@ -58,8 +60,8 @@ public static class CanonicalState
     {
         e.Text("domain", "SD2.STATE");
         bool rulesBound = frame.RulesHash is not null;
-        e.U32("schema", rulesBound ? RulesSchemaVersion : SchemaVersion);
-        e.Text("simulationCompatibilityId", rulesBound ? RulesCompatibilityId : SimulationCompatibilityId);
+        e.U32("schema", frame.CommandEnabled ? CommandSchemaVersion : rulesBound ? RulesSchemaVersion : SchemaVersion);
+        e.Text("simulationCompatibilityId", frame.CommandEnabled ? CommandCompatibilityId : rulesBound ? RulesCompatibilityId : SimulationCompatibilityId);
         if (rulesBound) e.Text("rulesHash", frame.RulesHash!);
         e.Text("rngAlgorithm", Pcg32.AlgorithmId);
         e.U64("tick", frame.Tick.Value);
@@ -85,6 +87,7 @@ public static class CanonicalState
 
         e.Root();
         e.U32("entities.count", checked((uint)frame.Entities.Count));
+        int walletIndex = 0;
         foreach (var row in frame.Entities) // Frame is sorted by stable ID at capture.
         {
             e.Entity(row.Id.Value);
@@ -101,6 +104,8 @@ public static class CanonicalState
             if (s.Position is not null) components++;
             if (!s.Target.IsNone) components++;
             if (!s.Team.IsNone) components++;
+            bool hasWallet = walletIndex < frame.Wallets.Count && frame.Wallets[walletIndex].Player == row.Id;
+            if (hasWallet) components++;
             e.U32("components.count", components);
             // Ordinal type-ID ordering.
             if (s.Attribution is { } a)
@@ -153,7 +158,21 @@ public static class CanonicalState
                 e.Component("sd2.team");
                 e.U64("team", s.Team.Value);
             }
+            if (hasWallet)
+            {
+                e.Component("sd2.wallet");
+                var items = frame.Wallets[walletIndex++].Balances.Items;
+                e.U32("count", checked((uint)items.Count));
+                for (int i = 0; i < items.Count; i++)
+                {
+                    // Index paths for dumps, resource ID/amount for canonical bytes.
+                    string prefix = "accounts[" + i.ToString(CultureInfo.InvariantCulture) + "].";
+                    e.Text(prefix + "id", items[i].Resource.ToString());
+                    e.I64(prefix + "amount.raw", items[i].Amount.Raw);
+                }
+            }
         }
+        if (walletIndex != frame.Wallets.Count) throw new InvalidOperationException("Wallet has no live player.");
     }
 
     // Hash the identical canonical byte stream in bounded blocks. Previously an

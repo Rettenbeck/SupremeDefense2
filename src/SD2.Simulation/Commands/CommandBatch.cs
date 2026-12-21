@@ -7,7 +7,8 @@ namespace SD2.Simulation;
 
 // Typed sample actions. ActingPlayer has already been resolved by the future
 // trusted Session layer; this is not participant authentication/authorization.
-public abstract record SampleCommand(EntityId ActingPlayer, EntityId Source);
+public abstract record SimulationCommand(EntityId ActingPlayer, EntityId Source);
+public abstract record SampleCommand(EntityId ActingPlayer, EntityId Source) : SimulationCommand(ActingPlayer, Source);
 
 public sealed record DeployMarkerCommand(EntityId ActingPlayer, EntityId Source,
     Vec2 Offset, bool EmitEcho = false) : SampleCommand(ActingPlayer, Source);
@@ -15,7 +16,12 @@ public sealed record DeployMarkerCommand(EntityId ActingPlayer, EntityId Source,
 public sealed record RemoveMarkerCommand(EntityId ActingPlayer, EntityId Source)
     : SampleCommand(ActingPlayer, Source);
 
-public readonly record struct SequencedCommand(uint Sequence, SampleCommand? Command);
+// Source definition determines permission/costs/output; callers cannot supply
+// arbitrary cost, payer or target definition.
+public sealed record DeployDefinitionCommand(EntityId ActingPlayer, EntityId Source, Vec2 Offset)
+    : SimulationCommand(ActingPlayer, Source);
+
+public readonly record struct SequencedCommand(uint Sequence, SimulationCommand? Command);
 
 public sealed class CommandBatch
 {
@@ -35,7 +41,7 @@ public enum BatchError { None, MissingBatch, WrongTick, InvalidSequence, Unsuppo
 public enum CommandError
 {
     None, InvalidActor, MissingSource, Unauthorized, WrongKind, MissingPosition,
-    SourceAlreadyUsed, PositionOverflow, IdExhausted
+    SourceAlreadyUsed, PositionOverflow, IdExhausted, MissingAbility, MissingResourceAccount, InsufficientResources
 }
 
 public readonly record struct CommandReceipt(uint Sequence, CommandError Error, EntityId Entity)

@@ -44,19 +44,23 @@ public enum DefinitionKind { Generic, Player, Team, Tower, Weapon, Projectile, M
 public sealed class EntityDefinition
 {
     internal EntityDefinition(DefinitionId id, DefinitionKind kind, Vec2? initialPosition,
-        Vec2? velocityPerSecond, DefinitionId[] children)
+        Vec2? velocityPerSecond, DefinitionId[] children, ResourceAmounts? wallet, DeployAbility? deploy)
     {
         Id = id;
         Kind = kind;
         InitialPosition = initialPosition;
         VelocityPerSecond = velocityPerSecond;
         Children = Array.AsReadOnly(children);
+        InitialWallet = wallet;
+        Deploy = deploy;
     }
 
     public DefinitionId Id { get; }
     public DefinitionKind Kind { get; }
     public Vec2? InitialPosition { get; }
     public Vec2? VelocityPerSecond { get; }
+    public ResourceAmounts? InitialWallet { get; }
+    public DeployAbility? Deploy { get; }
     // Ordered child occurrences; repetition is meaningful.
     public IReadOnlyList<DefinitionId> Children { get; }
 }

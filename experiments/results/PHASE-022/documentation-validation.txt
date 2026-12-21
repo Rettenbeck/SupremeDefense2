@@ -1,0 +1,3 @@
+119 requirement IDs, concept statuses and priorities unchanged.
+All relative Markdown links in tracked/new files resolve.
+32 previous lockfiles: every non-project package entry identical; Session has only existing known transitive package identities.

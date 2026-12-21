@@ -58,6 +58,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D047: 02.1 Rules-Format/Registry und State-Identity | V | Embedded defaults/schema, strict typed JSON, explicit ordered merge mit protected root id/schemaVersion, immutable RulesPackage und Normalisierung; DefinitionBootstrap in produktiver World, DefinitionId erhalten, Rules-StateHash schema 2 (legacy 1 unverändert). Nur Fixture-Typen und Schutzlimits; keine public Mod API, Migration oder Gameplay-Festlegung. Nutzer v0.1.3 Windows-Hashes und Bench bestätigt. | REQ-RULE-001–004, REQ-ECS-001–005, REQ-SIM-004/005, REQ-TEST-001/002 |
 
+| D048: 02.2 lokale Session-/Command-/Wallet-Baseline | V | Nutzer v0.2.0 Windows bestätigt inkl. Custom Rules. Separate ParticipantId und Player; feste Bindings, local trusted adapter, Host-Receipt ≠ Gameplay-Receipt, monotone ClientSeq + next-tick Queue; host pause authority/queue freeze. core:wallet/deploy, actor zahlt, typed Permission Owner/Team/Enemy/AnyPlayer, atomare Kosten + Spawnplanung, v3 StateHash, v1/v2 gleich. Ein Fixture-Command, keine endgültigen Rollen-, Resource-/Ability- oder Netzwerk-/Persistenzverträge. | REQ-CMD-001–004, REQ-NET-003, REQ-ECO-003–005, REQ-SIM-001–006, REQ-TEST-001/002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

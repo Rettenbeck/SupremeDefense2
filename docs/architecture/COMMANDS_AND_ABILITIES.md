@@ -22,3 +22,5 @@ Ein Beispiel: Build Command validiert Kosten und Voraussetzungen, startet Produc
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/02_SIMULATION_CONTRACT.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
 
 **01.3:** typed SampleCommand DeployMarker/RemoveMarker, CommandBatch copied, whole shape validiert, positive ascending seq (gap erlaubt); per-command typed rejects und separate SystemReceipt, authorized effective owner nur für Fixture; kein Session-Auth oder Ability-System. Details [01.3](../development/implementation/PHASE_013_SIMULATION.md).
+
+**02.2:** produktive typed DeployDefinitionCommand, lokale Session-Admission vs Gameplay-Receipt, Actor-Payer, Owner/Team/Enemy/AnyPlayer, atomare Kosten-/Spawnplanung. Eine konkrete Ability, keine universelle Effect-/Condition-Sprache. [02.2](../development/implementation/PHASE_022_SESSION.md).

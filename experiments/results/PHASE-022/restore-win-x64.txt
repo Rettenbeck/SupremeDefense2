@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Session/SD2.Session.csproj (in 615 ms).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Core/SD2.Core.csproj (in 576 ms).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Rules/SD2.Rules.csproj (in 581 ms).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Simulation/SD2.Simulation.csproj (in 619 ms).
+  Restored /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Headless/SD2.Headless.csproj (in 620 ms).

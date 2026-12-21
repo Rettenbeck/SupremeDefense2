@@ -21,3 +21,5 @@ Netzwerk- und Gameplay-Identitäten strikt getrennt, 8 menschliche Teilnehmer is
 LAN Discovery, direkte Verbindungen/Ports, Internet-Lobby/NAT/Relay, optional Steam Networking/Steam Lobby; konkrete Transportlib und Paketformat prüfen. Globale Pause stoppt Simulation, nicht Session/Netzwerk. Host-Abbruch, Reconnect, Watchdog/timeouts und unbesetzte Spieler offen; Live Join in Progress später. Dedicated Mode leicht aus Headless-Konzept ableitbar, Betrieb/Packaging noch nicht zugesichert. Reliable transport ist nicht gleich Gameplay-Korrektheit. Ein langsamer Client kann Lockstep ausbremsen; Input Buffer/Leistungsanforderungen messen.
 
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/03_SUBSYSTEM_CONTRACTS.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
+
+**02.2:** LocalSession single-writer, feste Participant-/Player-Zuordnung, shared Player, seq/next-tick, bounded admission Queue, Pauseautorität und versiegelte immutable Batches. Kein Netzwerk/Auth/Live Join/Save. [02.2](../development/implementation/PHASE_022_SESSION.md).

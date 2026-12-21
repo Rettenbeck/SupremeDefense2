@@ -1,0 +1,6 @@
+Nutzer-O-Ton 21.12.2026 (Chat, v0.2.0):
+Ah, ich war nicht im Verzeichnis der kompilierten Dateien, daher habe ich die Befehle nicht ausführen können. Aber hat jetzt geklappt, habe ein bisschen probiert und keine Probleme entdeckt!
+
+Die Konsolenausgabe habe ich geprüft und wie immer keine Abweichungen entdeckt. Die Hashes sind absolut identisch! Aber auch die anderen Ausgaben passen exakt.
+
+Super - lass uns weitermachen!

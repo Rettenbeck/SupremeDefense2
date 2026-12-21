@@ -73,3 +73,5 @@ Konfiguration in src/tests begrenzen (z.B. scoped Directory.Build.props/Packages
 
 ## Erweiterbarkeit ohne Überarchitektur
 Ein Gebäude kann gleichzeitig HQ, Generator und Waffenplattform sein. Komponenten und deklarative Definitionsdaten entscheiden, welche Systeme es verarbeiten, nicht eine Fraktionsklasse mit Vererbung. Für neue Mechanismen tatsächliche Regeln/Systems/Commands hinzufügen und registrieren. Public Mod-API erst aus praktischen Erweiterungen ableiten; interne Interfaces können sich bis dahin ändern. Artefakt-/Deployment-Integration gemäß [T09](../development/release/BUILD_AND_DISTRIBUTION.md).
+
+**02.2:** SD2.Session gegründet; referenziert Core, Rules (Composition Root) und Simulation. Kein Persistence/Transport/Godot/Arch-Nutzung oder Rückreferenz der Simulation; private Match-Ownership. [02.2](../development/implementation/PHASE_022_SESSION.md).

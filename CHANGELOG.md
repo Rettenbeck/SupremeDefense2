@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1 – 2026-12-21
+
+- Phase 02.2: SD2.Session mit Participant-/Player-Zuordnung (shared Player), trusted local Admission/Seq/next Tick, versiegelten Batches, globaler Pause an Grenze; Gameplay-Reject separat.
+- Rules core:wallet/core:deploy, tatsächliche Arch-Wallet, immutable ResourceAmounts, Owner/Team/Enemy/AnyPlayer, Actor-Payer; atomarer Mehrressourcen-Kostenplan und hierarchische Spawn-Planung.
+- StateHash v3 für Command-Matches inkl. Wallet; v1/v2 unverändert. --session-demo mit direkt wieder ausgeführten Batches über 600 Ticks und unabhängigem Python-Oracle.
+- Nutzer v0.2.0 Windows vollständig bestätigt und Custom-Rules ausprobiert. v0.2.1 Windows-Abnahme offen. Nächste Phase 02.3 Snapshot/Restore, kein Netzwerk/Gameplay/Replay-Dateiformat vorgezogen.
+
 ## v0.2.0 – 2026-12-20
 
 - Phase 02.1: immutable SD2.Rules (embedded defaults + schema, strict JSON, ordered merge, typed Registry/Referenzen/Graph-Validierung, normalisierter SHA-256 und Pretty-Export).

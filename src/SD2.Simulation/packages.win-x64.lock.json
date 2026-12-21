@@ -52,7 +52,7 @@
       "sd2.rules": {
         "type": "Project",
         "dependencies": {
-          "SD2.Core": "[0.2.0, )"
+          "SD2.Core": "[0.2.1, )"
         }
       }
     },

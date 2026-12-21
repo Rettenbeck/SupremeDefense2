@@ -9,7 +9,7 @@ namespace SD2.Simulation;
 
 /// <summary>One authoritative single-writer match. Only a sealed batch advances the
 /// simulation, exactly one tick. No timers, wall clock, network or rendering.</summary>
-public sealed class SimulationMatch : IDisposable
+public sealed partial class SimulationMatch : IDisposable
 {
     public const ulong MarkerRandomStream = 1;
     private readonly SimulationWorld world;
@@ -19,12 +19,13 @@ public sealed class SimulationMatch : IDisposable
     private PendingEcho[] pending = [];
     private bool disposed, faulted, stepping;
 
-    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond, RulesPackage? rules = null)
+    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond, RulesPackage? rules = null, bool commandEnabled = false)
     {
         this.world = world;
         this.seed = seed;
         this.ticksPerSecond = ticksPerSecond;
         Rules = rules;
+        CommandEnabled = commandEnabled;
         random = new(seed, MarkerRandomStream);
         CurrentFrame = Capture(Tick.Zero);
     }
@@ -54,20 +55,41 @@ public sealed class SimulationMatch : IDisposable
     }
 
     /// <summary>Bind the immutable effective rules before constructing S0. Only
-    /// validated definition-derived entities enter this match. The legacy sample
-    /// marker commands are intentionally disabled here until 02.2.</summary>
+    /// validated definition-derived entities enter this match. With the new
+    /// action or wallet components, use the commands compatibility version.</summary>
     public static SimulationMatch StartFromRules(ulong seed, RulesPackage rules,
         IEnumerable<DefinitionSpawn> roots, int ticksPerSecond = RateAccumulator.DefaultTicksPerSecond)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        return StartDefined(seed, rules, roots, ticksPerSecond,
+            rules.Definitions.Any(d => d.InitialWallet is not null || d.Deploy is not null));
+    }
+
+    // Explicit command compatibility for Session and future replay, even when
+    // the selected package contains no action (then all deploys reject normally).
+    public static SimulationMatch StartCommandMatch(ulong seed, RulesPackage rules,
+        IEnumerable<DefinitionSpawn> roots, int ticksPerSecond = RateAccumulator.DefaultTicksPerSecond)
+        => StartDefined(seed, rules, roots, ticksPerSecond, true);
+
+    private static SimulationMatch StartDefined(ulong seed, RulesPackage rules,
+        IEnumerable<DefinitionSpawn> roots, int ticksPerSecond, bool commandEnabled)
     {
         ArgumentNullException.ThrowIfNull(rules);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(ticksPerSecond);
         var rows = DefinitionBootstrap.Plan(rules, roots);
         var world = SimulationWorld.Restore(rows, checked((ulong)rows.Length + 1));
-        try { return new(world, seed, ticksPerSecond, rules); }
+        try
+        {
+            foreach (var row in rows)
+                if (rules.Get(row.Spec.Definition).InitialWallet is { } wallet)
+                    world.SetWallet(row.Id, wallet);
+            return new(world, seed, ticksPerSecond, rules, commandEnabled);
+        }
         catch { world.Dispose(); throw; }
     }
 
     public RulesPackage? Rules { get; }
+    public bool CommandEnabled { get; }
 
     // Last complete boundary is always available as a detached diagnostic snapshot,
     // even after an unexpected internal failure or disposal.
@@ -133,8 +155,9 @@ public sealed class SimulationMatch : IDisposable
         {
             if (item.Sequence <= previous) return BatchError.InvalidSequence;
             previous = item.Sequence;
-            if (Rules is not null || item.Command is not (DeployMarkerCommand or RemoveMarkerCommand))
-                return BatchError.UnsupportedCommand;
+            bool supported = CommandEnabled ? item.Command is DeployDefinitionCommand :
+                Rules is null && item.Command is (DeployMarkerCommand or RemoveMarkerCommand);
+            if (!supported) return BatchError.UnsupportedCommand;
         }
         return BatchError.None;
     }
@@ -142,6 +165,8 @@ public sealed class SimulationMatch : IDisposable
     private CommandReceipt Apply(SequencedCommand item, HashSet<EntityId> usedSources)
     {
         var command = item.Command!;
+        if (command is DeployDefinitionCommand deployDefinition)
+            return ApplyDefinedDeploy(item.Sequence, deployDefinition, usedSources);
         CommandReceipt Reject(CommandError error) => new(item.Sequence, error, EntityId.None);
         if (!world.TryGet(command.ActingPlayer, out var actor) || actor.Spec.Kind != EntityKind.Player)
             return Reject(CommandError.InvalidActor);
@@ -202,7 +227,8 @@ public sealed class SimulationMatch : IDisposable
     private SimulationFrame Capture(Tick tick) =>
         new(tick, ticksPerSecond, seed, world.NextEntityId,
             new(MarkerRandomStream, random.State, random.Increment),
-            [.. pending], world.Snapshot(), Rules?.RulesHash);
+            [.. pending], world.Snapshot(), Rules?.RulesHash, CommandEnabled,
+            CommandEnabled ? world.SnapshotWallets() : null);
 
     public void Dispose()
     {

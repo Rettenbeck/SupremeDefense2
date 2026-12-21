@@ -37,3 +37,5 @@ Export vollständiger Standard-/effective Rules, Import optionaler Teilpatches; 
 ## Produktionsstand 02.1
 
 [Rules Foundation](../development/implementation/PHASE_021_RULES.md) ist die maßgebliche konkrete Implementierung: schemaVersion 1, id geschützt, entities mit core:kind/core:position/core:motion und Child-IDs, immutable typed Registry, strict Merge/Normalize/Hash; die obige Gameplay-Skizze ist nicht gültige aktuelle Rules. Schema und Defaults eingebettet; kein Mod-Loader/Editor. StateHash v2 bindet effektive Rules.
+
+**02.2:** Zwei optionale Codecs core:wallet/core:deploy, typed ResourceAmounts, referenzvalidierte Zieldefinition und Permission, Kosten; Standard-Rules bytegleich und kein endgültiges Ability-/Ressourcenschema. [02.2](../development/implementation/PHASE_022_SESSION.md).
