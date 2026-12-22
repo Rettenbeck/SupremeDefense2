@@ -1,0 +1,4 @@
+BUILD_PASS restore
+BUILD_PASS publish
+T09_HEADLESS_PASS target=linux-x64 files=225 bytes=37612959 sha256=440c1a02260c366993cb9681701026a24d81e4e6bd1b18338f9ba179c3d25087 archive=/workspace/scratch/664c6a135392/SupremeDefense2/artifacts/phase023/final-linux/SupremeDefense2-Headless-v0.2.2-linux-x64.zip
+T09_VERIFY_PASS kind=headless target=linux-x64 files=225 sha256=440c1a02260c366993cb9681701026a24d81e4e6bd1b18338f9ba179c3d25087

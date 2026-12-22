@@ -1,0 +1,178 @@
+[
+  {
+    "seed": 42,
+    "configuration": "Debug",
+    "order": "forward",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Debug",
+    "order": "forward",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Debug",
+    "order": "reverse",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Debug",
+    "order": "reverse",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Release",
+    "order": "forward",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Release",
+    "order": "forward",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Release",
+    "order": "reverse",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 42,
+    "configuration": "Release",
+    "order": "reverse",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff",
+    "stdoutSha256": "2fcccfdec1c009c6140db20891e82f5d5771f0042389155e9f266da02f6be967",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Debug",
+    "order": "forward",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Debug",
+    "order": "forward",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Debug",
+    "order": "reverse",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Debug",
+    "order": "reverse",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Release",
+    "order": "forward",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Release",
+    "order": "forward",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Release",
+    "order": "reverse",
+    "repeat": 1,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  },
+  {
+    "seed": 99,
+    "configuration": "Release",
+    "order": "reverse",
+    "repeat": 2,
+    "exitCode": 0,
+    "boundaries": 601,
+    "chainSha256": "0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b",
+    "stdoutSha256": "49545479ea86205706e4430b6c64e37c212cd3d6c2b8908ca37ff81261749104",
+    "everyTickMatchesOracle": true
+  }
+]
