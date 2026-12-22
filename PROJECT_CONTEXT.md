@@ -6,6 +6,12 @@
 
 Der Projektinhaber möchte SD2 als langfristiges gemeinsames Projekt entwickeln; die vollständige Implementierung liegt bei der KI, praktische Spieltests und Richtungsentscheidungen erfolgen gemeinsam. Nach jeder abgeschlossenen Iteration wird ein vollständiges Repository mit Dokumentation bereitgestellt. Dieses Repository ersetzt die Abhängigkeit von einem langen Chat. Es ist nicht erforderlich, den gesamten ursprünglichen Dialog zu rekonstruieren.
 
+## GitHub-Organisation
+
+Der Projektinhaber hat das [GitHub-Repository](https://github.com/Rettenbeck/SupremeDefense2) verbunden und direkte Veröffentlichungen auf `main` freigegeben. GitHub wird zentrale gemeinsame Entwicklungsbasis; ZIP/Windows-Builds weiterhin als zusätzliche Auslieferung. Siehe [AGENTS.md](AGENTS.md#github-workflow-vom-projektinhaber-freigegeben).
+
+Erst-Synchronisation 22.12.2026: Remote-Commit `9dd6a0dabb1d3c982d3d2cf17c54697cfff84309` (Vorgänger entspricht lokal v0.2.1) enthielt exakt 590 Projektdateien plus zwei zusätzliche Remote-Dateien. Beide Zusatzdateien blieben unverändert. Zwei neue Remote-Commits `a6831e48548d9bd1552a2ae5db82f26da5858110` und `25bbb0234d0e25175ac0f854b84ae203ca419ada` bilden lokale 02.3-Commits `3d44cad` und `e37a5cc` ab; 656/656 Release-Dateien anhand Git-Blob-SHA und Modus bestätigt, `main` Fast-Forward, kein Force-Push. Lokaler Tag v0.2.2 unverändert; die GitHub-Verbindung erlaubt keine Remote-Tag-Erstellung, nativer Git-Push steht in der Arbeitsumgebung noch nicht zur Verfügung. Organisatorische Anweisungen in einem separaten Nachtrag (keine neue Spielversion).
+
 ## Kernvision
 
 Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unterschiedlichen Fraktionen, flexiblen Rules, deterministischer Simulation, LAN/Internet-Koop, Replays und Snapshots. Die strategische Tiefe soll aus Verteidigung, Wirtschaft, Fähigkeiten, Technologien, Analyse und optionaler Automatisierung statt hektischem Micromanagement stammen. PvE ist Hauptmodus; Tower War ein späterer PvP-Modus (Gegner versenden, kein allgemeines RTS-PvP). Mobile Einheiten sind erlaubt, greifen automatisch an. Kein Fog of War. Einsteiger dürfen einfach spielen; Experten sollen tief optimieren können.

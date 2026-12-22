@@ -2,6 +2,14 @@
 
 Dieses Repository ist das langfristige Projektgedächtnis von SD2. Der Chat dient Diskussion und Arbeitskoordination. Lies vor jeder neuen Iteration zuerst `PROJECT_CONTEXT.md`, `docs/specification/README.md` und die relevante Spezifikation, `docs/REQUIREMENTS.md`, `docs/ROADMAP.md`, `docs/DECISION_LOG.md`, `docs/OPEN_QUESTIONS.md` und die jeweils betroffenen Fachdateien. Beachte ggf. neuere explizite Entscheidungen des Projektinhabers; halte sie im Repository nach.
 
+## GitHub-Workflow (vom Projektinhaber freigegeben)
+
+- Das zentrale öffentliche Repository ist https://github.com/Rettenbeck/SupremeDefense2, Branch `main`. Der Projektinhaber hat direkte Veröffentlichungen auf `main` für die vereinbarten Entwicklungsiterationen ausdrücklich erlaubt. Keine Pull Requests erforderlich, solange nichts anderes vereinbart ist.
+- Vor jeder Iteration Remote-Stand und lokale Basis vergleichen; neue Nutzer-Commits, fremde Dateien und Konflikte berücksichtigen. Keine Force-Pushes, Löschungen fremder Dateien oder Umschreibung der bestehenden Remote-Historie ohne gesonderte Freigabe.
+- Nach Implementierung, Tests und Dokumentation lokale Commits und Versionstag erzeugen, die geprüften Projektdateien auf GitHub veröffentlichen, Remote-Head und Blob-Hashes vergleichen und die ausführbare Windows-Version weiter bereitstellen. ZIP-Archive bleiben zusätzlich verfügbar.
+- Wenn natives authentifiziertes Git nicht verfügbar ist, die autorisierte GitHub-Verbindung benutzen (Trees/Commits, erwarteter Head, Fast-Forward, Hashprüfung). Dann sind Remote-Commit-IDs möglicherweise nicht identisch mit lokalen Commit-IDs; lokale Original-IDs im Remote-Commit dokumentieren. Keine Remote-Tags behaupten, sofern sie nicht tatsächlich erstellt und geprüft wurden. Native Git-Tags/Push bevorzugen, sobald verfügbar.
+- Nutzer-PC: GitHub-Clone separat halten und per `git pull --ff-only origin main` aktualisieren; ZIP-Builds in getrennte Verzeichnisse entpacken.
+
 ## Zusammenarbeit
 
 - Der Projektinhaber bestimmt Vision, Prioritäten und Gameplay, testet Releases praktisch und gibt größere Richtungsentscheidungen frei. Die KI übernimmt Konzeption, Implementierung, automatisierte Tests, Dokumentation und Packaging.
