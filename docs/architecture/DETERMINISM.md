@@ -34,3 +34,5 @@ Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleiche
 **02.2:** Command-Match v3 bindet Rules und ECS-Wallet je Player, Sessionzustand (Pause/Bindings/ClientSeq/ungefrorene Requests) bleibt außen. Batch-Wiederausführung 601 Grenzen, v1/v2 unverändert. [02.2](../development/implementation/PHASE_022_SESSION.md).
 
 **02.3:** Checkpoint-Restore erhält Hash v1/v2/v3, 601 v3 Fixture-Grenzen (Save 217) plus 384 legacy Fortsetzungsgrenzen inkl. RNG und Pending-Echo. Kein neues Hashschema. [Nachweise](../development/implementation/PHASE_023_SNAPSHOT.md).
+
+**02.4:** Replay v1 bindet Start-Snapshot und Hash jeder committed Grenze, prüft Start und nachfolgende Hashes in frischer World. 601 Full, 384 Save-Start, vier frische Prozesse independent Oracle. Alter v1/v2/v3 StateHash unverändert. [Nachweise](../development/implementation/PHASE_024_REPLAY.md).

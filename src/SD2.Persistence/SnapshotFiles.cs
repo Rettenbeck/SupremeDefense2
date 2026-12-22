@@ -26,7 +26,7 @@ public static class SnapshotFiles
         =>Write(destination,Encoding.UTF8.GetBytes(SnapshotCodec.ExtractRules(Read(path)).ExportJson()),overwrite);
     // Stage in the same directory; close and flush before renaming. Existing
     // destinations survive validation/write failures; default refuses overwrite.
-    private static void Write(string path,byte[] bytes,bool overwrite)
+    internal static void Write(string path,byte[] bytes,bool overwrite)
     {
         string full=Path.GetFullPath(path);
         string temp=Path.Combine(Path.GetDirectoryName(full)!,".sd2-"+Guid.NewGuid().ToString("N")+".tmp");

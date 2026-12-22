@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.3 – 2026-12-22
+
+- Phase 02.4: ReplayRecorder/ReplayLog/ReplayPlayer/ReplayCodec/ReplayFiles in SD2.Persistence; vollständiger Start-Snapshot, explizite Command-Codecs, lückenlose committed Tick-Batches inkl. leere/Gameplay-Reject, endTick und Hash jeder Grenze.
+- Produktions-Simulation unverändert; Full- und Save-Start-Replay mit 601/384 Grenzen, gleicher Endhash; vier frische Prozesse und Python-Oracle, präzise Desync-Diagnose, Rules-Extraktion ohne Wiedergabe. 296 Tests je Konfiguration, 42 historische Regressionstests.
+- Nutzer v0.2.2 Windows und GitHub bestätigt. v0.2.3 Windows-Abnahme offen. Nächste Phase 03.1 produktiver Godot-Client.
+
 ## v0.2.2 – 2026-12-22
 
 - Phase 02.3: vollständig fortsetzbarer MatchCheckpoint, SD2.Persistence/JSON v1, explizite Component-Codecs, eingebettete Effective Rules, strikte Restore- und Hashprüfung, staged Save und Rules-Extraktion.

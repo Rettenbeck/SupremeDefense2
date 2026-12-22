@@ -1,0 +1,7 @@
+22.12.2026 – Nutzerfeedback zu v0.2.2 / Phase 02.3, nach erfolgreicher GitHub-Synchronisation:
+
+Super! Das Hochladen hat funktioniert - und mein lokaler Test ebenfalls! Alle Ausgaben inklusive Hashes wie erwartet.
+
+Damit wären wir aus meiner Sicht ready für das nächste Phase!
+
+Abnahme des beschriebenen Windows-Demos, keine vollständige Plattformmatrix.

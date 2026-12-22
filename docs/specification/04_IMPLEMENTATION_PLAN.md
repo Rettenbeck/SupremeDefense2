@@ -43,8 +43,8 @@ F01 test framework decision: xUnit as initial candidate after locked restore/lic
 |---|---|---|
 | 02.1 / v0.2.0 (geliefert, Nutzerabnahme bestätigt) | embedded defaults + export, strict JSON merge/schema/registry/hash; tiny representative fixture (not final faction content) | export and re-import hash equals, 2 ordered patches, invalid/ref/duplicate/overflow rejected |
 | 02.2 / v0.2.1 (Nutzer bestätigt) | local Session and typed command pipeline, permission/cost/planning, immutable data and core mechanisms needed by test fixture | same inputs offline/replay, participant/player separate, reject no partial mutations, pause at boundary |
-| 02.3 / v0.2.2 (lokal geliefert, Nutzerabnahme offen) | complete snapshot + restore + state hash via registered codecs, atomic file staging and extraction | initial 600 ticks, restore at 217, compare subsequent tick hashes; unsupported/missing mods, corrupt input leave prior world unaffected |
-| 02.4 | canonical replay log (full start snapshot/batches, save-start replay, debug export), schema/strict validation/tests | replay in fresh process matches each tick; Rules extracted independent of execution; replay and snapshot JSON human-readable |
+| 02.3 / v0.2.2 (Nutzer bestätigt) | complete snapshot + restore + state hash via registered codecs, atomic file staging and extraction | initial 600 ticks, restore at 217, compare subsequent tick hashes; unsupported/missing mods, corrupt input leave prior world unaffected |
+| 02.4 / v0.2.3 (lokal geliefert, Nutzerabnahme offen) | canonical replay log (full start snapshot/batches, save-start replay, debug export), schema/strict validation/tests | replay in fresh process matches each tick; Rules extracted independent of execution; replay and snapshot JSON human-readable |
 
 Gate: use **same** production Core for all these operations, no separate T03/T05 simulation. Mod registry internal and frozen, no full Mod Manager yet. Pending command semantics as in subsystem contracts. 02 artifact CLI, optionally headless demo export. Tests across platforms and cultures; migrations not promised.
 
@@ -88,3 +88,5 @@ Project may reorder substeps after user feedback; not freeze content or target d
 **Stand v0.2.1:** Nutzer v0.2.0 Windows-Abnahme/Rules-Experimente bestätigt. 02.2 produktive LocalSession, Commands/Permissions/Wallet, v3 StateHash, direkte kanonische Batch-Wiederausführung, [C01–C07](../development/implementation/PHASE_022_SESSION.md). Nächster Schritt 02.3 nach Nutzerabnahme; 02.4 Replay separat.
 
 **Stand v0.2.2:** Nutzer v0.2.1 bestätigt, [S01–S07](../development/implementation/PHASE_023_SNAPSHOT.md) lokal nachgewiesen; 02.4 Replay nächste Iteration nach Nutzerabnahme.
+
+**Stand v0.2.3:** Nutzer v0.2.2 bestätigt; [P01–P07](../development/implementation/PHASE_024_REPLAY.md) lokal nachgewiesen. Phase 02 lokal abgeschlossen; nächste 03.1 produktiver Client nach Nutzerabnahme. Keine Spielbarkeit vorgezogen.

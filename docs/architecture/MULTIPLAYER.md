@@ -25,3 +25,5 @@ LAN Discovery, direkte Verbindungen/Ports, Internet-Lobby/NAT/Relay, optional St
 **02.2:** LocalSession single-writer, feste Participant-/Player-Zuordnung, shared Player, seq/next-tick, bounded admission Queue, Pauseautorität und versiegelte immutable Batches. Kein Netzwerk/Auth/Live Join/Save. [02.2](../development/implementation/PHASE_022_SESSION.md).
 
 **02.3:** Resume aus validiertem Checkpoint beginnt neue lokale Teilnehmer-Epoche, Bindings neu aus Live-Playern, unbesetzte Player bleiben erhalten. Unversiegelte Requests, Pause, ClientSeq nicht restauriert; kein Netzwerkprotokoll. [02.3](../development/implementation/PHASE_023_SNAPSHOT.md).
+
+**02.4:** ReplayRecords enthalten exakt den für Session, spätere Netzwerkübertragung und Playback gemeinsamen kanonischen Batch und den resultierenden Hash, ohne Participant-/Pause-/Queue-State. Kein Transport hinzugefügt. [02.4](../development/implementation/PHASE_024_REPLAY.md).

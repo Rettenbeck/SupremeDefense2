@@ -26,3 +26,5 @@ Kompatibilität: während 0.x nur passende Simulations-/Mod-Version zuverlässig
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/03_SUBSYSTEM_CONTRACTS.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
 
 **02.3:** Produktives JSON-Snapshotformat v1 ist implementiert: [Wire-Format, Limits und Restore-Vertrag](../development/implementation/PHASE_023_SNAPSHOT.md). Checkpoint umfasst den derzeit vollständigen State, RulesHash, effective Rules und leeren Modmanifest; Runtime-Restore prüft Kompatibilität, Game-State, Wallets, Graph, RNG/Pending und Hash. Rules-Extraktion prüft ausschließlich Envelope und Rules, auch wenn State nicht ausführbar. Keine Replay-Datei.
+
+**02.4:** Produktives Replay v1 mit Start-Snapshot (auch gespeicherter Tick >0), endTick, geordneten kanonischen Batches incl. leere und Gameplay-Rejects, StateHash je Grenze. Playback über SimulationMatch.Step und Hashvergleich. Extraction ohne Playback/Modaktivierung. [Wire-Format und Nachweise](../development/implementation/PHASE_024_REPLAY.md).

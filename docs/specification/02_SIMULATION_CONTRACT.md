@@ -73,3 +73,5 @@ Player #1, Team #2, Tower #3 owner #1, Weapon #4 Parent=#3, Projectile #5 source
 **02.2:** v3 Hash-Schema und konkrete Rules-Deploy-/Wallet-Transaktion, Session-Admission strikt getrennt, kanonischer Batch unveränderlich; Frame.Wallets Teil autoritativer State, low-level EntitySpec allein nicht vollständig. Normal rejects no partial effect, fault-stop bei unerwarteten Fehlern. [02.2](../development/implementation/PHASE_022_SESSION.md).
 
 **02.3:** CaptureCheckpoint nur gesunde committed Tickgrenze, RestoreCheckpoint baut unabhängige validierte World, kein Publish vor Hashvergleich. Neue Bindings außerhalb autoritativer Daten. [Checkpoint](../development/implementation/PHASE_023_SNAPSHOT.md).
+
+**02.4:** ReplayPlayer nutzt ausschließlich SimulationMatch.Step nach validiertem Start-Restore, überprüft die StateHashes vor jedem weiteren Tick. Simulationsschemas unverändert. [Replay](../development/implementation/PHASE_024_REPLAY.md).

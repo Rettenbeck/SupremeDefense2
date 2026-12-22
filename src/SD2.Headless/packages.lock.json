@@ -51,31 +51,31 @@
       "sd2.persistence": {
         "type": "Project",
         "dependencies": {
-          "SD2.Core": "[0.2.2, )",
-          "SD2.Rules": "[0.2.2, )",
-          "SD2.Simulation": "[0.2.2, )"
+          "SD2.Core": "[0.2.3, )",
+          "SD2.Rules": "[0.2.3, )",
+          "SD2.Simulation": "[0.2.3, )"
         }
       },
       "sd2.rules": {
         "type": "Project",
         "dependencies": {
-          "SD2.Core": "[0.2.2, )"
+          "SD2.Core": "[0.2.3, )"
         }
       },
       "sd2.session": {
         "type": "Project",
         "dependencies": {
-          "SD2.Core": "[0.2.2, )",
-          "SD2.Rules": "[0.2.2, )",
-          "SD2.Simulation": "[0.2.2, )"
+          "SD2.Core": "[0.2.3, )",
+          "SD2.Rules": "[0.2.3, )",
+          "SD2.Simulation": "[0.2.3, )"
         }
       },
       "sd2.simulation": {
         "type": "Project",
         "dependencies": {
           "Arch": "[3.2.0, 3.2.0]",
-          "SD2.Core": "[0.2.2, )",
-          "SD2.Rules": "[0.2.2, )"
+          "SD2.Core": "[0.2.3, )",
+          "SD2.Rules": "[0.2.3, )"
         }
       }
     }

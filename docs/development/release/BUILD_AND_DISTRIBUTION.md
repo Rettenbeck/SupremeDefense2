@@ -66,3 +66,5 @@ Der Archive-Validator prüft zusätzlich PE/ELF x64, Core/Headless-Assemblies un
 **v0.2.1:** Run Demo.cmd startet --session-demo, erwartet SD2_SESSION_PASS/Exit 0. Paket enthält SD2.Session.dll und SessionExamples/session-patch.json (auch embedded); keine neue externe NuGet-Paketversion, --rules-demo und 01.x weiterhin verfügbar. [02.2](../implementation/PHASE_022_SESSION.md).
 
 **v0.2.2:** Run Demo.cmd startet --snapshot-demo, erwartet SD2_SNAPSHOT_PASS/Exit 0. SD2.Persistence.dll im Paket. Optional --snapshot-demo save.json, --snapshot-check, --snapshot-extract-rules und --snapshot-resume. Windows v0.2.1 Nutzer bestätigt, v0.2.2 Nutzerabnahme offen. [02.3](../implementation/PHASE_023_SNAPSHOT.md).
+
+**v0.2.3:** Run Demo.cmd startet --replay-demo, erwartet SD2_REPLAY_PASS/Exit 0. --replay-demo replay.json/--from-save suffix.json, --replay-check, --replay-chain und --replay-extract-rules. Windows v0.2.2 Nutzer bestätigt, v0.2.3 Abnahme offen. Github-Veröffentlichung direkt main per vereinbartem Workflow, ZIP weiterhin separat. [02.4](../implementation/PHASE_024_REPLAY.md).

@@ -1,6 +1,6 @@
 # Projektkontext – Einstieg für kommende Iterationen
 
-**Supreme Defense 2 · v0.2.2 · Phase 02.3 · 22.12.2026**
+**Supreme Defense 2 · v0.2.3 · Phase 02.4 · 22.12.2026**
 
 ## Auftrag
 
@@ -76,7 +76,11 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 **Phase 02.3 / v0.2.2:** Immutable MatchCheckpoint aus healthy committed Frame. SD2.Persistence, explizite stabile 10 Component-Codecs, Snapshot v1 JSON (U64/Fixed6 als Dezimalstrings), vollständige effective Rules, Modmanifest explizit leer, StateHash unverändert v1/v2/v3. Restore über neu erzeugte World, Definition-/Graph-/Wallet-/Motion-/RNG-/Pending-Validierung und Hashprüfung vor Freigabe. Staged Save (Flush/Move, standardmäßig kein Overwrite), Rules-Extraktion unabhängig von State/Mods, LocalSession.Resume neue Bindings und neue Sequence-Epoche, Pause/Requests nicht gespeichert. 601/601 v3 Tickgrenzen, Legacy 384/384 nach Restore, tatsächlicher JSON-/Hash-Oracle in Python, 257 Tests je Debug/Release, 10k Entity-Roundtrip. CLI --snapshot-demo/check/extract-rules/resume; keine Replay-/Netzwerk-/Mod-Laufzeit. [Bericht 02.3](docs/development/implementation/PHASE_023_SNAPSHOT.md).
 
-**Nächster Schritt 02.4 / v0.2.3 nach Nutzerabnahme:** Replay-Log ab vollständigem Start-Checkpoint mit kanonischen Batches, Hashvergleich frischer Prozess und Rules-Extraktion; Replay aus geladenem Save unterstützen. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
+**Windows-Rückmeldung 22.12.2026:** Nutzer bestätigte GitHub-Upload und v0.2.2 Windows-Demo (alle Ausgaben/Hashes), 02.4 freigegeben ([Nutzerfeedback](experiments/results/PHASE-024/windows-user-acceptance-023.txt)).
+
+**Phase 02.4 / v0.2.3:** ReplayLog/Recorder/Player/Codec/Files in SD2.Persistence, vollständiger Start-Snapshot v1 beliebiger committed Grenze, explizite stabile Command-Codecs (v1 Marker/Remove und v3 DefinedDeploy; v2 leere Batches), genau nächste Tickgrenze mit StateHash und declared endTick, leere Batches und Gameplay-Reject enthalten, nicht ausgeführte Session-Requests/Pause nicht enthalten. Playback nur produktive Simulation, fail-first Hashdiagnose, unabhängig von Session. Full 601/601 ab Tick 0, Save-Start 384/384 ab 217, gleicher Endhash; vier frische Prozesse 1.970 unabhängige Python-Oracle-Vergleiche, 296 Tests je Debug/Release, 42 historische T08-Tests; GitHub-Workflow statt manuellem Archivtransfer. Rules-Extraktion ohne Playback, staged Save, keine Authentizität/Migration/Seek/GUI/Netz/Mods. [Bericht 02.4](docs/development/implementation/PHASE_024_REPLAY.md).
+
+**Nächster Schritt 03.1 / v0.3.0 nach Nutzerabnahme:** produktiven Godot-Client an echte SD2.Session/Read Model anbinden, Map/Primitive und Strategic Zoom, gleiche Hashes Headless vs Client; keine Toy-Simulation. 03.2 Selection/Inspector/Actions, 03.3 Export/Renderstress, 04 echtes Gameplay. [Implementierungsplan](docs/specification/04_IMPLEMENTATION_PLAN.md).
 
 ## Orientierung im Repository
 
@@ -92,4 +96,4 @@ Offene Tower-Defense-Plattform mit RTS-artigem technischen Fundament, sehr unter
 
 ## Verlässlichkeit
 
-Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. Ursprüngliches C++-ZIP nicht erneut geprüft. In v0.0.1–0.0.4 wurden T01–T08 mit Quellen und ausgeführten Spikes untersucht; Ergebnisse gelten nur für geprüfte Konfiguration und begrenzte Last. Windows-Run des Rendering Labs v0.0.5 vom Nutzer positiv bestätigt; v0.1.2 Windows-Nutzer-Ausgabe stimmt inklusive fünf Hashwerten mit Linux überein; v0.1.3 vollständige Hashkette Linux geprüft und Nutzer-Windows-Ausgabe bestätigt; v0.2.0 Windows-Abnahme bestätigt; v0.2.1 Windows-Abnahme bestätigt; v0.2.2 Windows-Abnahme ausstehend; allgemeiner plattformübergreifender Determinismus und integrierte Spiel-/Kartenlast nicht nachgewiesen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.
+Die Dokumentation konsolidiert den bisher sichtbaren Projektverlauf, keine wortgetreue Chatabschrift. Der Nutzer stimmte der Konzeption in den nicht gesondert kommentierten Punkten zu; technische Kandidaten, hypothetische Beispiele, Zahlen, experimentelle Optionen und ausdrücklich offene Details wurden dennoch nicht als endgültig festgelegt. Ursprüngliches C++-ZIP nicht erneut geprüft. In v0.0.1–0.0.4 wurden T01–T08 mit Quellen und ausgeführten Spikes untersucht; Ergebnisse gelten nur für geprüfte Konfiguration und begrenzte Last. Windows-Run des Rendering Labs v0.0.5 vom Nutzer positiv bestätigt; v0.1.2 Windows-Nutzer-Ausgabe stimmt inklusive fünf Hashwerten mit Linux überein; v0.1.3 vollständige Hashkette Linux geprüft und Nutzer-Windows-Ausgabe bestätigt; v0.2.0 Windows-Abnahme bestätigt; v0.2.1 Windows-Abnahme bestätigt; v0.2.2 Windows-Abnahme bestätigt; v0.2.3 Windows-Abnahme ausstehend; allgemeiner plattformübergreifender Determinismus und integrierte Spiel-/Kartenlast nicht nachgewiesen. Künftige explizite Nutzerbeschlüsse sind maßgeblich; bei widersprüchlichen Dokumenten zuerst klären, dann konsistent aktualisieren.

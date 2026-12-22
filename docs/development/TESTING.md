@@ -40,3 +40,5 @@ T09 ergänzt Package-/Manifest-Negativtests (fünf manipulierte Archive abgelehn
 **v0.2.1:** neue Session-, Permission-, Wallet-, Planungs-/Reject-/Batch-/Pause-/8-Teilnehmer-Tests; unabhängiger v3 Rules-/Hashketten-Oracle und bytegleiche CLI-Regression. Nutzer v0.2.0 Windows bestätigt. [02.2](implementation/PHASE_022_SESSION.md).
 
 **v0.2.2:** 257/257 Tests in beiden Konfigurationen, darunter 10k-Roundtrip, drei Hashschemas, fehlerhafte Komponenten/Graph/Wallet/RNG/Pending, Dateioperationen, unbekannte Mod-/Simversion, neue Session-Belegung. Unabhängiger Python-Oracle für tatsächlichen JSON-Container und 601 Grenzen. [02.3](implementation/PHASE_023_SNAPSHOT.md).
+
+**v0.2.3:** 296 Tests je Konfiguration, Full/Save-Start-Replay, Gameplay-Reject/Order/Legacy-Pending, strict JSON, Endtick/Sequenz/Desync, Dateioperationen. Vier frische Prozesse 1970 Vergleiche mit Python-Oracle. [02.4](implementation/PHASE_024_REPLAY.md).

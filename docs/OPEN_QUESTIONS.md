@@ -27,7 +27,7 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | Q21 | Auswahlgruppen/Prio, gemischte Selection, Slot-Konflikte, Hotkeys, semantisch gemeinsame Parameter/Batch-Commands | UI |
 | Q22 | Statistikdefinitionen, Overkill, Attribution über Besitzwechsel, Analyse-Sampling und Budget, History nach Zerstörung | Stats |
 | Q23 | Automation: Kontrollmodell, Programme je Player/Entity, Sensoren, Regionen, Budgets, Signalzeit, Zyklen, Logikform/DSL, Import/Export und Berechtigungen | später/experimentell |
-| Q24 | Snapshot v1 / staged Save und neue Session-Epoche 02.3 geprüft; Save-Migrationen und Replay-Historie, Kompression/Checkpoints/Seek, Crash-Durability/Autosaves, weitere Formatrevision offen | Persistence |
+| Q24 | Snapshot v1 / staged Save und neue Session-Epoche 02.3, Replay v1 ab beliebigem Checkpoint 02.4 geprüft; Save-/Replay-Migrationen, Kompression/Checkpoints/Seek, Crash-Durability/Autosaves, weitere Formatrevision offen | Persistence |
 | Q25 | Code-Lizenz Apache-2.0 entschieden; nur noch Assets, Docs, separate Rules-/Kartendaten, vollständige Third-party-Compliance und öffentliche Remote/Distribution offen | Nutzer / vor Veröffentlichung |
 | Q26 | Nutzer-Hardware, Performancebudgets/RAM/VRAM/Netzwerklatenz, Zielwerte FPS/Tickzeit und Release-Build-Prüfung | T07/T08 CPU-Baseline; Nutzer meldet v0.0.4 50k fast 60 FPS informell; Hardware, integrierte Last, Budgets offen; v0.0.5 Export-Run bestätigt; 01.4 Linux-1k/10k-CPU-Baseline mit vollständigem Frame/Hash vorhanden; Nutzer-Windows 10k p95 5,649 ms, 1,90 MB/Tick, Hardware/Budgets/Gameplaylast offen |
 | Q27 | Steam-Features/Provider, Publishing, Workshop-Abhängigkeiten; welche offizielle Mod-Stabilität | später |

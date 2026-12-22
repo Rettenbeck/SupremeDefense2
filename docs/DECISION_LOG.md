@@ -62,6 +62,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D049: 02.3 Snapshot- und Restore-Baseline | V | Nutzer v0.2.1 Windows bestätigt. Immutable Checkpoint, explizite versionierte Codecs, eingebettete effective Rules, leerer Modmanifest, validierter neuer ECS-State und Hash vor Freigabe, staged Schreiben, Rules separat extrahierbar; neue Session-Epoche ohne unversiegelte Requests/Pause. Schutzlimits und Schema vorläufig; keine Migrations-/Authentizitäts-/Crash-Durability-Garantie. | REQ-SAVE-001/003/004, REQ-NET-004, REQ-SIM-004/005, REQ-TEST-001/002 |
 
+| D050: 02.4 Replay v1 | V | Nutzer v0.2.2 Windows/GitHub bestätigt. Vollständiger Start-Snapshot, lückenlose committed Batches mit StateHash/declared endTick; explizite versionierte Command-Codecs, Replay-Playback nur beim produktiven SimulationMatch, fail-first Hashdiagnose, Rules separat extrahierbar. Keine UI-/Session-/unversiegelten Eingaben, keine Modaktivierung, Signatur oder Migration. Limits vorläufig. | REQ-SAVE-002/003/004, REQ-SIM-004/005, REQ-TEST-002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

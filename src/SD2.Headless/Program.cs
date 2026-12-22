@@ -17,11 +17,12 @@ public static class Program
     {
         if (args is ["--help"] or ["-h"])
         {
-            output.WriteLine("Supreme Defense 2 - Snapshot & Restore (02.3)");
+            output.WriteLine("Supreme Defense 2 - Replay (02.4)");
             output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --chain [--seed <uint64>] [--reverse] | --verify | --bench [--json] [--reverse] | --validate | --help | --version]");
             output.WriteLine("Rules: --rules-demo | --rules-check [--base file] [--patch file]... | --rules-export <new-file> [--base file] [--patch file]... | --rules-schema <new-file> | --rules-run <definition-id> [--base file] [--patch file]...");
             output.WriteLine("Session: --session-demo (local participants, ordered batches, permissions, costs, pause).");
             output.WriteLine("Snapshot: --snapshot-demo [<new-file>] | --snapshot-check <file> | --snapshot-extract-rules <file> <new-file> | --snapshot-resume <file> <empty-ticks:0..10000>");
+            output.WriteLine("Replay: --replay-demo [<new-file>] | --replay-demo --from-save <new-file> | --replay-check <file> | --replay-chain <file> | --replay-extract-rules <file> <new-file>");
             output.WriteLine("Deterministic technical diagnostics, not a playable game.");
             return 0;
         }
@@ -31,6 +32,9 @@ public static class Program
             output.WriteLine(typeof(Program).Assembly.GetName().Version!.ToString(3));
             return 0;
         }
+
+        if (args.Length != 0 && args[0].StartsWith("--replay-", StringComparison.Ordinal))
+            return ReplayDemo.Cli(args, output, error);
 
         if (args.Length != 0 && args[0].StartsWith("--snapshot-", StringComparison.Ordinal))
             return SnapshotDemo.Cli(args, output, error);

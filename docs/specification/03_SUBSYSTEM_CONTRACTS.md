@@ -39,3 +39,5 @@ T07 bestätigt Zoom/LOD-Mechanik; keine Bindung an synthetisches Model. Frame DT
 **02.2:** LocalSession/typed command pipeline, minimal Wallet/Deploy rules and pause. 02.3 muss getrennte Frame.Wallets beim Restore einbeziehen; keine unversiegelten Session-Requests aus Save übernehmen. [02.2](../development/implementation/PHASE_022_SESSION.md).
 
 **02.3:** SD2.Persistence hängt von Core/Rules/Simulation ab, explizite Wire-Codecs, keine Session-Abhängigkeit. LocalSession.Resume verwendet MatchCheckpoint ohne I/O. [Vertrag](../development/implementation/PHASE_023_SNAPSHOT.md).
+
+**02.4:** ReplayCodec/ReplayRecorder/ReplayPlayer in SD2.Persistence, Start-Snapshot + committed Batches, Hash je Tick, Rules-Extraktion ohne Playback. [Vertrag](../development/implementation/PHASE_024_REPLAY.md).
