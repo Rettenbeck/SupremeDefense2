@@ -1,0 +1,2 @@
+SD2.Headless.exe:    PE32+ executable for MS Windows 6.00 (console), x86-64, 6 sections
+SD2.Persistence.dll: PE32 executable for MS Windows 4.00 (DLL), Intel i386 Mono/.Net assembly, 3 sections

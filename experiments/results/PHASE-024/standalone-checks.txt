@@ -1,0 +1,1 @@
+Both archives verified by T09; fresh standalone Linux run without SDK environment: all output comparisons and replay/rules bytes identical; overwrite refused, original replay retained; tampered replay rejected at tick 218. Windows PE file inspection, no Windows runtime available.
