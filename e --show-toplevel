@@ -1,0 +1,16 @@
+* [33m0236d1f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m v0.1.2
+* [33m4522a61[m[33m ([m[1;33mtag: [m[1;33mv0.1.2[m[33m)[m Record verified phase 01.3 standalone builds and smoke results
+* [33mda9f1a6[m Implement phase 01.3 fixed tick match, sample commands and canonical state hash
+* [33m8799825[m[33m ([m[1;33mtag: [m[1;33mv0.1.1[m[33m)[m Record verified phase 01.2 standalone builds and smoke results
+* [33ma5f2bd7[m Implement phase 01.2 ECS world, stable ids, relations and lifecycle
+* [33m2b8b5e5[m[33m ([m[1;33mtag: [m[1;33mv0.1.0[m[33m)[m Record verified phase 01.1 standalone packages and release instructions
+* [33m379f801[m Implement phase 01.1 deterministic core, headless foundation and production tests
+[31m|[m * [33m630c4dd[m[33m ([m[1;31mSupremeDefense2/main[m[33m, [m[1;31mSupremeDefense2/HEAD[m[33m)[m v0.0.6
+[31m|[m[31m/[m  
+* [33maf8349c[m[33m ([m[1;33mtag: [m[1;33mv0.0.6[m[33m)[m Close phase 00 with implementation specification, Windows feedback and Apache-2.0
+* [33mc128b75[m[33m ([m[1;33mtag: [m[1;33mv0.0.5[m[33m)[m Ensure extracted source archive has a discoverable Git repository
+* [33m431c80c[m Record verified v0.0.5 Windows and Linux export evidence
+* [33m1af8f1a[m Evaluate release pipeline, distribution and licensing for v0.0.5
+* [33md36901d[m[33m ([m[1;33mtag: [m[1;33mv0.0.4[m[33m)[m eval: add strategic zoom lab and reproducible process regression
+* [33me588ca9[m[33m ([m[1;33mtag: [m[1;33mv0.0.3[m[33m)[m eval: verify rules mod persistence and multi-process lockstep
+* [33mcfc199f[m[33m ([m[1;33mtag: [m[1;33mv0.0.2[m[33m)[m eval: verify deterministic replay and large-map navigation
