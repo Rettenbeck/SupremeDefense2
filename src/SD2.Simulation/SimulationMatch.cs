@@ -19,15 +19,17 @@ public sealed partial class SimulationMatch : IDisposable
     private PendingEcho[] pending = [];
     private bool disposed, faulted, stepping;
 
-    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond, RulesPackage? rules = null, bool commandEnabled = false)
+    private SimulationMatch(SimulationWorld world, ulong seed, int ticksPerSecond, RulesPackage? rules = null, bool commandEnabled = false,
+        Tick tick = default, Pcg32? restoredRandom = null, PendingEcho[]? restoredPending = null)
     {
         this.world = world;
         this.seed = seed;
         this.ticksPerSecond = ticksPerSecond;
         Rules = rules;
         CommandEnabled = commandEnabled;
-        random = new(seed, MarkerRandomStream);
-        CurrentFrame = Capture(Tick.Zero);
+        random = restoredRandom ?? new Pcg32(seed, MarkerRandomStream);
+        pending = restoredPending ?? [];
+        CurrentFrame = Capture(tick);
     }
 
     // S0 bootstrap: copy the caller's explicit entities and validate them before

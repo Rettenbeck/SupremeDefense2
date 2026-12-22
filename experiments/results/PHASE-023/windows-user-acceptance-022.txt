@@ -1,0 +1,8 @@
+22.12.2026 – Nutzerfeedback zu v0.2.1 / Phase 02.2:
+Ich bin begeistert von den Neuerungen! Freut mich, dass es so schnell vorangeht!
+
+Die Konsolenausgabe hat wie immer exakt gepasst. Die Hashes entsprachen exakt deiner Ausgabe!
+
+Aus meiner Sicht können wir gerne weitermachen!
+
+Abnahme des beschriebenen Windows-Demos, keine vollständige Plattformmatrix.

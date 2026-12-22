@@ -32,3 +32,5 @@ Zwei unabhängige Instanzen mit gleichem Seed/Batch über viele Ticks vergleiche
 **02.1:** Für Rules-Matches neuer versionierter Hash-Header (schema 2, sd2.rules.tick.v2, RulesHash) und DefinitionId je definierter Entity. Kein Wechsel für legacy 01.x; kein Mod-Hash oder Persistenzvertrag. [Nachweis](../development/implementation/PHASE_021_RULES.md).
 
 **02.2:** Command-Match v3 bindet Rules und ECS-Wallet je Player, Sessionzustand (Pause/Bindings/ClientSeq/ungefrorene Requests) bleibt außen. Batch-Wiederausführung 601 Grenzen, v1/v2 unverändert. [02.2](../development/implementation/PHASE_022_SESSION.md).
+
+**02.3:** Checkpoint-Restore erhält Hash v1/v2/v3, 601 v3 Fixture-Grenzen (Save 217) plus 384 legacy Fortsetzungsgrenzen inkl. RNG und Pending-Echo. Kein neues Hashschema. [Nachweise](../development/implementation/PHASE_023_SNAPSHOT.md).

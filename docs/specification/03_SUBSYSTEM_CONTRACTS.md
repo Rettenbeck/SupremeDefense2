@@ -37,3 +37,5 @@ T07 bestätigt Zoom/LOD-Mechanik; keine Bindung an synthetisches Model. Frame DT
 **Implementierungsstand 02.1:** [Rules-Registry, Format, tatsächlicher ECS-Bootstrap, Schutzlimits](../development/implementation/PHASE_021_RULES.md). Nur drei interne Component-Codecs; keine Mod-Registrierung/Provenance/Session/Save/Replay.
 
 **02.2:** LocalSession/typed command pipeline, minimal Wallet/Deploy rules and pause. 02.3 muss getrennte Frame.Wallets beim Restore einbeziehen; keine unversiegelten Session-Requests aus Save übernehmen. [02.2](../development/implementation/PHASE_022_SESSION.md).
+
+**02.3:** SD2.Persistence hängt von Core/Rules/Simulation ab, explizite Wire-Codecs, keine Session-Abhängigkeit. LocalSession.Resume verwendet MatchCheckpoint ohne I/O. [Vertrag](../development/implementation/PHASE_023_SNAPSHOT.md).

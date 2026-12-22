@@ -78,6 +78,29 @@ public sealed class LocalSession : IDisposable
         catch { match.Dispose(); throw; }
     }
 
+    // A resumed session starts a new participant epoch. Pending unsealed
+    // requests, client sequence watermarks, and pause are not imported.
+    public static LocalSession Resume(MatchCheckpoint checkpoint, IEnumerable<ParticipantBinding> bindings,
+        ParticipantId pauseAuthority)
+    {
+        ArgumentNullException.ThrowIfNull(checkpoint);
+        ArgumentNullException.ThrowIfNull(bindings);
+        if (checkpoint.SimulationCompatibilityId != CanonicalState.CommandCompatibilityId)
+            throw new ArgumentException("Local sessions require a command-compatible checkpoint.", nameof(checkpoint));
+        var rows = bindings.Take(MaxParticipants + 1).ToArray();
+        if (rows.Length is < 1 or > MaxParticipants)
+            throw new ArgumentException("Participant count outside local session limit.", nameof(bindings));
+        var restored = SimulationMatch.RestoreCheckpoint(checkpoint);
+        try { return new(restored, rows, pauseAuthority); }
+        catch { restored.Dispose(); throw; }
+    }
+
+    public MatchCheckpoint CaptureCheckpoint()
+    {
+        EnsureActive();
+        return match.CaptureCheckpoint();
+    }
+
     public IReadOnlyList<ParticipantBinding> Bindings { get; }
     public SimulationFrame CurrentFrame => match.CurrentFrame;
     public RulesPackage Rules => match.Rules!;

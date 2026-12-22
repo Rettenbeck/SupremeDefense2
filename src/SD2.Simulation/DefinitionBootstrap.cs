@@ -50,7 +50,7 @@ internal static class DefinitionBootstrap
         }
     }
 
-    private static EntityKind MapKind(DefinitionKind kind) => kind switch
+    internal static EntityKind MapKind(DefinitionKind kind) => kind switch
     {
         DefinitionKind.Generic => EntityKind.Generic,
         DefinitionKind.Player => EntityKind.Player,

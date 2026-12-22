@@ -1,0 +1,519 @@
+{
+  "kind": "sd2.snapshot",
+  "formatVersion": 1,
+  "simulationCompatibilityId": "sd2.commands.tick.v3",
+  "simulationMods": [],
+  "rulesHash": "93dda4be85f5aedd90b5b368d6574fd7beb98d968362687eb8b23b1875082571",
+  "effectiveRules": {
+    "entities": {
+      "core:fixture_agent": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "generic"
+          },
+          "core:motion": {
+            "velocityX": "1.000001",
+            "velocityY": "-1.000001"
+          },
+          "core:position": {
+            "x": "100",
+            "y": "200"
+          }
+        }
+      },
+      "core:fixture_tower": {
+        "children": [
+          "core:fixture_weapon"
+        ],
+        "components": {
+          "core:kind": {
+            "value": "tower"
+          },
+          "core:position": {
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      "core:fixture_unused": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "generic"
+          }
+        }
+      },
+      "core:fixture_weapon": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "weapon"
+          }
+        }
+      },
+      "core:player": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "player"
+          }
+        }
+      },
+      "core:team": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "team"
+          }
+        }
+      },
+      "lab:any_gate": {
+        "children": [],
+        "components": {
+          "core:deploy": {
+            "costs": {},
+            "definition": "core:fixture_tower",
+            "permission": "anyPlayer"
+          },
+          "core:kind": {
+            "value": "tower"
+          },
+          "core:position": {
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      "lab:controller": {
+        "children": [],
+        "components": {
+          "core:kind": {
+            "value": "player"
+          },
+          "core:wallet": {
+            "balances": {
+              "core:energy": "7",
+              "core:gold": "150"
+            }
+          }
+        }
+      },
+      "lab:enemy_gate": {
+        "children": [],
+        "components": {
+          "core:deploy": {
+            "costs": {
+              "core:energy": "3",
+              "core:gold": "40"
+            },
+            "definition": "core:fixture_tower",
+            "permission": "enemy"
+          },
+          "core:kind": {
+            "value": "tower"
+          },
+          "core:position": {
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      "lab:owner_gate": {
+        "children": [],
+        "components": {
+          "core:deploy": {
+            "costs": {
+              "core:energy": "3",
+              "core:gold": "40"
+            },
+            "definition": "core:fixture_tower",
+            "permission": "owner"
+          },
+          "core:kind": {
+            "value": "tower"
+          },
+          "core:position": {
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      "lab:team_gate": {
+        "children": [],
+        "components": {
+          "core:deploy": {
+            "costs": {
+              "core:energy": "3",
+              "core:gold": "40"
+            },
+            "definition": "core:fixture_tower",
+            "permission": "team"
+          },
+          "core:kind": {
+            "value": "tower"
+          },
+          "core:position": {
+            "x": "10",
+            "y": "20"
+          }
+        }
+      }
+    },
+    "id": "core:standard",
+    "schemaVersion": 1
+  },
+  "stateHash": "b50a43c96313d90c18695ba8269e11b1efabfb8d4b41a7eb980b0070a3b67ab6",
+  "state": {
+    "completedTick": "217",
+    "ticksPerSecond": 30,
+    "seed": "42",
+    "nextEntityId": "17",
+    "rng": {
+      "algorithm": "pcg-xsh-rr-64-32-v1",
+      "streamId": "1",
+      "state": "9684968967462410988",
+      "increment": "3"
+    },
+    "pending": [],
+    "entities": [
+      {
+        "id": "1",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:team"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "team"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:team"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "team"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:controller"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "player"
+          },
+          "sd2.team": {
+            "version": 1,
+            "team": "1"
+          },
+          "sd2.wallet": {
+            "version": 1,
+            "balances": {
+              "core:energy": "4",
+              "core:gold": "110"
+            }
+          }
+        }
+      },
+      {
+        "id": "4",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:controller"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "player"
+          },
+          "sd2.team": {
+            "version": 1,
+            "team": "1"
+          },
+          "sd2.wallet": {
+            "version": 1,
+            "balances": {
+              "core:energy": "4",
+              "core:gold": "110"
+            }
+          }
+        }
+      },
+      {
+        "id": "5",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:controller"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "player"
+          },
+          "sd2.team": {
+            "version": 1,
+            "team": "2"
+          },
+          "sd2.wallet": {
+            "version": 1,
+            "balances": {
+              "core:energy": "7",
+              "core:gold": "150"
+            }
+          }
+        }
+      },
+      {
+        "id": "6",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:player"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "player"
+          }
+        }
+      },
+      {
+        "id": "7",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:owner_gate"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "3",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "8",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:owner_gate"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "3",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "9",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:team_gate"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "3",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "10",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:enemy_gate"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "3",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "11",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "lab:any_gate"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "12",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:fixture_agent"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "generic"
+          },
+          "sd2.motion": {
+            "version": 1,
+            "velocityX": "1.000001",
+            "velocityY": "-1.000001",
+            "remainderX": 17,
+            "remainderY": -17,
+            "emitEcho": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "107.23334",
+            "y": "192.76666"
+          }
+        }
+      },
+      {
+        "id": "13",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:fixture_tower"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "3",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "14",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:fixture_weapon"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "weapon"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "0",
+            "inheritsParent": true
+          },
+          "sd2.parent": {
+            "version": 1,
+            "parent": "13"
+          }
+        }
+      },
+      {
+        "id": "15",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:fixture_tower"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "tower"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "4",
+            "inheritsParent": false
+          },
+          "sd2.position": {
+            "version": 1,
+            "x": "10",
+            "y": "20"
+          }
+        }
+      },
+      {
+        "id": "16",
+        "components": {
+          "sd2.definition": {
+            "version": 1,
+            "id": "core:fixture_weapon"
+          },
+          "sd2.kind": {
+            "version": 1,
+            "value": "weapon"
+          },
+          "sd2.ownership": {
+            "version": 1,
+            "owner": "0",
+            "inheritsParent": true
+          },
+          "sd2.parent": {
+            "version": 1,
+            "parent": "15"
+          }
+        }
+      }
+    ]
+  }
+}

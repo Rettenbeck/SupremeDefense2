@@ -22,7 +22,7 @@ public sealed class ArchitectureAndCliTests
         Assert.Empty(core.Descendants("PackageReference"));
         Assert.Empty(core.Descendants("ProjectReference"));
         var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
-        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Session/SD2.Session.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Persistence/SD2.Persistence.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Session/SD2.Session.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
             headless.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
         var simulation = XDocument.Load(Path.Combine(root, "src/SD2.Simulation/SD2.Simulation.csproj"));
         Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj" },
@@ -42,6 +42,11 @@ public sealed class ArchitectureAndCliTests
                  r.Name!.StartsWith("System.Net", StringComparison.Ordinal));
         Assert.DoesNotContain(typeof(SD2.Simulation.SimulationMatch).Assembly.GetReferencedAssemblies(),
             r => r.Name == "SD2.Session");
+        var persistence = XDocument.Load(Path.Combine(root, "src/SD2.Persistence/SD2.Persistence.csproj"));
+        Assert.Empty(persistence.Descendants("PackageReference"));
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+            persistence.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
+        Assert.DoesNotContain(typeof(SD2.Persistence.SnapshotCodec).Assembly.GetReferencedAssemblies(), r => r.Name is "Arch" or "SD2.Session" || r.Name!.StartsWith("Godot", StringComparison.Ordinal));
         var archPackage = Assert.Single(simulation.Descendants("PackageReference"));
         Assert.Equal("Arch", archPackage.Attribute("Include")?.Value);
         Assert.Equal("[3.2.0]", archPackage.Attribute("Version")?.Value);

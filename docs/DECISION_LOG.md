@@ -60,6 +60,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D048: 02.2 lokale Session-/Command-/Wallet-Baseline | V | Nutzer v0.2.0 Windows bestätigt inkl. Custom Rules. Separate ParticipantId und Player; feste Bindings, local trusted adapter, Host-Receipt ≠ Gameplay-Receipt, monotone ClientSeq + next-tick Queue; host pause authority/queue freeze. core:wallet/deploy, actor zahlt, typed Permission Owner/Team/Enemy/AnyPlayer, atomare Kosten + Spawnplanung, v3 StateHash, v1/v2 gleich. Ein Fixture-Command, keine endgültigen Rollen-, Resource-/Ability- oder Netzwerk-/Persistenzverträge. | REQ-CMD-001–004, REQ-NET-003, REQ-ECO-003–005, REQ-SIM-001–006, REQ-TEST-001/002 |
 
+| D049: 02.3 Snapshot- und Restore-Baseline | V | Nutzer v0.2.1 Windows bestätigt. Immutable Checkpoint, explizite versionierte Codecs, eingebettete effective Rules, leerer Modmanifest, validierter neuer ECS-State und Hash vor Freigabe, staged Schreiben, Rules separat extrahierbar; neue Session-Epoche ohne unversiegelte Requests/Pause. Schutzlimits und Schema vorläufig; keine Migrations-/Authentizitäts-/Crash-Durability-Garantie. | REQ-SAVE-001/003/004, REQ-NET-004, REQ-SIM-004/005, REQ-TEST-001/002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

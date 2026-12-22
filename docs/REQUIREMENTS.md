@@ -193,3 +193,5 @@ Teilnachweis v0.1.1: F07–F11, REQ-ECS-001–003/005, SIM-004/005; Nutzer best�
 02.1: REQ-RULE-001–004 teilweise produktiv nachgewiesen (kleiner Definitionstypumfang, kein komplettes Gameplay/Editor/Mods); REQ-ECS-001–005 und REQ-SIM-001–006 erweitert um Rules-Bootstrap/Identity. Alle Anforderungs-IDs, Konzeptstatus und Prioritäten unverändert. [Nachweise](development/implementation/PHASE_021_RULES.md).
 
 02.2: REQ-CMD-001–004, REQ-NET-003 und REQ-ECO-003–005 teilweise produktiv geprüft anhand lokaler Session-/Deploy-/Wallet-Fixture; keine endgültige Ökonomie, Fähigkeiten, Multiplayerprotokolle oder Save/Replay. [02.2](development/implementation/PHASE_022_SESSION.md). Alle 119 Konzept-IDs, Status/Prioritäten unverändert.
+
+02.3: REQ-SAVE-001/003/004 teilweise produktiv geprüft (vollständiger derzeitiger State, embedded Rules, leerer Modmanifest, lesbares v1 JSON, Hashprüfung/Rules-Extraktion; Replay/Netzwerk/echte Mods/Migration/Kompression ausstehend). REQ-NET-004 teilweise lokal bei Restore neue Teilnehmerzuordnung. Alle 119 Konzept-IDs, Status/Prioritäten unverändert. [02.3](development/implementation/PHASE_023_SNAPSHOT.md).

@@ -165,29 +165,33 @@ internal static class Program
             "-p:DebugType=None","-p:DebugSymbols=false","-o",payload,"-m:1","/nodeReuse:false"]);
         AddProjectNotices(payload);AddDotnetNotices(payload,rid);AddEcsNotices(payload);
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
-          Supreme Defense 2 {version} - Session & Commands (02.2)
+          Supreme Defense 2 {version} - Snapshot & Restore (02.3)
           Private technical build, not a playable game or the Rendering Lab.
           Platform {rid}, bundled .NET {Runtime}; no SDK or Godot required.
           Extract the entire ZIP into one directory. Keep all files together.
           Windows: double-click Run Demo.cmd (keeps the console open).
-          PowerShell in extracted directory: .\SD2.Headless.exe --session-demo
-          Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --session-demo
-          Expected last program line: SD2_SESSION_PASS with exit code 0.
+          PowerShell in extracted directory: .\SD2.Headless.exe --snapshot-demo
+          Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --snapshot-demo
+          Expected last program line: SD2_SNAPSHOT_PASS with exit code 0.
+          Save a demo fixture: .\SD2.Headless.exe --snapshot-demo save.json (new filename only).
+          Check: .\SD2.Headless.exe --snapshot-check save.json
+          Extract effective Rules: .\SD2.Headless.exe --snapshot-extract-rules save.json extracted.json
+          Continue with empty batches: .\SD2.Headless.exe --snapshot-resume save.json 383
           Embedded defaults work without external files. Optional RulesExamples/patch-a.json and patch-b.json, SessionExamples/session-patch.json.
           Export: SD2.Headless.exe --rules-export rules.json (new filename only).
           Apply: SD2.Headless.exe --rules-export effective.json --base rules.json --patch RulesExamples/patch-a.json --patch RulesExamples/patch-b.json
           Run: SD2.Headless.exe --rules-run core:fixture_agent --base effective.json
-          Optional: --rules-demo, --rules-schema rules.schema.json, --rules-check, --validate, --bench --json.
+          Optional: --session-demo, --rules-demo, --rules-schema rules.schema.json, --rules-check, --validate, --bench --json.
           Previous demos: --sim [--seed 99], --ecs and --demo [--seed 99].
           This ZIP is unsigned. Windows launch needs user verification; no sandbox or security guarantee.
           CODE LICENSE: Apache-2.0; scope and upstream notices in LICENSES.
           Manifest SHA-256 integrity is not a signature.
           """);
         if(rid=="win-x64")File.WriteAllText(Path.Combine(payload,"Run Demo.cmd"),
-          "@echo off\r\nsetlocal\r\n\"%~dp0SD2.Headless.exe\" --session-demo\r\nset \"result=%errorlevel%\"\r\necho Exit code: %result%\r\npause\r\nexit /b %result%\r\n");
+          "@echo off\r\nsetlocal\r\n\"%~dp0SD2.Headless.exe\" --snapshot-demo\r\nset \"result=%errorlevel%\"\r\necho Exit code: %result%\r\npause\r\nexit /b %result%\r\n");
         Archive.Check((await Git("status","--porcelain","--untracked-files=normal")).Length==0,"publish changed repo");
         string path=Path.Combine(outDir,$"SupremeDefense2-Headless-v{version}-{rid}.zip");
-        var m=Archive.Pack(payload,path,new(1,"headless",version,commit,rid,sdk,"none",Runtime,"private session foundation; static validation; runtime separately tested",[]));
+        var m=Archive.Pack(payload,path,new(1,"headless",version,commit,rid,sdk,"none",Runtime,"private snapshot foundation; static validation; runtime separately tested",[]));
         Console.WriteLine($"T09_HEADLESS_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
     }
 

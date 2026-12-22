@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.2 – 2026-12-22
+
+- Phase 02.3: vollständig fortsetzbarer MatchCheckpoint, SD2.Persistence/JSON v1, explizite Component-Codecs, eingebettete Effective Rules, strikte Restore- und Hashprüfung, staged Save und Rules-Extraktion.
+- Neue Session-Epoche mit freier Neubelegung; Pause/ungefrorene Requests/Client-Sequence bleiben außerhalb. 601/601 v3, 384/384 legacy Fortsetzungsgrenzen, unabhängiger Python-Oracle; 257 Tests je Debug/Release.
+- Nutzer v0.2.1 Windows bestätigt. v0.2.2 Windows-Abnahme offen. Nächste Phase 02.4 Replay.
+
 ## v0.2.1 – 2026-12-21
 
 - Phase 02.2: SD2.Session mit Participant-/Player-Zuordnung (shared Player), trusted local Admission/Seq/next Tick, versiegelten Batches, globaler Pause an Grenze; Gameplay-Reject separat.

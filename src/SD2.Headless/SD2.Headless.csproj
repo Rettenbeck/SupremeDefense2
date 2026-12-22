@@ -13,4 +13,7 @@
     <EmbeddedResource Include="SessionExamples/session-patch.json" LogicalName="SD2.Headless.SessionPatch" />
     <None Update="SessionExamples/*.json" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SD2.Persistence/SD2.Persistence.csproj" />
+  </ItemGroup>
 </Project>
