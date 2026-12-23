@@ -1,0 +1,1 @@
+Both Windows and Linux client/headless archives passed T09 hash/manifest static validation. Fresh Linux extracted client no SDK env: smoke and live 60 FPS cap all 601 hashes equal; 1187 render callbacks. Fresh extracted Linux headless: reference/legacy replay both byte identical. Native Windows PE static inspection only.

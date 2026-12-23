@@ -1,0 +1,4 @@
+SD2.Client.exe:                                PE32+ executable for MS Windows 5.02 (GUI), x86-64, 14 sections
+SD2.Client.console.exe:                        PE32+ executable for MS Windows 5.02 (console), x86-64, 12 sections
+data_SD2.Client_windows_x86_64/SD2.Client.dll: PE32+ executable for MS Windows 4.00 (DLL), x86-64 Mono/.Net assembly, 2 sections
+SD2.Headless.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 6 sections

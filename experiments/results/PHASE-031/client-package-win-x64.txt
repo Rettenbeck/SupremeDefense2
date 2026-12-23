@@ -1,0 +1,5 @@
+BUILD_PASS restore
+BUILD_PASS import
+BUILD_PASS export
+T09_EXPORT_PASS target=win-x64 files=228 bytes=77993729 sha256=b310c2b80de383a7f2be91715b93aaf805d09b78b54d65b314ed159d7e0d949a archive=/workspace/scratch/664c6a135392/SupremeDefense2/artifacts/phase031/client-final-win-x64/SupremeDefense2-Client-v0.3.0-win-x64.zip
+T09_VERIFY_PASS kind=client target=win-x64 files=228 sha256=b310c2b80de383a7f2be91715b93aaf805d09b78b54d65b314ed159d7e0d949a
