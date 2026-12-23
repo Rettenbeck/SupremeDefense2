@@ -1,0 +1,15 @@
+  SD2.Core -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Core/bin/Debug/net10.0/SD2.Core.dll
+  SD2.Rules -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Rules/bin/Debug/net10.0/SD2.Rules.dll
+  SD2.Simulation -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Simulation/bin/Debug/net10.0/SD2.Simulation.dll
+  SD2.Session -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Session/bin/Debug/net10.0/SD2.Session.dll
+  SD2.Persistence -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Persistence/bin/Debug/net10.0/SD2.Persistence.dll
+  SD2.Presentation -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Presentation/bin/Debug/net10.0/SD2.Presentation.dll
+  SD2.Headless -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Headless/bin/Debug/net10.0/SD2.Headless.dll
+  SD2.Tests -> /workspace/scratch/664c6a135392/SupremeDefense2/tests/SD2.Tests/bin/Debug/net10.0/SD2.Tests.dll
+  SD2.Client -> /workspace/scratch/664c6a135392/SupremeDefense2/src/SD2.Client/.godot/mono/temp/bin/Debug/SD2.Client.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.35

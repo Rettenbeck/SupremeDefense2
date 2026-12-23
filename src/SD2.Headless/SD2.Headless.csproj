@@ -15,5 +15,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../SD2.Persistence/SD2.Persistence.csproj" />
+    <ProjectReference Include="../SD2.Presentation/SD2.Presentation.csproj" />
   </ItemGroup>
 </Project>

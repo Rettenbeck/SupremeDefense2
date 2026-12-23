@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SD2.Session/SD2.Session.csproj" />
+  </ItemGroup>
+</Project>

@@ -19,3 +19,7 @@ Nutzer meldete erfolgreichen Start von v0.0.4: Zoom und visuelle Gruppen intuiti
 **Arbeitsbaseline v0.0.6:** [Technische Spezifikation](../specification/03_SUBSYSTEM_CONTRACTS.md) konkretisiert diese frühen Skizzen. Keine Produktionsimplementierung oder API-Freigabe; offene Fragen bleiben erhalten.
 
 Nutzer bestätigte auch den Windows-Start der v0.0.5 Release-Dateien. Die Aussage gilt für genau diesen technischen Export, nicht für künftige Spielversionen.
+
+## Produktionsanbindung 03.1
+
+[SD2.Presentation und SD2.Client](../development/implementation/PHASE_031_CLIENT.md) konsumieren echte immutable Frames der Session, ohne ECS-Zugriff. Fixed physics callback 30 TPS, separate Process-Darstellung, Adjacent-ID-Interpolation, New/Gap snap; RenderPlanner Center-Culling, LOD 128er Gruppen bewegter Generic-Entities, echte Tower-ID immer separat, zwei MultiMesh-Puffer. Zoom/Pan/pick sind kosmetisch. Kein T07-Verweis im Produktivgraph. 4096² rein visuelle Testfläche; echte Karte/Bounds/Teleport/Threading/Stress später.

@@ -46,7 +46,7 @@ internal static class Archive
     }
     private static void ValidateMetadata(Manifest m)
     {
-        Check(m.Schema==1&&m.Kind is "rendering-lab" or "headless" or "source" or "test","manifest schema/kind");
+        Check(m.Schema==1&&m.Kind is "rendering-lab" or "client" or "headless" or "source" or "test","manifest schema/kind");
         Check(!string.IsNullOrWhiteSpace(m.Version)&&!string.IsNullOrWhiteSpace(m.Commit)&&!string.IsNullOrWhiteSpace(m.Target)&&!string.IsNullOrWhiteSpace(m.Scope),"manifest metadata");
         Check(m.Files is not null&&m.Files.Length>0&&m.Files.Length<=4096,"manifest file count");
         var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
@@ -69,7 +69,7 @@ internal static class Archive
         var files=byName.Select(p=>new Entry(p.Item1,new FileInfo(p.p).Length,FileDigest(p.p))).ToArray();
         var manifest=metadata with{Files=files};
         ValidateMetadata(manifest);
-        if(manifest.Kind=="rendering-lab")ValidatePayload(stage,manifest.Target,manifest.Runtime);
+        if(manifest.Kind is "rendering-lab" or "client")ValidatePayload(stage,manifest.Target,manifest.Runtime,manifest.Kind=="client");
         if(manifest.Kind=="headless")ValidateHeadlessPayload(stage,manifest.Target,manifest.Runtime);
         if(manifest.Kind=="source")Check(files.Any(x=>x.Path=="SupremeDefense2/.git/HEAD")&&files.Any(x=>x.Path=="SupremeDefense2/VERSION")&&files.Any(x=>x.Path.StartsWith("SupremeDefense2/.git/refs/",StringComparison.Ordinal)),"source archive lacks Git repo or loose ref");
         Directory.CreateDirectory(Path.GetDirectoryName(zipPath)!);
@@ -116,22 +116,32 @@ internal static class Archive
         }
         return m;
     }
-    public static void ValidatePayload(string stage,string target,string version)
+    public static void ValidatePayload(string stage,string target,string version,bool client=false)
     {
         bool win=target=="win-x64";Check(win||target=="linux-x64","unsupported target");
-        string exe=Path.Combine(stage,win?"SD2.RenderingLab.exe":"SD2.RenderingLab.x86_64");
-        string data=Path.Combine(stage,win?"data_T07.Rendering_windows_x86_64":"data_T07.Rendering_linuxbsd_x86_64");
-        Check(File.Exists(exe)&&File.Exists(Path.Combine(stage,"SD2.RenderingLab.pck"))&&Directory.Exists(data),"export missing executable/PCK/data");
+        string name=client?"SD2.Client":"SD2.RenderingLab";
+        string assembly=client?"SD2.Client":"T07.Rendering";
+        string exe=Path.Combine(stage,name+(win?".exe":".x86_64"));
+        string data=Path.Combine(stage,"data_"+assembly+(win?"_windows_x86_64":"_linuxbsd_x86_64"));
+        Check(File.Exists(exe)&&File.Exists(Path.Combine(stage,name+".pck"))&&Directory.Exists(data),"export missing executable/PCK/data");
         using(var s=File.OpenRead(exe))
         {
             if(win){using var pe=new PEReader(s);Check(pe.PEHeaders.CoffHeader.Machine==Machine.Amd64&&pe.PEHeaders.PEHeader?.Magic==PEMagic.PE32Plus,"not PE x64");}
             else {Span<byte> h=stackalloc byte[20];s.ReadExactly(h);Check(h[0]==0x7f&&h[1]=='E'&&h[2]=='L'&&h[3]=='F'&&h[4]==2&&h[5]==1&&h[18]==62&&h[19]==0,"not ELF x64");}
         }
-        using(var s=File.OpenRead(Path.Combine(stage,"SD2.RenderingLab.pck")))
+        using(var s=File.OpenRead(Path.Combine(stage,name+".pck")))
         {Span<byte> h=stackalloc byte[4];s.ReadExactly(h);Check(h.SequenceEqual("GDPC"u8),"invalid PCK header");}
-        foreach(var f in new[]{"T07.Rendering.dll","T07.RenderModel.dll","GodotSharp.dll","T07.Rendering.deps.json","T07.Rendering.runtimeconfig.json",win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so"})
+        foreach(var f in new[]{assembly+".dll",client?"SD2.Presentation.dll":"T07.RenderModel.dll","GodotSharp.dll",assembly+".deps.json",assembly+".runtimeconfig.json",win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so"})
             Check(File.Exists(Path.Combine(data,f))&&new FileInfo(Path.Combine(data,f)).Length>0,"missing managed/runtime file: "+f);
-        using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(data,"T07.Rendering.runtimeconfig.json")));
+        if(client)
+        {
+            foreach(var f in new[]{"SD2.Core.dll","SD2.Rules.dll","SD2.Simulation.dll","SD2.Session.dll","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll"})
+                Check(File.Exists(Path.Combine(data,f))&&new FileInfo(Path.Combine(data,f)).Length>0,"client missing "+f);
+            Check(!File.Exists(Path.Combine(data,"T07.RenderModel.dll")),"client must not include toy model");
+            if(win)Check(File.Exists(Path.Combine(stage,"SD2.Client.console.exe")),"client console wrapper missing");
+            ValidateEcsNotices(stage);
+        }
+        using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(data,assembly+".runtimeconfig.json")));
         Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
         foreach(var p in new[]{"LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/Godot/LICENSE.txt","LICENSES/Godot/COPYRIGHT.txt","LICENSES/dotnet/LICENSE.TXT","LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
             Check(File.Exists(Path.Combine(stage,p))&&new FileInfo(Path.Combine(stage,p)).Length>0,"missing notice/instructions "+p);
@@ -145,11 +155,22 @@ internal static class Archive
             if(win){using var pe=new PEReader(file);Check(pe.PEHeaders.CoffHeader.Machine==Machine.Amd64&&pe.PEHeaders.PEHeader?.Magic==PEMagic.PE32Plus,"headless not PE x64");}
             else {Span<byte> h=stackalloc byte[20];file.ReadExactly(h);Check(h[0]==0x7f&&h[1]=='E'&&h[2]=='L'&&h[3]=='F'&&h[4]==2&&h[5]==1&&h[18]==62&&h[19]==0,"headless not ELF x64");}
         }
-        foreach(var f in new[]{"SD2.Headless.dll","SD2.Core.dll","SD2.Simulation.dll","SD2.Rules.dll","SD2.Session.dll","SD2.Persistence.dll","SessionExamples/session-patch.json","RulesExamples/patch-a.json","RulesExamples/patch-b.json","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
+        foreach(var f in new[]{"SD2.Headless.dll","SD2.Presentation.dll","SD2.Core.dll","SD2.Simulation.dll","SD2.Rules.dll","SD2.Session.dll","SD2.Persistence.dll","SessionExamples/session-patch.json","RulesExamples/patch-a.json","RulesExamples/patch-b.json","Arch.dll","Arch.LowLevel.dll","Collections.Pooled.dll","CommunityToolkit.HighPerformance.dll","Microsoft.Extensions.ObjectPool.dll","Schedulers.dll","SD2.Headless.deps.json","SD2.Headless.runtimeconfig.json",
             win?"coreclr.dll":"libcoreclr.so",win?"hostfxr.dll":"libhostfxr.so",win?"hostpolicy.dll":"libhostpolicy.so",
             "LICENSES/SD2/LICENSE","LICENSES/SD2/LICENSE-SCOPE.md","LICENSES/dotnet/LICENSE.TXT",
             "LICENSES/dotnet/THIRD-PARTY-NOTICES.TXT","START-HERE.txt"})
             Check(File.Exists(Path.Combine(stage,f))&&new FileInfo(Path.Combine(stage,f)).Length>0,"headless missing "+f);
+        ValidateEcsNotices(stage);
+        if(win)Check(File.Exists(Path.Combine(stage,"Run Demo.cmd")),"Windows demo launcher missing");
+        using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(stage,"SD2.Headless.runtimeconfig.json")));
+        Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
+        Check(!Directory.EnumerateFiles(stage,"*.dll",SearchOption.AllDirectories).Any(f=>
+          Path.GetFileName(f).StartsWith("Godot",StringComparison.OrdinalIgnoreCase)||
+          Path.GetFileName(f).StartsWith("xunit",StringComparison.OrdinalIgnoreCase)||
+          Path.GetFileName(f)=="SD2.Tests.dll"),"test or Godot assemblies in headless release");
+    }
+    private static void ValidateEcsNotices(string stage)
+    {
         foreach(var (key, files) in new (string,string[])[] {
             ("arch.3.2.0",["UPSTREAM-LICENSE"]),
             ("arch.lowlevel.1.1.5",["UPSTREAM-LICENSE"]),
@@ -160,15 +181,8 @@ internal static class Archive
           foreach(var file in files.Append("ORIGIN.json"))
           {
             string p=Path.Combine(stage,"LICENSES","ECS",key,file);
-            Check(File.Exists(p)&&new FileInfo(p).Length>0,"headless missing ECS notice "+key+"/"+file);
+            Check(File.Exists(p)&&new FileInfo(p).Length>0, "missing ECS notice "+key+"/"+file);
           }
-        if(win)Check(File.Exists(Path.Combine(stage,"Run Demo.cmd")),"Windows demo launcher missing");
-        using var runtime=JsonDocument.Parse(File.ReadAllText(Path.Combine(stage,"SD2.Headless.runtimeconfig.json")));
-        Check(runtime.RootElement.GetProperty("runtimeOptions").GetProperty("includedFrameworks").EnumerateArray().Any(f=>f.GetProperty("name").GetString()=="Microsoft.NETCore.App"&&f.GetProperty("version").GetString()==version),"not pinned self-contained runtime");
-        Check(!Directory.EnumerateFiles(stage,"*.dll",SearchOption.AllDirectories).Any(f=>
-          Path.GetFileName(f).StartsWith("Godot",StringComparison.OrdinalIgnoreCase)||
-          Path.GetFileName(f).StartsWith("xunit",StringComparison.OrdinalIgnoreCase)||
-          Path.GetFileName(f)=="SD2.Tests.dll"),"test or Godot assemblies in headless release");
     }
     public static void SelfTest(string root)
     {

@@ -72,12 +72,31 @@ internal static class Program
         foreach(var f in new[]{"LICENSE.TXT","THIRD-PARTY-NOTICES.TXT"})Notice(Path.Combine(pack,f),Path.Combine(dotnet,f));
         File.WriteAllText(Path.Combine(dotnet,"ORIGIN.txt"),$"Microsoft.NETCore.App.Runtime.{rid} {Runtime}, exact upstream package notices.\nhttps://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.{rid}/{Runtime}\n");
     }
-    private static void AddNotices(string payload,string rid)
+    private static void AddNotices(string payload,string rid,bool client)
     {
         string godot=Path.Combine(payload,"LICENSES","Godot");
         foreach(var f in new[]{"LICENSE.txt","COPYRIGHT.txt","ORIGIN.md"})Notice(Path.Combine(Root,"licenses","Godot",f),Path.Combine(godot,f));
         AddProjectNotices(payload);
         AddDotnetNotices(payload,rid);
+        if(client)
+        {
+            AddEcsNotices(payload);
+            File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
+              Supreme Defense 2 {File.ReadAllText("VERSION").Trim()} - Simulation Client (03.1)
+              Extract all files together. No Godot editor or .NET SDK needed; system graphics prerequisites apply.
+              Windows: double-click SD2.Client.exe. Linux: ./SD2.Client.x86_64.
+              Wheel zoom at cursor; right/middle mouse pan; left click selects an actual ECS ID.
+              Pause freezes ticks; Overview fits the entire map; Restart creates a new local session.
+              Auto LOD groups moving fixture entities when zoomed out; Individuals disables aggregation.
+              Scenario completes at tick 600. No navigation, fighting, waves or building UI yet.
+              Windows console smoke: .\SD2.Client.console.exe --headless --quit-after 600 -- --smoke
+              Expected SD2_CLIENT_CHAIN_PASS, SD2_CLIENT_RENDER_PASS, SD2_CLIENT_SMOKE_PASS.
+              Linux: ./SD2.Client.x86_64 --headless --quit-after 600 -- --smoke
+              Tick hashes compare to SD2.Headless --client-chain. Manifest is integrity only, not a signature.
+              Code Apache-2.0; licenses and third-party notices under LICENSES.
+              """);
+            return;
+        }
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
           Supreme Defense 2 – Rendering Lab (private technical test)
           Not the final game. Original SD2 program code is Apache-2.0; scope and license under LICENSES/SD2. No public release or Steam integration has been performed.
@@ -98,7 +117,7 @@ internal static class Program
           release-manifest.json: version, Git commit, toolchain, file SHA-256. Integrity only, not a signature.
           """);
     }
-    private static async Task Export(string rid,string godot,string outPath)
+    private static async Task Export(string rid,string godot,string outPath,bool client=false)
     {
         Archive.Check(rid is "win-x64" or "linux-x64","target");
         var (version,commit)=await CleanRepo();string outDir=NewOutput(outPath);
@@ -108,23 +127,25 @@ internal static class Program
         string engine=CheckedResult(await Run(godot,["--version"],Root),"Godot version");
         Archive.Check(engine==Engine,"export requires pinned Godot .NET: "+Engine);
         string payload=Path.Combine(outDir,"payload");Directory.CreateDirectory(payload);
-        string project=Path.Combine(Root,"experiments","T07.Rendering");
+        string project=client?Path.Combine(Root,"src","SD2.Client"):Path.Combine(Root,"experiments","T07.Rendering");
+        string name=client?"SD2.Client":"SD2.RenderingLab";
+        string csproj=client?"SD2.Client.csproj":"T07.Rendering.csproj";
         async Task Step(string name,string executable,string[] args,bool engineLog=false)
         {
             var r=await Run(executable,args,Root);
             File.WriteAllText(Path.Combine(outDir,name+".log"),"STDOUT\n"+r.Stdout+"\nSTDERR\n"+r.Stderr);
             CheckedResult(r,name,engineLog);Console.WriteLine("BUILD_PASS "+name);
         }
-        await Step("restore",Dotnet,["restore",Path.Combine(project,"T07.Rendering.csproj"),"-p:Configuration=ExportRelease","-p:SelfContained=true","-p:RuntimeIdentifier="+rid,"--locked-mode","-m:1","/nodeReuse:false"]);
+        await Step("restore",Dotnet,["restore",Path.Combine(project,csproj),"-p:Configuration=ExportRelease","-p:SelfContained=true","-p:RuntimeIdentifier="+rid,"--locked-mode","-m:1","/nodeReuse:false"]);
         await Step("import",godot,["--headless","--path",project,"--editor","--import"],true);
-        string exe=Path.Combine(payload,rid=="win-x64"?"SD2.RenderingLab.exe":"SD2.RenderingLab.x86_64");
+        string exe=Path.Combine(payload,name+(rid=="win-x64"?".exe":".x86_64"));
         await Step("export",godot,["--headless","--path",project,"--export-release",rid=="win-x64"?"Windows x64":"Linux x64 verification",exe],true);
-        AddNotices(payload,rid);
-        Archive.ValidatePayload(payload,rid,Runtime);
+        AddNotices(payload,rid,client);
+        Archive.ValidatePayload(payload,rid,Runtime,client);
         // Recheck no lock drift. Output location must be ignored or outside the checkout.
         Archive.Check((await Git("status","--porcelain","--untracked-files=normal")).Length==0,"export changed tracked/untracked source; inspect locks/output");
-        string path=Path.Combine(outDir,$"SupremeDefense2-RenderingLab-v{version}-{rid}.zip");
-        var m=Archive.Pack(payload,path,new(1,"rendering-lab",version,commit,rid,sdk,engine,Runtime,"private technical test; export+static validation only; platform runtime test separate",[]));
+        string path=Path.Combine(outDir,$"SupremeDefense2-{(client?"Client":"RenderingLab")}-v{version}-{rid}.zip");
+        var m=Archive.Pack(payload,path,new(1,client?"client":"rendering-lab",version,commit,rid,sdk,engine,Runtime,"private technical test; export+static validation only; platform runtime test separate",[]));
         Console.WriteLine($"T09_EXPORT_PASS target={rid} files={m.Files.Length} bytes={new FileInfo(path).Length} sha256={Archive.FileDigest(path)} archive={path}");
     }
     private static void AddEcsNotices(string payload)
@@ -165,7 +186,7 @@ internal static class Program
             "-p:DebugType=None","-p:DebugSymbols=false","-o",payload,"-m:1","/nodeReuse:false"]);
         AddProjectNotices(payload);AddDotnetNotices(payload,rid);AddEcsNotices(payload);
         File.WriteAllText(Path.Combine(payload,"START-HERE.txt"),$"""
-          Supreme Defense 2 {version} - Replay (02.4)
+          Supreme Defense 2 {version} - Headless (03.1)
           Private technical build, not a playable game or the Rendering Lab.
           Platform {rid}, bundled .NET {Runtime}; no SDK or Godot required.
           Extract the entire ZIP into one directory. Keep all files together.
@@ -173,6 +194,7 @@ internal static class Program
           PowerShell in extracted directory: .\SD2.Headless.exe --replay-demo
           Linux: chmod +x SD2.Headless if needed, then ./SD2.Headless --replay-demo
           Expected last program line: SD2_REPLAY_PASS with exit code 0.
+          Integration reference: .\SD2.Headless.exe --client-chain (601 boundaries).
           Record full replay: .\SD2.Headless.exe --replay-demo replay.json
           Record from save: .\SD2.Headless.exe --replay-demo --from-save suffix.json
           Verify: .\SD2.Headless.exe --replay-check replay.json
@@ -262,10 +284,11 @@ internal static class Program
             else if(args is ["verify",var path])
             {var m=Archive.Verify(path);Console.WriteLine($"T09_VERIFY_PASS kind={m.Kind} target={m.Target} files={m.Files.Length} sha256={Archive.FileDigest(path)}");}
             else if(args is ["export",var rid,var godot,var dir])await Export(rid,godot,dir);
+            else if(args is ["client",var clientRid,var clientGodot,var clientDir])await Export(clientRid,clientGodot,clientDir,true);
             else if(args is ["headless",var target,var directory])await Headless(target,directory);
             else if(args is ["source",var tag,var dir2])await Source(tag,dir2);
             else if(args is ["audit",var report])Audit(Path.GetFullPath(report));
-            else throw new ArgumentException("commands: selftest <new-dir> | verify <zip> | export <win-x64|linux-x64> <Godot-exe> <new-dir> | headless <win-x64|linux-x64> <new-dir> | source <version-tag> <new-dir> | audit <json-path>");
+            else throw new ArgumentException("commands: selftest <new-dir> | verify <zip> | export <win-x64|linux-x64> <Godot-exe> <new-dir> | client <win-x64|linux-x64> <Godot-exe> <new-dir> | headless <win-x64|linux-x64> <new-dir> | source <version-tag> <new-dir> | audit <json-path>");
             return 0;
         }catch(Exception e){Console.Error.WriteLine(e);return 1;}
     }

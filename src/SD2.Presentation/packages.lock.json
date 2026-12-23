@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Arch": {
+        "type": "Transitive",
+        "resolved": "3.2.0",
+        "contentHash": "5AJbkkcROySQawbCgQ6714/2DDmWIT83en0W+kkYUjjdTSbhArighy1T2TGQ4SuUXfPoXmmz7q1UnwkaBspJ7w==",
+        "dependencies": {
+          "Arch.LowLevel": "1.1.5",
+          "Collections.Pooled": "2.0.0-preview.27",
+          "CommunityToolkit.HighPerformance": "8.2.2",
+          "Microsoft.Extensions.ObjectPool": "7.0.0",
+          "ZeroAllocJobScheduler": "2.0.1"
+        }
+      },
+      "Arch.LowLevel": {
+        "type": "Transitive",
+        "resolved": "1.1.5",
+        "contentHash": "kc6T2qAsgzdb5RV+RIqVQ33LROhgXmA5fZRUhXRK+AJ1J58NML1i2M6XTKIj1ISirCwuqgYnM4qYkhqGcngG1g==",
+        "dependencies": {
+          "CommunityToolkit.HighPerformance": "8.2.2"
+        }
+      },
+      "Collections.Pooled": {
+        "type": "Transitive",
+        "resolved": "2.0.0-preview.27",
+        "contentHash": "VS3uHc1GNamanS1i1hQ3PoZUddIagCswVMWvucAgqWwY2KVwgL2Q7raGu0hTqP/CWuROoq0RiNbIvu4ST1bMzg=="
+      },
+      "CommunityToolkit.HighPerformance": {
+        "type": "Transitive",
+        "resolved": "8.2.2",
+        "contentHash": "+zIp8d3sbtYaRbM6hqDs4Ui/z34j7DcUmleruZlYLE4CVxXq+MO8XJyIs42vzeTYFX+k0Iq1dEbBUnQ4z/Gnrw=="
+      },
+      "Microsoft.Extensions.ObjectPool": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "udvKco0sAVgYGTBnHUb0tY9JQzJ/nPDiv/8PIyz69wl1AibeCDZOLVVI+6156dPfHmJH7ws5oUJRiW4ZmAvuuA=="
+      },
+      "ZeroAllocJobScheduler": {
+        "type": "Transitive",
+        "resolved": "2.0.1",
+        "contentHash": "0LUN3nLVSXeg74EUpZiZatgkrCZQIJX+m4VgBc+rA5PRvMfWTHWRmNn0uwoyYuyvfu4cRsJTvDxJfwWcnZblUw==",
+        "dependencies": {
+          "CommunityToolkit.HighPerformance": "8.2.2"
+        }
+      },
+      "sd2.core": {
+        "type": "Project"
+      },
+      "sd2.rules": {
+        "type": "Project",
+        "dependencies": {
+          "SD2.Core": "[0.3.0, )"
+        }
+      },
+      "sd2.session": {
+        "type": "Project",
+        "dependencies": {
+          "SD2.Core": "[0.3.0, )",
+          "SD2.Rules": "[0.3.0, )",
+          "SD2.Simulation": "[0.3.0, )"
+        }
+      },
+      "sd2.simulation": {
+        "type": "Project",
+        "dependencies": {
+          "Arch": "[3.2.0, 3.2.0]",
+          "SD2.Core": "[0.3.0, )",
+          "SD2.Rules": "[0.3.0, )"
+        }
+      }
+    }
+  }
+}

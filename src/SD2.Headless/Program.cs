@@ -17,14 +17,21 @@ public static class Program
     {
         if (args is ["--help"] or ["-h"])
         {
-            output.WriteLine("Supreme Defense 2 - Replay (02.4)");
+            output.WriteLine("Supreme Defense 2 - Client integration (03.1)");
             output.WriteLine("Usage: SD2.Headless [--demo [--seed <uint64>] | --ecs | --sim [--seed <uint64>] | --chain [--seed <uint64>] [--reverse] | --verify | --bench [--json] [--reverse] | --validate | --help | --version]");
             output.WriteLine("Rules: --rules-demo | --rules-check [--base file] [--patch file]... | --rules-export <new-file> [--base file] [--patch file]... | --rules-schema <new-file> | --rules-run <definition-id> [--base file] [--patch file]...");
             output.WriteLine("Session: --session-demo (local participants, ordered batches, permissions, costs, pause).");
             output.WriteLine("Snapshot: --snapshot-demo [<new-file>] | --snapshot-check <file> | --snapshot-extract-rules <file> <new-file> | --snapshot-resume <file> <empty-ticks:0..10000>");
             output.WriteLine("Replay: --replay-demo [<new-file>] | --replay-demo --from-save <new-file> | --replay-check <file> | --replay-chain <file> | --replay-extract-rules <file> <new-file>");
+            output.WriteLine("Client: --client-chain (canonical reference, ticks 0..600).");
             output.WriteLine("Deterministic technical diagnostics, not a playable game.");
             return 0;
+        }
+
+        if (args is ["--client-chain"])
+        {
+            try { SD2.Presentation.ClientScenario.WriteReference(output); return 0; }
+            catch (Exception ex) { error.WriteLine("Client reference failed: " + ex.Message); return 1; }
         }
 
         if (args is ["--version"])

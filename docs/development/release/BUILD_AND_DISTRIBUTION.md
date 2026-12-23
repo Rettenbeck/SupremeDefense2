@@ -68,3 +68,5 @@ Der Archive-Validator prüft zusätzlich PE/ELF x64, Core/Headless-Assemblies un
 **v0.2.2:** Run Demo.cmd startet --snapshot-demo, erwartet SD2_SNAPSHOT_PASS/Exit 0. SD2.Persistence.dll im Paket. Optional --snapshot-demo save.json, --snapshot-check, --snapshot-extract-rules und --snapshot-resume. Windows v0.2.1 Nutzer bestätigt, v0.2.2 Nutzerabnahme offen. [02.3](../implementation/PHASE_023_SNAPSHOT.md).
 
 **v0.2.3:** Run Demo.cmd startet --replay-demo, erwartet SD2_REPLAY_PASS/Exit 0. --replay-demo replay.json/--from-save suffix.json, --replay-check, --replay-chain und --replay-extract-rules. Windows v0.2.2 Nutzer bestätigt, v0.2.3 Abnahme offen. Github-Veröffentlichung direkt main per vereinbartem Workflow, ZIP weiterhin separat. [02.4](../implementation/PHASE_024_REPLAY.md).
+
+**03.1:** T09 Befehl `client <win-x64|linux-x64> <Godot-exe> <new-dir>` nutzt SD2.Client statt T07.Rendering; getrennte Export-RID-Lockfiles, echte SD2-Assemblies und ECS-Notices, PCK/PE/ELF/Runtime/Hashprüfung. Historisches `export` bleibt Lab. Headless unterstützt `--client-chain`. [Bericht](../implementation/PHASE_031_CLIENT.md).

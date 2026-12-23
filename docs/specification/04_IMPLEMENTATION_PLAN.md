@@ -90,3 +90,5 @@ Project may reorder substeps after user feedback; not freeze content or target d
 **Stand v0.2.2:** Nutzer v0.2.1 bestätigt, [S01–S07](../development/implementation/PHASE_023_SNAPSHOT.md) lokal nachgewiesen; 02.4 Replay nächste Iteration nach Nutzerabnahme.
 
 **Stand v0.2.3:** Nutzer v0.2.2 bestätigt; [P01–P07](../development/implementation/PHASE_024_REPLAY.md) lokal nachgewiesen. Phase 02 lokal abgeschlossen; nächste 03.1 produktiver Client nach Nutzerabnahme. Keine Spielbarkeit vorgezogen.
+
+**Stand v0.3.0:** Nutzer v0.2.3 Windows bestätigt, 03.1 produktiver Godot-Client mit 601 identischen Grenzen plus Callback-Smoke/Single-Pick lokal geprüft; Windows-Visualisierung noch offen. Nächste 03.2. [Bericht](../development/implementation/PHASE_031_CLIENT.md).

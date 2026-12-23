@@ -64,6 +64,8 @@ Konzeptionelle Beschlüsse und vorläufige Präferenzen aus den bisherigen Runde
 
 | D050: 02.4 Replay v1 | V | Nutzer v0.2.2 Windows/GitHub bestätigt. Vollständiger Start-Snapshot, lückenlose committed Batches mit StateHash/declared endTick; explizite versionierte Command-Codecs, Replay-Playback nur beim produktiven SimulationMatch, fail-first Hashdiagnose, Rules separat extrahierbar. Keine UI-/Session-/unversiegelten Eingaben, keine Modaktivierung, Signatur oder Migration. Limits vorläufig. | REQ-SAVE-002/003/004, REQ-SIM-004/005, REQ-TEST-002 |
 
+| D051: 03.1 produktiver Godot-Client und Read Model | V | Nutzer v0.2.3 inkl. Replay-Manipulation bestätigt. SD2.Presentation projiziert immutable committed frames; ClientScenarioSession treibt reale LocalSession (30 TPS); Godot Process ist reine Darstellung. Camera/LOD/Pick mit stabilen IDs, separate MultiMeshes; 601 Hashes Headless-Direktbatches vs Client, 30/120 Callback-Smoke. Testkarte und LOD-Werte vorläufig, kein Gameplay/UI-Vertragsfreeze. | REQ-GFX-001–002, REQ-UI-001/004, REQ-SIM-005/006, REQ-TEST-001–002 |
+
 ## Verbindlichkeit
 
 D001–D028 sind nicht durchgängig technische Endentscheidungen: gemischte Einträge enthalten ausdrücklich Kandidaten (V/Z/X). A bedeutet konzeptionell abgestimmt, nicht implementiert. Die letzten Nutzerkommentare bestätigen nicht ausdrücklich kommentierte Ideen als Richtung; offene Bezahl-, Ressourcenmangel-, Netzwerk-, Kompatibilitäts- und UI-Details bleiben offen. Konkrete IDs in dieser Datei verweisen teilweise abgekürzt auf den jeweiligen Katalogbereich.

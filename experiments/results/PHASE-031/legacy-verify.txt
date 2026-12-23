@@ -1,0 +1,10 @@
+Supreme Defense 2 - Foundation Validation (01.4)
+hashes_compared=601
+insertion_order=forward_vs_reverse,identical
+seed_42_chain_sha256=149b932646a6ab2319d2d5c89b185668212ac53067380ec03709d194fa2ec5ff
+seed_99_chain_sha256=0cf3a7fcd27a19bbb566e8d7841d4a8683726c363c5988cde700e84e348c561b
+different_seed=all_boundaries_differ
+independent_oracle=ok
+first_divergent_tick=31
+field_diff=entities[74].sd2.position.x.raw:101033334->101033335
+SD2_VERIFY_PASS

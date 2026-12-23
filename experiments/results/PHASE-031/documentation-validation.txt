@@ -1,0 +1,5 @@
+requirements=119 unchanged IDs/status/priorities
+nuget_packages=33 unchanged versions/content hashes
+raw archive SHA512 differing only Godot.SourceGenerators/GodotSharp/GodotSharpEditor: official verified editor bundled unsigned packages vs previously NuGet signed; locked content hashes identical
+markdown_local_links=ok
+legacy replay/snapshot/session/rules/verify byte comparisons=ok

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0 – 2026-12-23
+
+- Phase 03.1: neuer produktiver SD2.Client (Godot 4.8 .NET) und SD2.Presentation; keine separate Toy-Simulation. Echte LocalSession, committed frames, stable ID, interpolierte Darstellung, MultiMesh/Culling/LOD, Strategic Zoom/Pause/Restart, einfache Auswahl/Telemetrie.
+- 600 Ticks, 1024 bewegte Fixture-Entities, 18 Türme/Quellen plus 3 Deploys und ein Ressourcenreject. Headless-Direktbatches vs Godot-Session: 601/601 identische Hashes; Callback-Smoke bei 30/120 fixed render FPS. 301 Tests Debug/Release.
+- v0.2.3 Nutzer-Windows-Abnahme inklusive Manipulation bestätigt; neuer 03.1 Windows-GUI-Test offen. Kein Gameplay/echtes Terrain/Multiplayer/komplexer Inspector vorgezogen. Nächste 03.2.
+
 ## v0.2.3 – 2026-12-22
 
 - Phase 02.4: ReplayRecorder/ReplayLog/ReplayPlayer/ReplayCodec/ReplayFiles in SD2.Persistence; vollständiger Start-Snapshot, explizite Command-Codecs, lückenlose committed Tick-Batches inkl. leere/Gameplay-Reject, endTick und Hash jeder Grenze.

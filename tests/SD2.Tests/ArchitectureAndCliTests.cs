@@ -22,7 +22,7 @@ public sealed class ArchitectureAndCliTests
         Assert.Empty(core.Descendants("PackageReference"));
         Assert.Empty(core.Descendants("ProjectReference"));
         var headless = XDocument.Load(Path.Combine(root, "src/SD2.Headless/SD2.Headless.csproj"));
-        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Persistence/SD2.Persistence.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Session/SD2.Session.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
+        Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Persistence/SD2.Persistence.csproj", "../SD2.Presentation/SD2.Presentation.csproj", "../SD2.Rules/SD2.Rules.csproj", "../SD2.Session/SD2.Session.csproj", "../SD2.Simulation/SD2.Simulation.csproj" },
             headless.Descendants("ProjectReference").Select(r => r.Attribute("Include")!.Value).Order().ToArray());
         var simulation = XDocument.Load(Path.Combine(root, "src/SD2.Simulation/SD2.Simulation.csproj"));
         Assert.Equal(new[] { "../SD2.Core/SD2.Core.csproj", "../SD2.Rules/SD2.Rules.csproj" },
@@ -61,6 +61,15 @@ public sealed class ArchitectureAndCliTests
                 m.GetParameters().Any(p => p.ParameterType.Namespace?.StartsWith("Arch", StringComparison.Ordinal) == true));
         });
         Assert.Empty(headless.Descendants("PackageReference"));
+        var presentation = XDocument.Load(Path.Combine(root, "src/SD2.Presentation/SD2.Presentation.csproj"));
+        Assert.Empty(presentation.Descendants("PackageReference"));
+        Assert.Equal("../SD2.Session/SD2.Session.csproj", Assert.Single(presentation.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.DoesNotContain(typeof(SD2.Presentation.VisualFrame).Assembly.GetReferencedAssemblies(),
+            r => r.Name!.StartsWith("Godot", StringComparison.Ordinal) || r.Name!.StartsWith("Arch", StringComparison.Ordinal));
+        var client = XDocument.Load(Path.Combine(root, "src/SD2.Client/SD2.Client.csproj"));
+        Assert.Equal("../SD2.Presentation/SD2.Presentation.csproj", Assert.Single(client.Descendants("ProjectReference")).Attribute("Include")?.Value);
+        Assert.All(new[] { typeof(SD2.Simulation.SimulationMatch).Assembly, typeof(SD2.Session.LocalSession).Assembly, typeof(SD2.Persistence.SnapshotCodec).Assembly },
+            assembly => Assert.DoesNotContain(assembly.GetReferencedAssemblies(), r => r.Name is "SD2.Presentation" or "SD2.Client"));
         var solution = File.ReadAllText(Path.Combine(root, "SupremeDefense2.sln"));
         Assert.DoesNotContain("experiments", solution, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Godot", solution, StringComparison.OrdinalIgnoreCase);

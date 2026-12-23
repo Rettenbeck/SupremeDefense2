@@ -33,7 +33,7 @@ Nur ausdrücklich markierte Teilentscheidungen sind getroffen; jeweilige Restfra
 | Q27 | Steam-Features/Provider, Publishing, Workshop-Abhängigkeiten; welche offizielle Mod-Stabilität | später |
 | Q28 | GPU-Fluid skalierbar/Qualitätsfallback, 3D-Umstellung, Art Direction | spätes Grafikexperiment |
 
-| Q29 | 01.3 immutable detached committed frame und Inspection geprüft; Read Model Ownership/Threading, Interpolations-/Teleportsemantik, Bounds statt Center, LOD-Übergänge/GPU und Auswahl | T07/Frontend |
+| Q29 | 03.1 single-threaded immutable frame projection, Adjacent-ID-Interpolation/New-Entity-Snap, Center-Culling/LOD, stable ID single pick geprüft; Teleport-/Threading-/Bounds-/LOD-Hysterese-/GPU- und Mehrfachauswahl offen | T07/Frontend |
 | Q30 | xUnit v3 4.0.4 native Runner verifiziert; MTP/Windows-IDE, CI-Anbieter, Windows-Produktgates und Benchmarks auf vergleichbarer Hardware offen | T08/T09/01 |
 
 ## Nicht dringende Chancen

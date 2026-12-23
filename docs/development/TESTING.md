@@ -42,3 +42,5 @@ T09 ergänzt Package-/Manifest-Negativtests (fünf manipulierte Archive abgelehn
 **v0.2.2:** 257/257 Tests in beiden Konfigurationen, darunter 10k-Roundtrip, drei Hashschemas, fehlerhafte Komponenten/Graph/Wallet/RNG/Pending, Dateioperationen, unbekannte Mod-/Simversion, neue Session-Belegung. Unabhängiger Python-Oracle für tatsächlichen JSON-Container und 601 Grenzen. [02.3](implementation/PHASE_023_SNAPSHOT.md).
 
 **v0.2.3:** 296 Tests je Konfiguration, Full/Save-Start-Replay, Gameplay-Reject/Order/Legacy-Pending, strict JSON, Endtick/Sequenz/Desync, Dateioperationen. Vier frische Prozesse 1970 Vergleiche mit Python-Oracle. [02.4](implementation/PHASE_024_REPLAY.md).
+
+**v0.3.0:** 301 Tests je Debug/Release; realer Godot-Headless-Scene-Smoke und Live-Callback-Tests bei 30/120 fixed FPS, 601/601 Hashes vs direkte Headless-Batches. Camera/Pick/Culling/LOD/Projection/Pause/Restart geprüft. Native Windows-Visualisierung bleibt Nutzer-Gate. [03.1](implementation/PHASE_031_CLIENT.md).
